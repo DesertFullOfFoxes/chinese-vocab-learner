@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { speakChinese, stopSpeaking } from "../lib/audio";
 import {
   getItemDisplayTerm,
   getItemTraditional,
@@ -8,6 +9,7 @@ import { gradeMeaning } from "../lib/grading";
 import { convertInlinePinyin, gradePinyin } from "../lib/pinyin";
 import { getSrsStageInfo } from "../lib/srs";
 import type { GradeResult, QuestionKind, StudyItem, UserSettings } from "../lib/types";
+import { AudioButton } from "./AudioButton";
 import { ItemInfoPanel } from "./ItemInfoPanel";
 
 interface ActiveQuestion {
@@ -34,6 +36,10 @@ interface QuizEngineProps {
   items: StudyItem[];
   curriculum: CurriculumData;
   settings: UserSettings;
+  previewItemOutcome?: (
+    item: StudyItem,
+    wrongCount: number
+  ) => { prevStage?: number; nextStage?: number };
   onItemComplete: (
     item: StudyItem,
     wrongCount: number
@@ -59,6 +65,7 @@ export function QuizEngine({
   items,
   curriculum,
   settings,
+  previewItemOutcome,
   onItemComplete,
   onExit,
   onStartNextLessons,
@@ -132,43 +139,90 @@ export function QuizEngine({
     });
   }, []);
 
+  const isCoarsePointer = useCallback(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches,
+    []
+  );
+
+  const focusInputSync = useCallback(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.readOnly = false;
+    el.focus();
+  }, []);
+
+  const handleRetry = useCallback(() => {
+    if (!current || !grade || grade.status === "shake") return;
+    stopSpeaking();
+    setGrade(null);
+    setAnswer("");
+    setShowInfo(false);
+    setSrsBanner(null);
+    // Synchronous focus inside user gesture keeps iOS Safari keyboard open
+    focusInputSync();
+  }, [current, grade, focusInputSync]);
+
   const advanceToNext = useCallback(() => {
     if (!current || !grade || grade.status === "shake") return;
+    stopSpeaking();
 
     const nextPool = [...pool];
     const nextWaiting = [...waitingItems];
     const nextProgress = new Map(progressMap);
     const entry = nextProgress.get(current.item.key);
 
+    setAnsweredTotal((n) => n + 1);
+
     if (grade.status === "incorrect") {
+      if (entry) {
+        nextProgress.set(current.item.key, {
+          ...entry,
+          wrongCount: entry.wrongCount + 1,
+        });
+      }
       const insertAt = Math.min(nextPool.length, 2 + Math.floor(Math.random() * 4));
       nextPool.splice(insertAt, 0, current);
-    } else if (entry) {
-      const updated: ItemSessionProgress = {
-        ...entry,
-        meaningDone: entry.meaningDone || current.qKind === "meaning",
-        readingDone: entry.readingDone || current.qKind === "reading",
-      };
-      nextProgress.set(current.item.key, updated);
+    } else {
+      setAnsweredCorrect((n) => n + 1);
+      if (entry) {
+        const updated: ItemSessionProgress = {
+          ...entry,
+          meaningDone: entry.meaningDone || current.qKind === "meaning",
+          readingDone: entry.readingDone || current.qKind === "reading",
+        };
+        nextProgress.set(current.item.key, updated);
 
-      if (updated.meaningDone && updated.readingDone) {
-        nextProgress.delete(current.item.key);
-        if (nextWaiting.length > 0) {
-          const incoming = nextWaiting.shift()!;
-          nextProgress.set(incoming.key, {
-            item: incoming,
-            meaningDone: false,
-            readingDone: false,
-            wrongCount: 0,
-          });
-          nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
-            item: incoming,
-            qKind: "meaning",
-          });
-          nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
-            item: incoming,
-            qKind: "reading",
-          });
+        if (updated.meaningDone && updated.readingDone) {
+          const outcome = onItemComplete(current.item, updated.wrongCount);
+          setCompleted((prev) => [
+            ...prev,
+            {
+              item: current.item,
+              wrongCount: updated.wrongCount,
+              prevStage: outcome.prevStage,
+              nextStage: outcome.nextStage,
+            },
+          ]);
+          nextProgress.delete(current.item.key);
+          if (nextWaiting.length > 0) {
+            const incoming = nextWaiting.shift()!;
+            nextProgress.set(incoming.key, {
+              item: incoming,
+              meaningDone: false,
+              readingDone: false,
+              wrongCount: 0,
+            });
+            nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+              item: incoming,
+              qKind: "meaning",
+            });
+            nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+              item: incoming,
+              qKind: "reading",
+            });
+          }
         }
       }
     }
@@ -180,15 +234,37 @@ export function QuizEngine({
       }
     }
 
+    const nextQuestion = nextPool[0] ?? null;
     setProgressMap(nextProgress);
     setWaitingItems(nextWaiting);
-    setCurrent(nextPool[0] ?? null);
+    setCurrent(nextQuestion);
     setPool(nextPool.slice(1));
     setAnswer("");
     setGrade(null);
     setShowInfo(false);
     setSrsBanner(null);
-  }, [current, grade, pool, waitingItems, progressMap]);
+
+    if (nextQuestion) {
+      // Synchronous focus inside tap/submit gesture keeps iPhone keyboard up
+      focusInputSync();
+    }
+  }, [current, grade, pool, waitingItems, progressMap, onItemComplete, focusInputSync]);
+
+  const handleSafeExit = useCallback(() => {
+    stopSpeaking();
+    if (current && grade?.status === "correct") {
+      const entry = progressMap.get(current.item.key);
+      if (entry) {
+        const willFinish =
+          (current.qKind === "meaning" && entry.readingDone) ||
+          (current.qKind === "reading" && entry.meaningDone);
+        if (willFinish) {
+          onItemComplete(current.item, entry.wrongCount);
+        }
+      }
+    }
+    onExit();
+  }, [current, grade, progressMap, onItemComplete, onExit]);
 
   const handleSubmit = useCallback(
     (e?: React.FormEvent) => {
@@ -212,30 +288,27 @@ export function QuizEngine({
       }
 
       setGrade(result);
-      setAnsweredTotal((n) => n + 1);
 
       const entry = progressMap.get(current.item.key);
       if (result.status === "correct") {
-        setAnsweredCorrect((n) => n + 1);
+        // Auto-play Mandarin pronunciation synchronously after a successful Reading review
+        if (current.qKind === "reading" && settings.autoPlayAudio) {
+          speakChinese(getItemDisplayTerm(current.item));
+        }
         if (entry) {
           const willFinish =
             (current.qKind === "meaning" && entry.readingDone) ||
             (current.qKind === "reading" && entry.meaningDone);
           if (willFinish) {
-            const outcome = onItemComplete(current.item, entry.wrongCount);
-            setCompleted((prev) => [
-              ...prev,
-              {
-                item: current.item,
-                wrongCount: entry.wrongCount,
-                prevStage: outcome.prevStage,
-                nextStage: outcome.nextStage,
-              },
-            ]);
-            if (outcome.nextStage !== undefined) {
-              const stageInfo = getSrsStageInfo(outcome.nextStage);
+            const preview = previewItemOutcome
+              ? previewItemOutcome(current.item, entry.wrongCount)
+              : mode === "lesson"
+              ? { prevStage: 0, nextStage: 1 }
+              : {};
+            if (preview.nextStage !== undefined) {
+              const stageInfo = getSrsStageInfo(preview.nextStage);
               const dir =
-                outcome.prevStage !== undefined && outcome.nextStage < outcome.prevStage
+                preview.prevStage !== undefined && preview.nextStage < preview.prevStage
                   ? "down"
                   : "up";
               setSrsBanner({
@@ -247,17 +320,24 @@ export function QuizEngine({
         }
       } else {
         setShowInfo(true);
-        if (entry) {
-          const nextMap = new Map(progressMap);
-          nextMap.set(current.item.key, {
-            ...entry,
-            wrongCount: entry.wrongCount + 1,
-          });
-          setProgressMap(nextMap);
+        // On touch phones, dismiss keyboard on incorrect so the info & examples are visible
+        if (isCoarsePointer()) {
+          inputRef.current?.blur();
         }
       }
     },
-    [current, grade, answer, advanceToNext, triggerShake, progressMap, onItemComplete]
+    [
+      current,
+      grade,
+      answer,
+      advanceToNext,
+      triggerShake,
+      progressMap,
+      previewItemOutcome,
+      mode,
+      isCoarsePointer,
+      settings.autoPlayAudio,
+    ]
   );
 
   useEffect(() => {
@@ -267,9 +347,15 @@ export function QuizEngine({
         if (e.key === "Enter") {
           e.preventDefault();
           advanceToNext();
+        } else if (e.key === "Backspace" || e.key === "Escape") {
+          e.preventDefault();
+          handleRetry();
         } else if (e.key.toLowerCase() === "f" && !e.metaKey && !e.ctrlKey) {
           e.preventDefault();
           setShowInfo((s) => !s);
+        } else if (e.key.toLowerCase() === "j" && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          speakChinese(getItemDisplayTerm(current.item));
         }
       } else if (e.key === "Escape") {
         onExit();
@@ -277,7 +363,7 @@ export function QuizEngine({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [current, grade, advanceToNext, onExit]);
+  }, [current, grade, advanceToNext, handleRetry, onExit]);
 
   const handleInputChange = (val: string) => {
     if (grade?.status === "shake") setGrade(null);
@@ -285,6 +371,24 @@ export function QuizEngine({
       setAnswer(convertInlinePinyin(val));
     } else {
       setAnswer(val);
+    }
+  };
+
+  const insertToneToken = (token: string) => {
+    if (isLocked || !current || current.qKind !== "reading") return;
+    if (grade?.status === "shake") setGrade(null);
+    const el = inputRef.current;
+    const start = el?.selectionStart ?? answer.length;
+    const end = el?.selectionEnd ?? answer.length;
+    const nextRaw = answer.slice(0, start) + token + answer.slice(end);
+    const nextVal = settings.livePinyinConvert ? convertInlinePinyin(nextRaw) : nextRaw;
+    setAnswer(nextVal);
+    if (el) {
+      el.focus();
+      requestAnimationFrame(() => {
+        const pos = nextVal.length;
+        el.setSelectionRange(pos, pos);
+      });
     }
   };
 
@@ -375,7 +479,7 @@ export function QuizEngine({
       {/* Full-bleed Hanzi (cinnabar) or Vocab (qinghua blue) Banner */}
       <div className={`stage-banner ${current.item.kind}`}>
         <div className="stage-top">
-          <button type="button" className="stage-exit" onClick={onExit}>
+          <button type="button" className="stage-exit" onClick={handleSafeExit}>
             ← Home
           </button>
           <span style={{ fontSize: "0.8rem" }}>
@@ -421,6 +525,7 @@ export function QuizEngine({
             <input
               ref={inputRef}
               type="text"
+              enterKeyHint={isLocked ? "next" : "go"}
               className={`answer-input ${
                 grade?.status === "correct"
                   ? "correct"
@@ -433,7 +538,7 @@ export function QuizEngine({
               readOnly={isLocked}
               autoComplete="off"
               autoCorrect="off"
-              autoCapitalize="off"
+              autoCapitalize="none"
               spellCheck={false}
               placeholder={
                 current.qKind === "meaning" ? "Your response" : "ni3 hao3"
@@ -443,6 +548,33 @@ export function QuizEngine({
               →
             </button>
           </form>
+
+          {/* One-tap Pinyin tone keys so iPhone users don't have to flip to the 123 keyboard */}
+          {current.qKind === "reading" && !isLocked && (
+            <div className="tone-bar" role="group" aria-label="Insert tone mark">
+              {(
+                [
+                  ["1", "1", "¯"],
+                  ["2", "2", "´"],
+                  ["3", "3", "ˇ"],
+                  ["4", "4", "`"],
+                  ["5", "5", "·"],
+                  ["ü", "ü", ""],
+                ] as const
+              ).map(([token, label, mark]) => (
+                <button
+                  key={token}
+                  type="button"
+                  className="tone-key"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => insertToneToken(token)}
+                >
+                  <span>{label}</span>
+                  {mark && <span className="tone-mark">{mark}</span>}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div
             className={`answer-note ${
@@ -469,16 +601,36 @@ export function QuizEngine({
       {/* Minimal post-answer controls */}
       {isLocked && (
         <div className="stage-controls">
-          <button
-            type="button"
-            className="btn-link"
-            onClick={() => setShowInfo((s) => !s)}
-          >
-            {showInfo ? "Hide info (F)" : "Item info (F)"}
-          </button>
-          <button type="button" className="btn-link" onClick={advanceToNext}>
-            Next (Enter) →
-          </button>
+          <div className="stage-controls-left">
+            <button
+              type="button"
+              className="btn-link stage-ctrl-btn"
+              onClick={() => setShowInfo((s) => !s)}
+            >
+              {showInfo ? "Hide info" : "Item info"}
+              <span className="kbd-hint"> (F)</span>
+            </button>
+            <AudioButton
+              text={term}
+              title="Listen to pronunciation (J)"
+            />
+          </div>
+          <div className="stage-controls-right">
+            <button
+              type="button"
+              className="btn-link stage-ctrl-btn"
+              onClick={handleRetry}
+            >
+              ↺ Retry<span className="kbd-hint"> (Backspace)</span>
+            </button>
+            <button
+              type="button"
+              className="btn-link stage-ctrl-btn stage-ctrl-next"
+              onClick={advanceToNext}
+            >
+              Next<span className="kbd-hint"> (Enter)</span> →
+            </button>
+          </div>
         </div>
       )}
 

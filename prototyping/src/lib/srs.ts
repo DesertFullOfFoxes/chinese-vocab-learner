@@ -1,4 +1,4 @@
-import type { SrsRecord, UserSettings } from "./types";
+import type { AnkiProgressData, SrsRecord, UserSettings } from "./types";
 
 const SRS_STORAGE_KEY = "cvl_prototype_srs_v1";
 const SETTINGS_STORAGE_KEY = "cvl_prototype_settings_v1";
@@ -27,6 +27,14 @@ export function getSrsStageInfo(stage: number) {
   return SRS_STAGES[clamped];
 }
 
+export function hasSavedSrsMap(): boolean {
+  try {
+    return localStorage.getItem(SRS_STORAGE_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function loadSrsMap(): Record<string, SrsRecord> {
   try {
     const raw = localStorage.getItem(SRS_STORAGE_KEY);
@@ -52,11 +60,48 @@ export function saveSrsMap(map: Record<string, SrsRecord>): void {
   }
 }
 
+function hydrateAnkiRecords(records: Record<string, SrsRecord>): Record<string, SrsRecord> {
+  const out: Record<string, SrsRecord> = {};
+  for (const [k, rec] of Object.entries(records)) {
+    out[k] = {
+      ...rec,
+      nextReviewAt:
+        rec.stage >= 9 || rec.nextReviewAt === null
+          ? Number.POSITIVE_INFINITY
+          : rec.nextReviewAt,
+    };
+  }
+  return out;
+}
+
+export async function loadAnkiProgress(): Promise<AnkiProgressData | null> {
+  try {
+    const res = await fetch("/data/anki_progress.json");
+    if (!res.ok) return null;
+    const raw = (await res.json()) as AnkiProgressData;
+    return {
+      ...raw,
+      vocab: hydrateAnkiRecords(raw.vocab ?? {}),
+      hanzi: hydrateAnkiRecords(raw.hanzi ?? {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function buildSrsMapFromAnki(
+  data: AnkiProgressData,
+  includeHanzi: boolean
+): Record<string, SrsRecord> {
+  return includeHanzi ? { ...data.hanzi, ...data.vocab } : { ...data.vocab };
+}
+
 export const DEFAULT_SETTINGS: UserSettings = {
   lessonBatchSize: 5,
   showTraditional: true,
   livePinyinConvert: true,
   showExamplePinyin: true,
+  autoPlayAudio: true,
   theme: "system",
 };
 

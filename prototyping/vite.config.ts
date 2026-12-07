@@ -31,7 +31,7 @@ function serveParentDataPlugin(): Plugin {
       const outDir = options.dir || path.resolve(__dirname, "dist");
       const targetDir = path.join(outDir, "data");
       fs.mkdirSync(targetDir, { recursive: true });
-      for (const fname of ["radicals.json", "hanzi.json", "vocab.json"]) {
+      for (const fname of ["radicals.json", "hanzi.json", "vocab.json", "anki_progress.json"]) {
         const src = path.join(ROOT_DATA_DIR, fname);
         if (fs.existsSync(src)) {
           fs.copyFileSync(src, path.join(targetDir, fname));

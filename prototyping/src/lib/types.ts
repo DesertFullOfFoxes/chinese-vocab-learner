@@ -161,6 +161,7 @@ export interface UserSettings {
   showTraditional: boolean;
   livePinyinConvert: boolean;
   showExamplePinyin: boolean;
+  autoPlayAudio: boolean;
   theme: "system" | "light" | "dark";
 }
 
@@ -170,4 +171,24 @@ export interface GradeResult {
   status: "correct" | "incorrect" | "shake";
   message?: string;
   note?: string;
+}
+
+export interface AnkiProgressData {
+  version: number;
+  sourceDeck: string;
+  exportedAt: string;
+  stats: {
+    ankiTotalCards: number;
+    ankiNewCards: number;
+    ankiActiveLearnedCards: number;
+    ankiManualMasteredCards: number;
+    excludedLeechCount: number;
+    matchedVocabCount: number;
+    derivedHanziCount: number;
+    unmatchedCardCount: number;
+    vocabStageCounts: Record<string, number>;
+    hanziStageCounts: Record<string, number>;
+  };
+  vocab: Record<string, SrsRecord>;
+  hanzi: Record<string, SrsRecord>;
 }

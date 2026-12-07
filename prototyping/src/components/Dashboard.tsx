@@ -226,8 +226,10 @@ export function Dashboard({
                   : 0;
               const isSelected = selectedDay?.dateKey === day.dateKey;
               const shortLabel =
-                day.label === "Today" || day.label === "Tomorrow"
-                  ? day.label
+                day.label === "Today"
+                  ? "Today"
+                  : day.label === "Tomorrow"
+                  ? "Tmrw"
                   : day.label.split(",")[0];
               const subDate = day.label.includes(",")
                 ? day.label.split(",")[1].trim()

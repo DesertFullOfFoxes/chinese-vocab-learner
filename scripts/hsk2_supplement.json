@@ -1,0 +1,6995 @@
+{
+  "description": "Distinct HSK 2.0 vocabulary and constituent Hanzi extracted from user Anki deck to supplement official HSK 3.0.",
+  "extraHanzi": [
+    {
+      "hanzi": "嗯",
+      "level": "5",
+      "levelNum": 5
+    },
+    {
+      "hanzi": "嚏",
+      "level": "5",
+      "levelNum": 5
+    },
+    {
+      "hanzi": "桔",
+      "level": "5",
+      "levelNum": 5
+    },
+    {
+      "hanzi": "蝴",
+      "level": "5",
+      "levelNum": 5
+    },
+    {
+      "hanzi": "蝶",
+      "level": "5",
+      "levelNum": 5
+    },
+    {
+      "hanzi": "伶",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "侄",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "侥",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "俐",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "吝",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "吟",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "呻",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "咋",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "唆",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "啥",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "啬",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "啰",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "嗨",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "嘈",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "屁",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "庇",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "徙",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "掷",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "晾",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "暄",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "棕",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "椭",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "涩",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "澈",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "濒",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "熨",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "甭",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "疙",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "疤",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "瘩",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "瘸",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "眯",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "肴",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "荤",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "蔚",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "藐",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "蚁",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "蚂",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "裳",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "诬",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "蹋",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "迸",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "钝",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "锲",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "雌",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "雹",
+      "level": "6",
+      "levelNum": 6
+    },
+    {
+      "hanzi": "咀",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "峭",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "惮",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "斟",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "暧",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "椎",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "眶",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "簸",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "苟",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "辕",
+      "level": "7-9",
+      "levelNum": 7
+    },
+    {
+      "hanzi": "饪",
+      "level": "7-9",
+      "levelNum": 7
+    }
+  ],
+  "extraVocab": [
+    {
+      "term": "第一",
+      "traditional": "第一",
+      "pinyin": "dìyī",
+      "pos": "Num",
+      "level": "2",
+      "levelNum": 2,
+      "hsk2Level": 2,
+      "fallbackMeaning": "num. first; primary; foremost",
+      "ankiExample": {
+        "zh": "我是第一名。",
+        "traditional": "我是第一名。",
+        "en": "I've achieved first place."
+      },
+      "id": "H2-0001"
+    },
+    {
+      "term": "打篮球",
+      "traditional": "打籃球",
+      "pinyin": "dǎ lánqiú",
+      "pos": "V",
+      "level": "2",
+      "levelNum": 2,
+      "hsk2Level": 2,
+      "fallbackMeaning": "play basketball",
+      "ankiExample": {
+        "zh": "我想打篮球。",
+        "traditional": "我想打籃球。",
+        "en": "I want to play basketball."
+      },
+      "id": "H2-0002"
+    },
+    {
+      "term": "火车站",
+      "traditional": "火車站",
+      "pinyin": "huǒchēzhàn",
+      "pos": "N",
+      "level": "2",
+      "levelNum": 2,
+      "hsk2Level": 2,
+      "fallbackMeaning": "train station",
+      "ankiExample": {
+        "zh": "在火车站转车。",
+        "traditional": "在火車站轉車。",
+        "en": "Change trains at the railway station."
+      },
+      "id": "H2-0003"
+    },
+    {
+      "term": "羊肉",
+      "traditional": "羊肉",
+      "pinyin": "yángròu",
+      "pos": "N",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 2,
+      "fallbackMeaning": "mutton; lamb",
+      "ankiExample": {
+        "zh": "你喜欢吃羊肉吗？",
+        "traditional": "你喜歡吃羊肉嗎？",
+        "en": "Do you like eating mutton?"
+      },
+      "id": "H2-0004"
+    },
+    {
+      "term": "服务员",
+      "traditional": "服務員",
+      "pinyin": "fúwùyuán",
+      "pos": "N",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 2,
+      "fallbackMeaning": "waiter/waitress; server; attendant",
+      "ankiExample": {
+        "zh": "他是这里的服务员。",
+        "traditional": "他是這裡的服務員。",
+        "en": "He is a waiter here."
+      },
+      "id": "H2-0005"
+    },
+    {
+      "term": "冬",
+      "traditional": "冬",
+      "pinyin": "dōng",
+      "pos": "",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 3,
+      "fallbackMeaning": "winter",
+      "ankiExample": {
+        "zh": "冬天 天气 太 冷 了。",
+        "traditional": "冬天 天氣 太 冷 了。",
+        "en": "The winter weather is too cold."
+      },
+      "id": "H2-0006"
+    },
+    {
+      "term": "夏",
+      "traditional": "夏",
+      "pinyin": "xià",
+      "pos": "",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 3,
+      "fallbackMeaning": "summer",
+      "ankiExample": {
+        "zh": "夏天到了。",
+        "traditional": "夏天到了。",
+        "en": "Summer is coming."
+      },
+      "id": "H2-0007"
+    },
+    {
+      "term": "春",
+      "traditional": "春",
+      "pinyin": "chūn",
+      "pos": "",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 3,
+      "fallbackMeaning": "spring (season); joyful",
+      "ankiExample": {
+        "zh": "春天来了。",
+        "traditional": "春天來了。",
+        "en": "Spring has come."
+      },
+      "id": "H2-0008"
+    },
+    {
+      "term": "秋",
+      "traditional": "秋",
+      "pinyin": "qiū",
+      "pos": "",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 3,
+      "fallbackMeaning": "autumn; fall; harvest time",
+      "ankiExample": {
+        "zh": "秋天到了。",
+        "traditional": "秋天到了。",
+        "en": "Autumn is here."
+      },
+      "id": "H2-0009"
+    },
+    {
+      "term": "数学",
+      "traditional": "數學",
+      "pinyin": "shùxué",
+      "pos": "N",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 3,
+      "fallbackMeaning": "mathematics",
+      "ankiExample": {
+        "zh": "这个数学题很难。",
+        "traditional": "這個數學題很難。",
+        "en": "This math problem is difficult."
+      },
+      "id": "H2-0010"
+    },
+    {
+      "term": "黄河",
+      "traditional": "黃河",
+      "pinyin": "huánghé",
+      "pos": "",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 3,
+      "fallbackMeaning": "Yellow River",
+      "ankiExample": {
+        "zh": "黄河是中国的第二大河。",
+        "traditional": "黃河是中國的第二大河。",
+        "en": "The Yellow River is the second longest river in China."
+      },
+      "id": "H2-0011"
+    },
+    {
+      "term": "照相机",
+      "traditional": "照相機",
+      "pinyin": "zhàoxiàngjī",
+      "pos": "N",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 3,
+      "fallbackMeaning": "camera",
+      "ankiExample": {
+        "zh": "我有一台数码照相机。",
+        "traditional": "我有一台數碼照相機。",
+        "en": "I have a digital camera."
+      },
+      "id": "H2-0012"
+    },
+    {
+      "term": "行李箱",
+      "traditional": "行李箱",
+      "pinyin": "xínglǐxiāng",
+      "pos": "N",
+      "level": "3",
+      "levelNum": 3,
+      "hsk2Level": 3,
+      "fallbackMeaning": "trunk; suitcase",
+      "id": "H2-0013"
+    },
+    {
+      "term": "占线",
+      "traditional": "佔線",
+      "pinyin": "zhànxiàn",
+      "pos": "Adj",
+      "level": "4",
+      "levelNum": 4,
+      "hsk2Level": 4,
+      "fallbackMeaning": "the (phone) line is busy",
+      "id": "H2-0014"
+    },
+    {
+      "term": "长江",
+      "traditional": "長江",
+      "pinyin": "Chángjiāng",
+      "pos": "",
+      "level": "4",
+      "levelNum": 4,
+      "hsk2Level": 4,
+      "fallbackMeaning": "the Yangtze River; the Changjiang River",
+      "id": "H2-0015"
+    },
+    {
+      "term": "放暑假",
+      "traditional": "放暑假",
+      "pinyin": "fàng shǔjià",
+      "pos": "",
+      "level": "4",
+      "levelNum": 4,
+      "hsk2Level": 4,
+      "fallbackMeaning": "have summer vacation",
+      "id": "H2-0016"
+    },
+    {
+      "term": "登机牌",
+      "traditional": "登機牌",
+      "pinyin": "dēngjīpái",
+      "pos": "N",
+      "level": "4",
+      "levelNum": 4,
+      "hsk2Level": 4,
+      "fallbackMeaning": "boarding pass",
+      "id": "H2-0017",
+      "ankiExample": {
+        "zh": "请提前准备好您的护照和登机牌。",
+        "en": "Please have your passport and boarding pass ready in advance."
+      }
+    },
+    {
+      "term": "百分之",
+      "traditional": "百分之",
+      "pinyin": "bǎifēnzhī",
+      "pos": "Num",
+      "level": "4",
+      "levelNum": 4,
+      "hsk2Level": 4,
+      "fallbackMeaning": "percent",
+      "ankiExample": {
+        "zh": "老人人口占总人口的百分之三十。",
+        "traditional": "老人人口佔總人口的百分之三十。",
+        "en": "Elderly people account for 30% of the total population."
+      },
+      "id": "H2-0018"
+    },
+    {
+      "term": "熊猫",
+      "traditional": "熊貓",
+      "pinyin": "xióngmāo",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 3,
+      "fallbackMeaning": "panda",
+      "ankiExample": {
+        "zh": "熊猫是珍贵的动物。",
+        "traditional": "熊貓是珍貴的動物。",
+        "en": "Pandas are precious animals."
+      },
+      "id": "H2-0019"
+    },
+    {
+      "term": "老虎",
+      "traditional": "老虎",
+      "pinyin": "lǎohǔ",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 4,
+      "fallbackMeaning": "tiger",
+      "ankiExample": {
+        "zh": "动物园里有一只老虎。",
+        "traditional": "動物園裏有一隻老虎。",
+        "en": "There is a tiger in the zoo."
+      },
+      "id": "H2-0020"
+    },
+    {
+      "term": "弹钢琴",
+      "traditional": "彈鋼琴",
+      "pinyin": "tán gāngqín",
+      "pos": "V",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 4,
+      "fallbackMeaning": "play the piano",
+      "ankiExample": {
+        "zh": "她在练习弹钢琴。",
+        "traditional": "她在練習彈鋼琴。",
+        "en": "She's practicing the piano."
+      },
+      "id": "H2-0021"
+    },
+    {
+      "term": "礼拜天",
+      "traditional": "禮拜天",
+      "pinyin": "lǐbàitiān",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 4,
+      "fallbackMeaning": "Sunday",
+      "id": "H2-0022"
+    },
+    {
+      "term": "哈",
+      "traditional": "哈",
+      "pinyin": "hā",
+      "pos": "Intj",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "exhale; sip; (sound of laughter)",
+      "ankiExample": {
+        "zh": "她打了一个哈欠。",
+        "traditional": "她打了一個哈欠。",
+        "en": "She yawned."
+      },
+      "id": "H2-0023"
+    },
+    {
+      "term": "嗯",
+      "traditional": "嗯",
+      "pinyin": "ń, ň, ǹ, ńg, ňg, ǹg",
+      "pos": "Intj",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "interjection expressing what?, huh? hmm? why? ok, etc.",
+      "ankiExample": {
+        "zh": "嗯，这个方案很好！",
+        "traditional": "嗯，這個方案很好！",
+        "en": "Hmm, this is a very good plan."
+      },
+      "id": "H2-0024"
+    },
+    {
+      "term": "胸",
+      "traditional": "胸",
+      "pinyin": "xiōng",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "chest; bosom; heart",
+      "ankiExample": {
+        "zh": "他的胸口有点痛。",
+        "traditional": "他的胸口有點痛。",
+        "en": "He has a little pain in his chest."
+      },
+      "id": "H2-0025"
+    },
+    {
+      "term": "雷",
+      "traditional": "雷",
+      "pinyin": "léi",
+      "pos": "",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "thunder",
+      "ankiExample": {
+        "zh": "打雷了。",
+        "traditional": "打雷了。",
+        "en": "It's thundering."
+      },
+      "id": "H2-0026"
+    },
+    {
+      "term": "兔子",
+      "traditional": "兔子",
+      "pinyin": "tùzi",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "rabbit; hare",
+      "ankiExample": {
+        "zh": "这儿有一只灰色的兔子。",
+        "traditional": "這兒有一隻灰色的兔子。",
+        "en": "There is a grey rabbit here."
+      },
+      "id": "H2-0027"
+    },
+    {
+      "term": "劳驾",
+      "traditional": "勞駕",
+      "pinyin": "láo jià",
+      "pos": "",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "excuse me",
+      "id": "H2-0028"
+    },
+    {
+      "term": "化学",
+      "traditional": "化學",
+      "pinyin": "huàxué",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "chemistry",
+      "ankiExample": {
+        "zh": "化学属于理科。",
+        "traditional": "化學屬於理科。",
+        "en": "Chemistry is branch of the natural sciences."
+      },
+      "id": "H2-0029"
+    },
+    {
+      "term": "后背",
+      "traditional": "后背",
+      "pinyin": "hòubèi",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "back (of the body)",
+      "id": "H2-0030"
+    },
+    {
+      "term": "声调",
+      "traditional": "聲調",
+      "pinyin": "shēngdiào",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "tone; note",
+      "id": "H2-0031"
+    },
+    {
+      "term": "夹子",
+      "traditional": "夾子",
+      "pinyin": "jiāzi",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "clip; tongs; folder",
+      "ankiExample": {
+        "zh": "她的头上有个夹子。",
+        "traditional": "她的頭上有個夾子。",
+        "en": "There's a pin/barrette in her hair."
+      },
+      "id": "H2-0032"
+    },
+    {
+      "term": "拼音",
+      "traditional": "拼音",
+      "pinyin": "pīnyīn",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "pinyin; phonetic writing",
+      "id": "H2-0033"
+    },
+    {
+      "term": "提纲",
+      "traditional": "提綱",
+      "pinyin": "tígāng",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "outline; the key point",
+      "ankiExample": {
+        "zh": "他在列提纲。",
+        "traditional": "他在列提綱。",
+        "en": "He's making an outline."
+      },
+      "id": "H2-0034"
+    },
+    {
+      "term": "时差",
+      "traditional": "時差",
+      "pinyin": "shíchā",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "jetlag; time difference",
+      "id": "H2-0035"
+    },
+    {
+      "term": "标点",
+      "traditional": "標點",
+      "pinyin": "biāodiǎn",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "punctuation; punctuation mark; punctuate",
+      "id": "H2-0036"
+    },
+    {
+      "term": "样式",
+      "traditional": "樣式",
+      "pinyin": "yàngshì",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "type; style; form",
+      "ankiExample": {
+        "zh": "这些房子的样式相同。",
+        "traditional": "這些房子的樣式相同。",
+        "en": "These houses are all of the same design."
+      },
+      "id": "H2-0037"
+    },
+    {
+      "term": "桔子",
+      "traditional": "桔子",
+      "pinyin": "júzi",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "tangerine",
+      "ankiExample": {
+        "zh": "我把桔子分成两半。",
+        "traditional": "我把桔子分成兩半。",
+        "en": "I cut the orange into two halves."
+      },
+      "id": "H2-0038"
+    },
+    {
+      "term": "次要",
+      "traditional": "次要",
+      "pinyin": "cìyào",
+      "pos": "Adj",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "secondary; less important",
+      "ankiExample": {
+        "zh": "这个问题很次要，不要太在意。",
+        "traditional": "這個問題很次要，不要太在意。",
+        "en": "This problem is secondary. Don't pay too much attention to it."
+      },
+      "id": "H2-0039"
+    },
+    {
+      "term": "物理",
+      "traditional": "物理",
+      "pinyin": "wùlǐ",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "physics; physical",
+      "ankiExample": {
+        "zh": "爱因斯坦是一位物理学家。",
+        "traditional": "愛因斯坦是一位物理學家。",
+        "en": "Einstein was a physicist."
+      },
+      "id": "H2-0040"
+    },
+    {
+      "term": "猴子",
+      "traditional": "猴子",
+      "pinyin": "hóuzi",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "monkey",
+      "ankiExample": {
+        "zh": "山上的人经常受到猴子骚扰。",
+        "traditional": "山上的人經常受到猴子騷擾。",
+        "en": "People living in the mountain often get harassed by monkeys."
+      },
+      "id": "H2-0041"
+    },
+    {
+      "term": "疼爱",
+      "traditional": "疼愛",
+      "pinyin": "téng ài",
+      "pos": "V",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "love dearly; be very fond of",
+      "ankiExample": {
+        "zh": "妈妈很疼爱我。",
+        "traditional": "媽媽很疼愛我。",
+        "en": "Mom loves me very much."
+      },
+      "id": "H2-0042"
+    },
+    {
+      "term": "着凉",
+      "traditional": "著涼",
+      "pinyin": "zháo liáng",
+      "pos": "V",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "catch a cold",
+      "id": "H2-0043"
+    },
+    {
+      "term": "空闲",
+      "traditional": "空閑",
+      "pinyin": "kòngxián",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "leisure; free time; idle; unused",
+      "ankiExample": {
+        "zh": "她空闲时喜欢看书。",
+        "traditional": "她空閒時喜歡看書。",
+        "en": "She reads in her free time."
+      },
+      "id": "H2-0044"
+    },
+    {
+      "term": "老鼠",
+      "traditional": "老鼠",
+      "pinyin": "lǎoshǔ",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "rat; mouse",
+      "ankiExample": {
+        "zh": "老鼠在偷吃面包。",
+        "traditional": "老鼠在偷吃麵包。",
+        "en": "The mouse is stealing the bread."
+      },
+      "id": "H2-0045"
+    },
+    {
+      "term": "耳环",
+      "traditional": "耳環",
+      "pinyin": "ěrhuán",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "earring",
+      "ankiExample": {
+        "zh": "这对耳环真漂亮。",
+        "traditional": "這對耳環真漂亮。",
+        "en": "This pair of earrings is really beautiful."
+      },
+      "id": "H2-0046"
+    },
+    {
+      "term": "蝴蝶",
+      "traditional": "蝴蝶",
+      "pinyin": "húdié",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "butterfly",
+      "ankiExample": {
+        "zh": "礼盒上打了一个蝴蝶结。",
+        "traditional": "禮盒上打了一個蝴蝶結。",
+        "en": "There is a bow on the gift box."
+      },
+      "id": "H2-0047"
+    },
+    {
+      "term": "车库",
+      "traditional": "車庫",
+      "pinyin": "chēkù",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "garage",
+      "id": "H2-0048"
+    },
+    {
+      "term": "轻视",
+      "traditional": "輕視",
+      "pinyin": "qīngshì",
+      "pos": "V",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "contempt; to scorn; scornful",
+      "id": "H2-0049"
+    },
+    {
+      "term": "退步",
+      "traditional": "退步",
+      "pinyin": "tuìbù",
+      "pos": "",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "to degenerate; to regress",
+      "ankiExample": {
+        "zh": "你的学习成绩退步了。",
+        "traditional": "你的學習成績退步了。",
+        "en": "You have fallen behind in your grades."
+      },
+      "id": "H2-0050"
+    },
+    {
+      "term": "钢铁",
+      "traditional": "鋼鐵",
+      "pinyin": "gāngtiě",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "steel",
+      "ankiExample": {
+        "zh": "这是一座钢铁桥梁。",
+        "traditional": "這是一座鋼鐵橋樑。",
+        "en": "This is a steel bridge."
+      },
+      "id": "H2-0051"
+    },
+    {
+      "term": "国庆节",
+      "traditional": "國慶節",
+      "pinyin": "Guóqìng Jié",
+      "pos": "",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "National Day",
+      "ankiExample": {
+        "zh": "10月1日是中国的国庆节。",
+        "traditional": "10月1日是中國的國慶節。",
+        "en": "October 1 is China's National Day."
+      },
+      "id": "H2-0052"
+    },
+    {
+      "term": "打喷嚏",
+      "traditional": "打噴嚏",
+      "pinyin": "dǎpēntì",
+      "pos": "",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "to sneeze",
+      "ankiExample": {
+        "zh": "她连续打喷嚏。",
+        "traditional": "她連續打噴嚏。",
+        "en": "She sneezed several times in a row."
+      },
+      "id": "H2-0053"
+    },
+    {
+      "term": "摩托车",
+      "traditional": "摩托車",
+      "pinyin": "mótuōchē",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "motorcycle; motorbike",
+      "ankiExample": {
+        "zh": "骑摩托车很危险。",
+        "traditional": "騎摩托車很危險。",
+        "en": "Riding a motorbike is very dangerous."
+      },
+      "id": "H2-0054"
+    },
+    {
+      "term": "日用品",
+      "traditional": "日用品",
+      "pinyin": "rìyòngpǐn",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "daily necessities",
+      "id": "H2-0055"
+    },
+    {
+      "term": "系领带",
+      "traditional": "系領帶",
+      "pinyin": "jìlǐngdài",
+      "pos": "V",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "tie a neck tie",
+      "id": "H2-0056"
+    },
+    {
+      "term": "胆小鬼",
+      "traditional": "膽小鬼",
+      "pinyin": "dǎnxiǎoguǐ",
+      "pos": "N",
+      "level": "5",
+      "levelNum": 5,
+      "hsk2Level": 5,
+      "fallbackMeaning": "coward",
+      "id": "H2-0057"
+    },
+    {
+      "term": "踢足球",
+      "traditional": "踢足球",
+      "pinyin": "tīzúqiú",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 2,
+      "fallbackMeaning": "to play football/soccer",
+      "ankiExample": {
+        "zh": "他们在踢足球。",
+        "traditional": "他們在踢足球。",
+        "en": "They're playing soccer."
+      },
+      "id": "H2-0058"
+    },
+    {
+      "term": "勺子",
+      "traditional": "勺子",
+      "pinyin": "sháozi",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 4,
+      "fallbackMeaning": "spoon; scoop; ladle",
+      "ankiExample": {
+        "zh": "这个 勺子 很 脏。",
+        "traditional": "這個 勺子 很 髒。",
+        "en": "This spoon is very dirty."
+      },
+      "id": "H2-0059"
+    },
+    {
+      "term": "油炸",
+      "traditional": "油炸",
+      "pinyin": "yóuzhá",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 5,
+      "fallbackMeaning": "deep fry",
+      "id": "H2-0060"
+    },
+    {
+      "term": "结账",
+      "traditional": "結賬",
+      "pinyin": "jiézhàng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 5,
+      "fallbackMeaning": "pay the bill; settle accounts",
+      "id": "H2-0061",
+      "ankiExample": {
+        "zh": "服务员，麻烦帮我们结账。",
+        "en": "Waiter, could we have the bill please?"
+      }
+    },
+    {
+      "term": "麦克风",
+      "traditional": "麥克風",
+      "pinyin": "màikèfēng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 5,
+      "fallbackMeaning": "microphone",
+      "id": "H2-0062"
+    },
+    {
+      "term": "咋",
+      "traditional": "咋",
+      "pinyin": "zǎ",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "how",
+      "id": "H2-0063"
+    },
+    {
+      "term": "啥",
+      "traditional": "啥",
+      "pinyin": "shá",
+      "pos": "Pron",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(spoken) what",
+      "id": "H2-0064"
+    },
+    {
+      "term": "嗨",
+      "traditional": "嗨",
+      "pinyin": "hāi",
+      "pos": "Intj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hey/hi (loanword); oh; alas;",
+      "id": "H2-0065"
+    },
+    {
+      "term": "晾",
+      "traditional": "晾",
+      "pinyin": "liàng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "dry in the air/sun; (colloquial) snub or ignore",
+      "ankiExample": {
+        "zh": "既然天晴了，我们把衣服晾了吧。",
+        "traditional": "既然天晴了，我們把衣服晾了吧。",
+        "en": "Since the weather became sunny, let's hang our clothes."
+      },
+      "id": "H2-0066"
+    },
+    {
+      "term": "熨",
+      "traditional": "熨",
+      "pinyin": "yùn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "iron; press",
+      "ankiExample": {
+        "zh": "你 记得 关 电熨斗 吗？",
+        "traditional": "你 記得 關 電熨斗 嗎？",
+        "en": "Did you remember to turn off the iron?"
+      },
+      "id": "H2-0067"
+    },
+    {
+      "term": "甭",
+      "traditional": "甭",
+      "pinyin": "béng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "need not; (contraction of 不 and 用)",
+      "id": "H2-0068",
+      "ankiExample": {
+        "zh": "这点小事你甭操心，交给我吧。",
+        "en": "You don't need to worry about this small matter—leave it to me."
+      }
+    },
+    {
+      "term": "疤",
+      "traditional": "疤",
+      "pinyin": "bā",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "scar",
+      "id": "H2-0069",
+      "ankiExample": {
+        "zh": "他膝盖上还留着小时候摔伤的疤。",
+        "en": "He still has a scar on his knee from falling as a child."
+      }
+    },
+    {
+      "term": "瘸",
+      "traditional": "瘸",
+      "pinyin": "qué",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "lame",
+      "id": "H2-0070",
+      "ankiExample": {
+        "zh": "那条流浪狗的后腿有点瘸。",
+        "en": "That stray dog has a slight limp in its hind leg."
+      }
+    },
+    {
+      "term": "眯",
+      "traditional": "瞇",
+      "pinyin": "mī",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to squint; to take a nap",
+      "id": "H2-0071"
+    },
+    {
+      "term": "荤",
+      "traditional": "葷",
+      "pinyin": "hūn",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "meat or fish dish; pungent vegetables forbidden to Buddhist vegetarians",
+      "id": "H2-0072",
+      "ankiExample": {
+        "zh": "我们点两个素菜和两个荤菜吧。",
+        "en": "Let's order two vegetarian dishes and two meat dishes."
+      }
+    },
+    {
+      "term": "上进",
+      "traditional": "上進",
+      "pinyin": "shàngjìn",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "make forward progress; do better",
+      "id": "H2-0073"
+    },
+    {
+      "term": "严寒",
+      "traditional": "嚴寒",
+      "pinyin": "yánhán",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "bitter cold; severe winter",
+      "id": "H2-0074"
+    },
+    {
+      "term": "之际",
+      "traditional": "之際",
+      "pinyin": "zhījì",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "during; at the time of; the time when something happens",
+      "id": "H2-0075"
+    },
+    {
+      "term": "乌黑",
+      "traditional": "烏黑",
+      "pinyin": "wūhēi",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "jet-black; pitch-black",
+      "id": "H2-0076",
+      "ankiExample": {
+        "zh": "她有一头乌黑亮丽的长发。",
+        "en": "She has a head of jet-black, shiny long hair."
+      }
+    },
+    {
+      "term": "乡镇",
+      "traditional": "鄉鎮",
+      "pinyin": "xiāngzhèn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "village and town",
+      "id": "H2-0077",
+      "ankiExample": {
+        "zh": "近年来，这里的乡镇经济取得了很大发展。",
+        "en": "In recent years, the local township economy here has made great progress."
+      }
+    },
+    {
+      "term": "亏待",
+      "traditional": "虧待",
+      "pinyin": "kuīdài",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "treat sb. unfairly",
+      "id": "H2-0078",
+      "ankiExample": {
+        "zh": "只要你认真工作，公司绝不会亏待你。",
+        "en": "As long as you work hard, the company will never treat you unfairly."
+      }
+    },
+    {
+      "term": "仓促",
+      "traditional": "倉促",
+      "pinyin": "cāngcù",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hurried",
+      "id": "H2-0079"
+    },
+    {
+      "term": "以至",
+      "traditional": "以至",
+      "pinyin": "yǐzhì",
+      "pos": "Conj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "down to; up to; to such an extent as to...",
+      "id": "H2-0080"
+    },
+    {
+      "term": "任性",
+      "traditional": "任性",
+      "pinyin": "rènxìng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "willful; headstrong",
+      "id": "H2-0081"
+    },
+    {
+      "term": "传单",
+      "traditional": "傳單",
+      "pinyin": "chuándān",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "leaflet; flier; pamphlet",
+      "id": "H2-0082",
+      "ankiExample": {
+        "zh": "地铁口有人在发新开健身房的传单。",
+        "en": "Someone at the subway exit is handing out flyers for a new gym."
+      }
+    },
+    {
+      "term": "伶俐",
+      "traditional": "伶俐",
+      "pinyin": "línglì",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "clever; witty; intelligent",
+      "id": "H2-0083"
+    },
+    {
+      "term": "体裁",
+      "traditional": "體裁",
+      "pinyin": "tǐcái",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "types or forms of literature",
+      "id": "H2-0084",
+      "ankiExample": {
+        "zh": "散文和小说是两种不同的文学体裁。",
+        "en": "Essays and novels are two different literary genres."
+      }
+    },
+    {
+      "term": "作息",
+      "traditional": "作息",
+      "pinyin": "zuòxī",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "work and rest",
+      "ankiExample": {
+        "zh": "上班时间变了，我调整了作息时间。",
+        "traditional": "上班時間變了，我調整了作息時間。",
+        "en": "My work schedule changed, so I adjusted my resting times."
+      },
+      "id": "H2-0085"
+    },
+    {
+      "term": "佳肴",
+      "traditional": "佳肴",
+      "pinyin": "jiāyáo",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "delicacy; good food",
+      "id": "H2-0086",
+      "ankiExample": {
+        "zh": "除夕夜的餐桌上摆满了各种美味佳肴。",
+        "en": "The New Year's Eve dinner table was filled with all kinds of delicious dishes."
+      }
+    },
+    {
+      "term": "侄子",
+      "traditional": "侄子",
+      "pinyin": "zhízi",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "nephew; brother's son or daughter",
+      "id": "H2-0087"
+    },
+    {
+      "term": "侥幸",
+      "traditional": "僥幸",
+      "pinyin": "jiǎoxìng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "by luck; by a fluke",
+      "ankiExample": {
+        "zh": "很侥幸没有人受伤。",
+        "traditional": "很僥倖沒有人受傷。",
+        "en": "Luckily, nobody got hurt."
+      },
+      "id": "H2-0088"
+    },
+    {
+      "term": "候选",
+      "traditional": "候選",
+      "pinyin": "hòuxuǎn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "candidate",
+      "id": "H2-0089"
+    },
+    {
+      "term": "债券",
+      "traditional": "債券",
+      "pinyin": "zhàiquàn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "bond",
+      "id": "H2-0090",
+      "ankiExample": {
+        "zh": "相比股票，国债这类债券的风险通常更低。",
+        "en": "Compared with stocks, bonds like government bonds usually carry lower risk."
+      }
+    },
+    {
+      "term": "做主",
+      "traditional": "做主",
+      "pinyin": "zuòzhǔ",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "decide; take the responsibility for a decision",
+      "id": "H2-0091"
+    },
+    {
+      "term": "冰雹",
+      "traditional": "冰雹",
+      "pinyin": "bīngbáo",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hail",
+      "id": "H2-0092"
+    },
+    {
+      "term": "冷却",
+      "traditional": "冷卻",
+      "pinyin": "lěngquè",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cooling; cool off",
+      "id": "H2-0093"
+    },
+    {
+      "term": "出神",
+      "traditional": "出神",
+      "pinyin": "chū shén",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "be lost in thought; entranced; preoccupation; Trance (music genre)",
+      "id": "H2-0094"
+    },
+    {
+      "term": "剪彩",
+      "traditional": "剪彩",
+      "pinyin": "jiǎn cǎi",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cut the ribbon at an opening ceremony",
+      "id": "H2-0095",
+      "ankiExample": {
+        "zh": "市长受邀出席新博物馆的开幕剪彩仪式。",
+        "en": "The mayor was invited to attend the ribbon-cutting ceremony for the new museum."
+      }
+    },
+    {
+      "term": "包庇",
+      "traditional": "包庇",
+      "pinyin": "bāobì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to shield; to harbor; cover up",
+      "id": "H2-0096",
+      "ankiExample": {
+        "zh": "任何人都不能包庇违法犯罪行为。",
+        "en": "No one is allowed to cover up illegal or criminal acts."
+      }
+    },
+    {
+      "term": "历代",
+      "traditional": "歷代",
+      "pinyin": "lìdài",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "successive dynasties; past dynasties",
+      "id": "H2-0097",
+      "ankiExample": {
+        "zh": "这座古塔经过历代修缮，至今保存完好。",
+        "en": "Repaired by successive generations, this ancient pagoda remains well preserved today."
+      }
+    },
+    {
+      "term": "厌恶",
+      "traditional": "厭惡",
+      "pinyin": "yànwù",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "loathe; to hate; detest",
+      "ankiExample": {
+        "zh": "蟑螂让人厌恶。",
+        "traditional": "蟑螂讓人厭惡。",
+        "en": "Cockroaches are disgusting."
+      },
+      "id": "H2-0098"
+    },
+    {
+      "term": "反之",
+      "traditional": "反之",
+      "pinyin": "fǎnzhī",
+      "pos": "Conj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "whereas...; on the other hand ...; conversely ...",
+      "id": "H2-0099",
+      "ankiExample": {
+        "zh": "多运动有助于身体健康，反之，久坐不动容易生病。",
+        "en": "Regular exercise promotes good health; conversely, sitting all day makes illness more likely."
+      }
+    },
+    {
+      "term": "反射",
+      "traditional": "反射",
+      "pinyin": "fǎnshè",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "reflex; reflection (from a mirror, etc.)",
+      "id": "H2-0100",
+      "ankiExample": {
+        "zh": "平静的湖面反射出天空的蓝光。",
+        "en": "The calm surface of the lake reflects the blue light of the sky."
+      }
+    },
+    {
+      "term": "发呆",
+      "traditional": "發呆",
+      "pinyin": "fādāi",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "stare blankly; daze off",
+      "ankiExample": {
+        "zh": "她在发呆。",
+        "traditional": "她在發呆。",
+        "en": "She is staring blankly."
+      },
+      "id": "H2-0101"
+    },
+    {
+      "term": "受罪",
+      "traditional": "受罪",
+      "pinyin": "shòuzuì",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "endure hardships; have a hard time",
+      "id": "H2-0102",
+      "ankiExample": {
+        "zh": "大热天没有空调，真是让人受罪。",
+        "en": "Having no air conditioning on a scorching hot day is pure misery."
+      }
+    },
+    {
+      "term": "变故",
+      "traditional": "變故",
+      "pinyin": "biàngù",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "unforeseen event; accident",
+      "id": "H2-0103"
+    },
+    {
+      "term": "合算",
+      "traditional": "合算",
+      "pinyin": "hésuàn",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "worthwhile; reckon up",
+      "id": "H2-0104",
+      "ankiExample": {
+        "zh": "这套教材质量很好，价格也很合算。",
+        "en": "This textbook set is high quality and a very good deal."
+      }
+    },
+    {
+      "term": "名次",
+      "traditional": "名次",
+      "pinyin": "míngcì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "position in a ranking of names",
+      "id": "H2-0105"
+    },
+    {
+      "term": "吝啬",
+      "traditional": "吝嗇",
+      "pinyin": "lìnsè",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "stingy; mean; miserly",
+      "ankiExample": {
+        "zh": "他非常吝啬。",
+        "traditional": "他非常吝嗇。",
+        "en": "He's very stingy."
+      },
+      "id": "H2-0106"
+    },
+    {
+      "term": "启程",
+      "traditional": "啟程",
+      "pinyin": "qǐchéng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "set out on a journey",
+      "ankiExample": {
+        "zh": "我们马上就要启程了。",
+        "traditional": "我們馬上就要啟程了。",
+        "en": "We're leaving in a moment."
+      },
+      "id": "H2-0107"
+    },
+    {
+      "term": "周折",
+      "traditional": "周折",
+      "pinyin": "zhōuzhé",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "setback; twists and turns; problem; complication",
+      "id": "H2-0108",
+      "ankiExample": {
+        "zh": "这个项目经历了不少周折，但最终顺利完成了。",
+        "en": "This project went through quite a few twists and turns, but it succeeded in the end."
+      }
+    },
+    {
+      "term": "周转",
+      "traditional": "周轉",
+      "pinyin": "zhōuzhuǎn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "turnover (in cash or personnel); have enough resources to cover a need",
+      "id": "H2-0109",
+      "ankiExample": {
+        "zh": "小店最近资金周转有些困难。",
+        "en": "The small shop has been having some cash-flow difficulties lately."
+      }
+    },
+    {
+      "term": "呻吟",
+      "traditional": "呻吟",
+      "pinyin": "shēnyín",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to moan; to groan",
+      "id": "H2-0110"
+    },
+    {
+      "term": "啰唆",
+      "traditional": "啰唆",
+      "pinyin": "luōsuo",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "long-winded; wordy; troublesome; pesky",
+      "id": "H2-0111",
+      "ankiExample": {
+        "zh": "奶奶虽然爱啰唆，但都是为了我好。",
+        "en": "Although Grandma can be long-winded, it's always for my own good."
+      }
+    },
+    {
+      "term": "嘈杂",
+      "traditional": "嘈雜",
+      "pinyin": "cáozá",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "noisy; raucous",
+      "id": "H2-0112"
+    },
+    {
+      "term": "固体",
+      "traditional": "固體",
+      "pinyin": "gùtǐ",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "solid",
+      "id": "H2-0113"
+    },
+    {
+      "term": "固有",
+      "traditional": "固有",
+      "pinyin": "gùyǒu",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "intrinsic/inherent to something; native",
+      "id": "H2-0114"
+    },
+    {
+      "term": "地势",
+      "traditional": "地勢",
+      "pinyin": "dìshì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "terrain; topography of a place",
+      "id": "H2-0115"
+    },
+    {
+      "term": "堆积",
+      "traditional": "堆積",
+      "pinyin": "duījī",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "pile up; accumulate",
+      "id": "H2-0116",
+      "ankiExample": {
+        "zh": "仓库里堆积了许多还没来得及清理的旧货。",
+        "en": "A lot of old stock waiting to be cleared out has piled up in the warehouse."
+      }
+    },
+    {
+      "term": "壮烈",
+      "traditional": "壯烈",
+      "pinyin": "zhuàngliè",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "brave and honorable",
+      "id": "H2-0117",
+      "ankiExample": {
+        "zh": "人们永远铭记那些壮烈牺牲的英雄。",
+        "en": "People will forever remember those heroes who sacrificed themselves heroically."
+      }
+    },
+    {
+      "term": "声势",
+      "traditional": "聲勢",
+      "pinyin": "shēngshì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "momentum; fame and power; prestige",
+      "ankiExample": {
+        "zh": "游行的队伍声势浩大。",
+        "traditional": "遊行的隊伍聲勢浩大。",
+        "en": "The demonstration was massive."
+      },
+      "id": "H2-0118"
+    },
+    {
+      "term": "备份",
+      "traditional": "備份",
+      "pinyin": "bèifèn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to back up; a backup",
+      "id": "H2-0119"
+    },
+    {
+      "term": "夕阳",
+      "traditional": "夕陽",
+      "pinyin": "xīyáng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "setting sun",
+      "ankiExample": {
+        "zh": "海边的夕阳很美。",
+        "traditional": "海邊的夕陽很美。",
+        "en": "The sun setting on the sea is very beautiful."
+      },
+      "id": "H2-0120"
+    },
+    {
+      "term": "外向",
+      "traditional": "外向",
+      "pinyin": "wàixiàng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "extroverted; export-oriented (economy)",
+      "ankiExample": {
+        "zh": "梁 先生 是 一个 性格 外向 的 人。",
+        "traditional": "梁 先生 是 一個 性格 外向 的 人。",
+        "en": "Mr. Liang is an extrovert."
+      },
+      "id": "H2-0121"
+    },
+    {
+      "term": "失事",
+      "traditional": "失事",
+      "pinyin": "shī shì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "be involved in a crash; (have an) accident",
+      "id": "H2-0122"
+    },
+    {
+      "term": "夹杂",
+      "traditional": "夾雜",
+      "pinyin": "jiāzá",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "mix together; have two dissimilar substances mixed together",
+      "ankiExample": {
+        "zh": "空气中夹杂着花儿的芳香。",
+        "traditional": "空氣中夾雜著花兒的芳香。",
+        "en": "Mingled up with the air was the fragrance of flowers."
+      },
+      "id": "H2-0123"
+    },
+    {
+      "term": "奖赏",
+      "traditional": "獎賞",
+      "pinyin": "jiǎngshǎng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to reward",
+      "id": "H2-0124",
+      "ankiExample": {
+        "zh": "老板决定给表现出色的团队一笔丰厚的奖赏。",
+        "en": "The boss decided to give the outstanding team a generous reward."
+      }
+    },
+    {
+      "term": "姑且",
+      "traditional": "姑且",
+      "pinyin": "gūqiě",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "temporarily; the time being",
+      "id": "H2-0125"
+    },
+    {
+      "term": "威望",
+      "traditional": "威望",
+      "pinyin": "wēiwàng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "prestige",
+      "id": "H2-0126",
+      "ankiExample": {
+        "zh": "这位老教授在学术界享有很高的威望。",
+        "en": "This senior professor enjoys high prestige in academia."
+      }
+    },
+    {
+      "term": "媒介",
+      "traditional": "媒介",
+      "pinyin": "méijiè",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "media; medium",
+      "ankiExample": {
+        "zh": "报纸是一种媒介。",
+        "traditional": "報紙是一種媒介。",
+        "en": "Newspapers are a form of media."
+      },
+      "id": "H2-0127"
+    },
+    {
+      "term": "季军",
+      "traditional": "季軍",
+      "pinyin": "jìjūn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "third in a race; bronze medalist",
+      "id": "H2-0128",
+      "ankiExample": {
+        "zh": "她在这次国际马拉松比赛中获得了季军。",
+        "en": "She won third place in this international marathon."
+      }
+    },
+    {
+      "term": "宁肯",
+      "traditional": "寧肯",
+      "pinyin": "nìngkěn",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "would rather ...; it would be better",
+      "id": "H2-0129"
+    },
+    {
+      "term": "安详",
+      "traditional": "安詳",
+      "pinyin": "ānxiáng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "serene; composed",
+      "id": "H2-0130"
+    },
+    {
+      "term": "审理",
+      "traditional": "審理",
+      "pinyin": "shěnlǐ",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hear (a case)",
+      "id": "H2-0131"
+    },
+    {
+      "term": "家常",
+      "traditional": "家常",
+      "pinyin": "jiācháng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "the daily life of a family; home-style (food)",
+      "ankiExample": {
+        "zh": "他们在一起叙家常。",
+        "traditional": "他們在一起敘家常。",
+        "en": "They're chitchatting about family stuff."
+      },
+      "id": "H2-0132"
+    },
+    {
+      "term": "容器",
+      "traditional": "容器",
+      "pinyin": "róngqì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "container; receptacle; vessel",
+      "id": "H2-0133"
+    },
+    {
+      "term": "容貌",
+      "traditional": "容貌",
+      "pinyin": "róngmào",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "facial features; looks; appearance",
+      "id": "H2-0134"
+    },
+    {
+      "term": "寒暄",
+      "traditional": "寒暄",
+      "pinyin": "hánxuān",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "exchanging conventional greetings; winter and summer",
+      "id": "H2-0135"
+    },
+    {
+      "term": "将就",
+      "traditional": "將就",
+      "pinyin": "jiāngjiu",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "put up with; accept somewhat reluctantly",
+      "id": "H2-0136"
+    },
+    {
+      "term": "尚且",
+      "traditional": "尚且",
+      "pinyin": "shàngqiě",
+      "pos": "Conj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "yet; still; even; also",
+      "id": "H2-0137",
+      "ankiExample": {
+        "zh": "连专业选手尚且觉得困难，更别说初学者了。",
+        "en": "Even professional players find it difficult, let alone beginners."
+      }
+    },
+    {
+      "term": "屁股",
+      "traditional": "屁股",
+      "pinyin": "pìgu",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "butt; rear; rump",
+      "id": "H2-0138"
+    },
+    {
+      "term": "屏障",
+      "traditional": "屏障",
+      "pinyin": "píngzhàng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "wall; barrier; protective screen",
+      "id": "H2-0139",
+      "ankiExample": {
+        "zh": "这片茂密的防风林是保护农田的天然屏障。",
+        "en": "This dense windbreak forest serves as a natural barrier protecting the farmland."
+      }
+    },
+    {
+      "term": "崇敬",
+      "traditional": "崇敬",
+      "pinyin": "chóngjìng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "revere; admire; veneration",
+      "id": "H2-0140",
+      "ankiExample": {
+        "zh": "他一生致力公益，深受大家崇敬。",
+        "en": "He dedicated his life to public welfare and is deeply revered by everyone."
+      }
+    },
+    {
+      "term": "巴结",
+      "traditional": "巴結",
+      "pinyin": "bājie",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to fawn on; curry favor with",
+      "id": "H2-0141",
+      "ankiExample": {
+        "zh": "他从不靠巴结上司来争取升职。",
+        "en": "He never curries favor with his bosses to get promoted."
+      }
+    },
+    {
+      "term": "布告",
+      "traditional": "布告",
+      "pinyin": "bùgào",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "notice; bulletin",
+      "id": "H2-0142"
+    },
+    {
+      "term": "干劲",
+      "traditional": "干勁",
+      "pinyin": "gànjìn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "enthusiasm; energy; drive",
+      "id": "H2-0143"
+    },
+    {
+      "term": "平行",
+      "traditional": "平行",
+      "pinyin": "píngxíng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "parallel; concurrent",
+      "id": "H2-0144"
+    },
+    {
+      "term": "庄重",
+      "traditional": "庄重",
+      "pinyin": "zhuāngzhòng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "grave; solemn; dignified",
+      "id": "H2-0145"
+    },
+    {
+      "term": "床单",
+      "traditional": "床單",
+      "pinyin": "chuángdān",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "bed sheet",
+      "id": "H2-0146"
+    },
+    {
+      "term": "序言",
+      "traditional": "序言",
+      "pinyin": "xùyán",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "preface of a book, used to explain the book's objective",
+      "ankiExample": {
+        "zh": "新书的序言由他执笔。",
+        "traditional": "新書的序言由他執筆。",
+        "en": "The new book's preface is written by him."
+      },
+      "id": "H2-0147"
+    },
+    {
+      "term": "开明",
+      "traditional": "開明",
+      "pinyin": "kāimíng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "enlightened; open-minded",
+      "id": "H2-0148"
+    },
+    {
+      "term": "急切",
+      "traditional": "急切",
+      "pinyin": "jíqiè",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "eager; impatient; imperative",
+      "ankiExample": {
+        "zh": "我急切地盼望着回家。",
+        "traditional": "我急切地盼望著回家。",
+        "en": "I'm eagerly looking forward to getting home."
+      },
+      "id": "H2-0149"
+    },
+    {
+      "term": "性感",
+      "traditional": "性感",
+      "pinyin": "xìnggǎn",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sex appeal; sexy; sexuality",
+      "id": "H2-0150"
+    },
+    {
+      "term": "总和",
+      "traditional": "總和",
+      "pinyin": "zǒnghé",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sum",
+      "id": "H2-0151"
+    },
+    {
+      "term": "情理",
+      "traditional": "情理",
+      "pinyin": "qínglǐ",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "reason; sense",
+      "id": "H2-0152"
+    },
+    {
+      "term": "惊动",
+      "traditional": "驚動",
+      "pinyin": "jīngdòng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "alarm; alert; startle; disturb",
+      "id": "H2-0153",
+      "ankiExample": {
+        "zh": "半夜的警报声惊动了整栋楼的居民。",
+        "en": "The midnight alarm startled the residents of the entire building."
+      }
+    },
+    {
+      "term": "成心",
+      "traditional": "成心",
+      "pinyin": "chéngxīn",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "intentional; deliberate; with prior intent",
+      "id": "H2-0154",
+      "ankiExample": {
+        "zh": "对不起，我真不是成心把你的杯子打碎的。",
+        "en": "I'm sorry—I really didn't break your cup on purpose."
+      }
+    },
+    {
+      "term": "才干",
+      "traditional": "才干",
+      "pinyin": "cáigàn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "ability; competence",
+      "ankiExample": {
+        "zh": "他很有政治才干。",
+        "traditional": "他很有政治才幹。",
+        "en": "He's very skillful at politics."
+      },
+      "id": "H2-0155"
+    },
+    {
+      "term": "托运",
+      "traditional": "托運",
+      "pinyin": "tuōyùn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "check in (baggage); consign for shipment",
+      "ankiExample": {
+        "zh": "他打算托运他的行李。",
+        "traditional": "他打算託運他的行李。",
+        "en": "He plans to check in his luggage."
+      },
+      "id": "H2-0156"
+    },
+    {
+      "term": "扩充",
+      "traditional": "擴充",
+      "pinyin": "kuòchōng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "expand; extend",
+      "id": "H2-0157",
+      "ankiExample": {
+        "zh": "随着业务增长，公司计划今年扩充研发团队。",
+        "en": "As the business grows, the company plans to expand its R&D team this year."
+      }
+    },
+    {
+      "term": "投掷",
+      "traditional": "投擲",
+      "pinyin": "tóuzhì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "throw something a long distance; hurl",
+      "id": "H2-0158"
+    },
+    {
+      "term": "挑拨",
+      "traditional": "挑撥",
+      "pinyin": "tiǎobō",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "incite disharmony; provoke; stir up tension in others",
+      "ankiExample": {
+        "zh": "千万不要挑拨夫妻关系。",
+        "traditional": "千萬不要挑撥夫妻關係。",
+        "en": "Never sow discord between husband and wife."
+      },
+      "id": "H2-0159"
+    },
+    {
+      "term": "挺拔",
+      "traditional": "挺拔",
+      "pinyin": "tǐngbá",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "tall and straight",
+      "id": "H2-0160",
+      "ankiExample": {
+        "zh": "道路两旁种满了高大挺拔的白杨树。",
+        "en": "Both sides of the road are lined with tall, straight poplar trees."
+      }
+    },
+    {
+      "term": "推论",
+      "traditional": "推論",
+      "pinyin": "tuīlùn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "infer; a deduction; a corollary",
+      "id": "H2-0161",
+      "ankiExample": {
+        "zh": "根据目前的实验数据，我们可以得出这个推论。",
+        "en": "Based on the current experimental data, we can draw this inference."
+      }
+    },
+    {
+      "term": "插座",
+      "traditional": "插座",
+      "pinyin": "chāzuò",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "power socket",
+      "id": "H2-0162"
+    },
+    {
+      "term": "摘要",
+      "traditional": "摘要",
+      "pinyin": "zhāiyào",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "summary; abstract",
+      "id": "H2-0163"
+    },
+    {
+      "term": "撤退",
+      "traditional": "撤退",
+      "pinyin": "chètuì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "retreat",
+      "id": "H2-0164"
+    },
+    {
+      "term": "播种",
+      "traditional": "播種",
+      "pinyin": "bōzhòng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sow seeds; sowing; seed",
+      "ankiExample": {
+        "zh": "他在田里播种。",
+        "traditional": "他在田裏播種。",
+        "en": "He's sowing the fields."
+      },
+      "id": "H2-0165"
+    },
+    {
+      "term": "操练",
+      "traditional": "操練",
+      "pinyin": "cāoliàn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to drill; to practice",
+      "ankiExample": {
+        "zh": "士兵们正在操练。",
+        "traditional": "士兵們正在操練。",
+        "en": "The soldiers are performing a drill."
+      },
+      "id": "H2-0166"
+    },
+    {
+      "term": "支流",
+      "traditional": "支流",
+      "pinyin": "zhīliú",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "tributary; minor aspect; offshoot",
+      "id": "H2-0167"
+    },
+    {
+      "term": "攻克",
+      "traditional": "攻克",
+      "pinyin": "gōngkè",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to capture; to take",
+      "id": "H2-0168",
+      "ankiExample": {
+        "zh": "科研团队经过三年努力，终于攻克了这项技术难关。",
+        "en": "After three years of effort, the research team finally overcame this technical hurdle."
+      }
+    },
+    {
+      "term": "放射",
+      "traditional": "放射",
+      "pinyin": "fàngshè",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "radiate; radioactive",
+      "ankiExample": {
+        "zh": "铀是放射性金属。",
+        "traditional": "鈾是放射性金屬。",
+        "en": "Uranium is a type of radioactive metal."
+      },
+      "id": "H2-0169"
+    },
+    {
+      "term": "敌视",
+      "traditional": "敵視",
+      "pinyin": "díshì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "be hostile; adopt a negative attitude towards",
+      "id": "H2-0170",
+      "ankiExample": {
+        "zh": "双方通过真诚沟通，消除了彼此之间的敌视情绪。",
+        "en": "Through sincere communication, both sides dispelled their mutual hostility."
+      }
+    },
+    {
+      "term": "断绝",
+      "traditional": "斷絕",
+      "pinyin": "duànjué",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sever; break off",
+      "id": "H2-0171"
+    },
+    {
+      "term": "方位",
+      "traditional": "方位",
+      "pinyin": "fāngwèi",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "position; direction; points of the compass; bearing",
+      "id": "H2-0172"
+    },
+    {
+      "term": "方圆",
+      "traditional": "方圓",
+      "pinyin": "fāngyuán",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "circumference; neighborhood; vicinity",
+      "id": "H2-0173",
+      "ankiExample": {
+        "zh": "方圆十公里内只有这一家加油站。",
+        "en": "This is the only gas station within a ten-kilometer radius."
+      }
+    },
+    {
+      "term": "施展",
+      "traditional": "施展",
+      "pinyin": "shīzhǎn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "use fully; put to good use",
+      "id": "H2-0174",
+      "ankiExample": {
+        "zh": "这个新平台给了年轻设计师充分施展才华的机会。",
+        "en": "This new platform gives young designers the chance to fully showcase their talents."
+      }
+    },
+    {
+      "term": "无赖",
+      "traditional": "無賴",
+      "pinyin": "wúlài",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hoodlum; rascal; rogue; rascally; scoundrelly",
+      "id": "H2-0175"
+    },
+    {
+      "term": "暂且",
+      "traditional": "暫且",
+      "pinyin": "zànqiě",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "for the moment; for the time being; temporarily",
+      "id": "H2-0176",
+      "ankiExample": {
+        "zh": "这个问题暂且放一放，我们先讨论下一步计划。",
+        "en": "Let's set this issue aside for now and discuss the next step first."
+      }
+    },
+    {
+      "term": "曲子",
+      "traditional": "曲子",
+      "pinyin": "qǔzi",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "folk tune; music; melody",
+      "ankiExample": {
+        "zh": "她完整的演奏了一支曲子。",
+        "traditional": "她完整的演奏了一支曲子。",
+        "en": "She's played a complete piece."
+      },
+      "id": "H2-0177"
+    },
+    {
+      "term": "更正",
+      "traditional": "更正",
+      "pinyin": "gēngzhèng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "correct; correction",
+      "id": "H2-0178"
+    },
+    {
+      "term": "服气",
+      "traditional": "服氣",
+      "pinyin": "fúqì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "be convinced",
+      "id": "H2-0179"
+    },
+    {
+      "term": "条理",
+      "traditional": "條理",
+      "pinyin": "tiáolǐ",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "consecutive; arrangement; orderliness",
+      "id": "H2-0180"
+    },
+    {
+      "term": "查获",
+      "traditional": "查獲",
+      "pinyin": "cháhuò",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "investigate and capture (a criminal); ferret out",
+      "id": "H2-0181",
+      "ankiExample": {
+        "zh": "海关在口岸查获了一批走私物品。",
+        "en": "Customs tracked down and seized a batch of smuggled goods at the port."
+      }
+    },
+    {
+      "term": "柴油",
+      "traditional": "柴油",
+      "pinyin": "cháiyóu",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "diesel fuel; kerosene",
+      "id": "H2-0182"
+    },
+    {
+      "term": "标记",
+      "traditional": "標記",
+      "pinyin": "biāojì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sign; mark; symbol",
+      "id": "H2-0183",
+      "ankiExample": {
+        "zh": "我在地图上用红笔做了几个标记。",
+        "en": "I made a few marks on the map with a red pen."
+      }
+    },
+    {
+      "term": "案例",
+      "traditional": "案例",
+      "pinyin": "ànlì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(Law) case",
+      "ankiExample": {
+        "zh": "他援用生动的案例来讲解。",
+        "traditional": "他援用生動的案例來講解。",
+        "en": "He explains by citing vivid cases."
+      },
+      "id": "H2-0184"
+    },
+    {
+      "term": "棕色",
+      "traditional": "棕色",
+      "pinyin": "zōngsè",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "brown (the color)",
+      "id": "H2-0185"
+    },
+    {
+      "term": "椭圆",
+      "traditional": "橢圓",
+      "pinyin": "tuǒyuán",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "ellipse; oval",
+      "id": "H2-0186"
+    },
+    {
+      "term": "次品",
+      "traditional": "次品",
+      "pinyin": "cìpǐn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "defective or substandard products",
+      "id": "H2-0187"
+    },
+    {
+      "term": "次序",
+      "traditional": "次序",
+      "pinyin": "cìxù",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sequence; order",
+      "ankiExample": {
+        "zh": "公路上的交通次序良好。",
+        "traditional": "公路上的交通次序良好。",
+        "en": "Traffic on the highway is proceeding in an orderly fashion."
+      },
+      "id": "H2-0188"
+    },
+    {
+      "term": "款待",
+      "traditional": "款待",
+      "pinyin": "kuǎndài",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to entertain (guests)",
+      "id": "H2-0189"
+    },
+    {
+      "term": "正月",
+      "traditional": "正月",
+      "pinyin": "zhēngyuè",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "the first month of the lunar calendar",
+      "id": "H2-0190",
+      "ankiExample": {
+        "zh": "每年农历正月十五是元宵节。",
+        "en": "The fifteenth day of the first lunar month every year is the Lantern Festival."
+      }
+    },
+    {
+      "term": "正气",
+      "traditional": "正氣",
+      "pinyin": "zhèngqì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "healthy environment; healthy atmosphere",
+      "id": "H2-0191",
+      "ankiExample": {
+        "zh": "社会需要弘扬正直善良的正气。",
+        "en": "Society needs to promote a healthy spirit of integrity and kindness."
+      }
+    },
+    {
+      "term": "正经",
+      "traditional": "正經",
+      "pinyin": "zhèngjing",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "decent; serious; standard; really",
+      "id": "H2-0192"
+    },
+    {
+      "term": "正负",
+      "traditional": "正負",
+      "pinyin": "zhèngfù",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "positive and negative; plus-minus",
+      "id": "H2-0193",
+      "ankiExample": {
+        "zh": "安装电池时一定要注意正负两极的方向。",
+        "en": "Be sure to check the positive and negative poles when installing batteries."
+      }
+    },
+    {
+      "term": "母语",
+      "traditional": "母語",
+      "pinyin": "mǔyǔ",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "native/mother tongue",
+      "ankiExample": {
+        "zh": "英语是我的母语。",
+        "traditional": "英語是我的母語。",
+        "en": "English is my native language."
+      },
+      "id": "H2-0194"
+    },
+    {
+      "term": "气功",
+      "traditional": "氣功",
+      "pinyin": "qìgōng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "Qi Gong, a system of deep breathing exercises",
+      "id": "H2-0195",
+      "ankiExample": {
+        "zh": "每天清晨都有许多老人在公园里练气功。",
+        "en": "Every early morning, many seniors practice qigong in the park."
+      }
+    },
+    {
+      "term": "气压",
+      "traditional": "氣壓",
+      "pinyin": "qìyā",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "atmospheric pressure; barometric pressure",
+      "ankiExample": {
+        "zh": "我们在测量大气压力。",
+        "traditional": "我們在測量大氣壓力。",
+        "en": "We're measuring atmospheric pressure."
+      },
+      "id": "H2-0196"
+    },
+    {
+      "term": "气概",
+      "traditional": "氣概",
+      "pinyin": "qìgài",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "mettle; spirit; gumption",
+      "id": "H2-0197",
+      "ankiExample": {
+        "zh": "面对巨大挫折，她依然展现出不屈的英雄气概。",
+        "en": "In the face of major setbacks, she still showed an unyielding spirit."
+      }
+    },
+    {
+      "term": "气色",
+      "traditional": "氣色",
+      "pinyin": "qìsè",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "complexion",
+      "id": "H2-0198"
+    },
+    {
+      "term": "法人",
+      "traditional": "法人",
+      "pinyin": "fǎrén",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "legal entity (i.e., a corporation)",
+      "id": "H2-0199"
+    },
+    {
+      "term": "注释",
+      "traditional": "注釋",
+      "pinyin": "zhùshì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "annotate; annotation; note; make notes in the margin",
+      "id": "H2-0200"
+    },
+    {
+      "term": "淡水",
+      "traditional": "淡水",
+      "pinyin": "dànshuǐ",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "fresh water; potable water (water with low salt content)",
+      "ankiExample": {
+        "zh": "中东地区很需要淡水。",
+        "traditional": "中東地區很需要淡水。",
+        "en": "The Middle East region has a great need for fresh water."
+      },
+      "id": "H2-0201"
+    },
+    {
+      "term": "深沉",
+      "traditional": "深沉",
+      "pinyin": "shēnchén",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "deep; extreme; low pitched (sound); grave; reserved (of a person)",
+      "id": "H2-0202",
+      "ankiExample": {
+        "zh": "夜色深沉，窗外只剩下零星的灯光。",
+        "en": "The night grew deep, leaving only a few scattered lights outside the window."
+      }
+    },
+    {
+      "term": "清澈",
+      "traditional": "清澈",
+      "pinyin": "qīngchè",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "clear; limpid",
+      "ankiExample": {
+        "zh": "湖水很清澈。",
+        "traditional": "湖水很清澈。",
+        "en": "The lake water is very clear."
+      },
+      "id": "H2-0203"
+    },
+    {
+      "term": "清真",
+      "traditional": "清真",
+      "pinyin": "qīngzhēn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "Muslim",
+      "id": "H2-0204"
+    },
+    {
+      "term": "温带",
+      "traditional": "溫帶",
+      "pinyin": "wēndài",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "temperate zone",
+      "id": "H2-0205"
+    },
+    {
+      "term": "港湾",
+      "traditional": "港灣",
+      "pinyin": "gǎngwān",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "harbor; estuary",
+      "ankiExample": {
+        "zh": "港湾了有很多渔船。",
+        "traditional": "港灣了有很多漁船。",
+        "en": "There are many fishing vessels in the harbor."
+      },
+      "id": "H2-0206"
+    },
+    {
+      "term": "漂浮",
+      "traditional": "漂浮",
+      "pinyin": "piāofú",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "superficial; float; hover; drift",
+      "id": "H2-0207"
+    },
+    {
+      "term": "濒临",
+      "traditional": "瀕臨",
+      "pinyin": "bīnlín",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "on the verge of",
+      "ankiExample": {
+        "zh": "这种动物快濒临灭绝了。",
+        "traditional": "這種動物快瀕臨滅絕了。",
+        "en": "This kind of animal is on the verge of extinction."
+      },
+      "id": "H2-0208"
+    },
+    {
+      "term": "爱戴",
+      "traditional": "愛戴",
+      "pinyin": "àidài",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "love and respect",
+      "id": "H2-0209"
+    },
+    {
+      "term": "片刻",
+      "traditional": "片刻",
+      "pinyin": "piànkè",
+      "pos": "Num",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "a short period of time",
+      "id": "H2-0210"
+    },
+    {
+      "term": "片断",
+      "traditional": "片斷",
+      "pinyin": "piànduàn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "part; passage; extract; fragment; snatch",
+      "id": "H2-0211",
+      "ankiExample": {
+        "zh": "电影里的几个精彩片断让我至今难忘。",
+        "en": "Several memorable clips from the movie are still unforgettable to me."
+      }
+    },
+    {
+      "term": "版本",
+      "traditional": "版本",
+      "pinyin": "bǎnběn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "edition",
+      "id": "H2-0212"
+    },
+    {
+      "term": "狠心",
+      "traditional": "狠心",
+      "pinyin": "hěn xīn",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "callous; cruel; cold-blooded",
+      "id": "H2-0213",
+      "ankiExample": {
+        "zh": "他怎么能如此狠心，把小猫独自留在雨里？",
+        "en": "How could he be so heartless as to leave the kitten alone in the rain?"
+      }
+    },
+    {
+      "term": "独裁",
+      "traditional": "獨裁",
+      "pinyin": "dúcái",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "dictatorship",
+      "id": "H2-0214"
+    },
+    {
+      "term": "玩弄",
+      "traditional": "玩弄",
+      "pinyin": "wánnòng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "resort to; play with; engage in",
+      "id": "H2-0215"
+    },
+    {
+      "term": "田野",
+      "traditional": "田野",
+      "pinyin": "tiányě",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "field; open country",
+      "ankiExample": {
+        "zh": "这片田野真美。",
+        "traditional": "這片田野真美。",
+        "en": "This field is very beautiful."
+      },
+      "id": "H2-0216"
+    },
+    {
+      "term": "疙瘩",
+      "traditional": "疙瘩",
+      "pinyin": "gēda",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "swelling or lump on skin",
+      "id": "H2-0217"
+    },
+    {
+      "term": "皮革",
+      "traditional": "皮革",
+      "pinyin": "pígé",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "leather",
+      "ankiExample": {
+        "zh": "这个皮包使用了上好的皮革。",
+        "traditional": "這個皮包使用了上好的皮革。",
+        "en": "This bag is made of excellent quality leather."
+      },
+      "id": "H2-0218"
+    },
+    {
+      "term": "盆地",
+      "traditional": "盆地",
+      "pinyin": "péndì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "basin",
+      "id": "H2-0219",
+      "ankiExample": {
+        "zh": "四川盆地气候湿润，物产十分丰富。",
+        "en": "The Sichuan Basin has a humid climate and abundant resources."
+      }
+    },
+    {
+      "term": "盖章",
+      "traditional": "蓋章",
+      "pinyin": "gàizhāng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "affix one's seal; seal; stamp",
+      "id": "H2-0220",
+      "ankiExample": {
+        "zh": "这份申请表需要到教务处盖章才能生效。",
+        "en": "This application form needs to be stamped at the academic office to take effect."
+      }
+    },
+    {
+      "term": "盘旋",
+      "traditional": "盤旋",
+      "pinyin": "pánxuán",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "spiral; coil; circle; go around",
+      "ankiExample": {
+        "zh": "老鹰在天空中盘旋。",
+        "traditional": "老鷹在天空中盤旋。",
+        "en": "The eagle is circling in the sky."
+      },
+      "id": "H2-0221"
+    },
+    {
+      "term": "盛产",
+      "traditional": "盛產",
+      "pinyin": "shèngchǎn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "abound in; teem with; superabundant",
+      "id": "H2-0222"
+    },
+    {
+      "term": "盛情",
+      "traditional": "盛情",
+      "pinyin": "shèngqíng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "great kindness; boundless hospitality",
+      "id": "H2-0223"
+    },
+    {
+      "term": "省会",
+      "traditional": "省會",
+      "pinyin": "shěnghuì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "provincial capital",
+      "id": "H2-0224"
+    },
+    {
+      "term": "短促",
+      "traditional": "短促",
+      "pinyin": "duǎncù",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "short in time duration; fleeting; brief",
+      "id": "H2-0225",
+      "ankiExample": {
+        "zh": "随着一声短促的哨响，比赛正式结束了。",
+        "en": "With a brief whistle blast, the match officially ended."
+      }
+    },
+    {
+      "term": "矿产",
+      "traditional": "礦產",
+      "pinyin": "kuàngchǎn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "minerals",
+      "id": "H2-0226"
+    },
+    {
+      "term": "破例",
+      "traditional": "破例",
+      "pinyin": "pòlì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "make an exception",
+      "id": "H2-0227"
+    },
+    {
+      "term": "礼节",
+      "traditional": "禮節",
+      "pinyin": "lǐjié",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "etiquette; proprieties; festival",
+      "ankiExample": {
+        "zh": "中国人很注重礼节。",
+        "traditional": "中國人很注重禮節。",
+        "en": "Chinese people attach great importance to manners."
+      },
+      "id": "H2-0228"
+    },
+    {
+      "term": "稿件",
+      "traditional": "稿件",
+      "pinyin": "gǎojiàn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "rough draft of a document",
+      "id": "H2-0229",
+      "ankiExample": {
+        "zh": "编辑每天都要审阅大量来自作者的稿件。",
+        "en": "Editors review a large number of manuscripts from authors every day."
+      }
+    },
+    {
+      "term": "空洞",
+      "traditional": "空洞",
+      "pinyin": "kōngdòng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "empty; hollow; vacuous; devoid of content",
+      "id": "H2-0230"
+    },
+    {
+      "term": "章程",
+      "traditional": "章程",
+      "pinyin": "zhāngchéng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "written rules; statute; regulations; charter of a corporation",
+      "ankiExample": {
+        "zh": "宪法是一个国家最基本的章程。",
+        "traditional": "憲法是一個國家最基本的章程。",
+        "en": "A constitution is the basic law of a state."
+      },
+      "id": "H2-0231"
+    },
+    {
+      "term": "算数",
+      "traditional": "算數",
+      "pinyin": "suànshù",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(do) arithmetic; count",
+      "ankiExample": {
+        "zh": "他在算数学。",
+        "traditional": "他在算數學。",
+        "en": "He's doing math."
+      },
+      "id": "H2-0232"
+    },
+    {
+      "term": "籍贯",
+      "traditional": "籍貫",
+      "pinyin": "jíguàn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "place of one's ancestry",
+      "id": "H2-0233",
+      "ankiExample": {
+        "zh": "表格上需要填写姓名、出生日期和籍贯。",
+        "en": "The form asks for your name, date of birth, and ancestral hometown."
+      }
+    },
+    {
+      "term": "粉末",
+      "traditional": "粉末",
+      "pinyin": "fěnmò",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "fine powder; dust",
+      "id": "H2-0234"
+    },
+    {
+      "term": "粉色",
+      "traditional": "粉色",
+      "pinyin": "fěnsè",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "pink",
+      "ankiExample": {
+        "zh": "女儿的裙子是粉色的。",
+        "traditional": "女兒的裙子是粉色的。",
+        "en": "My daughter's skirt is pink."
+      },
+      "id": "H2-0235"
+    },
+    {
+      "term": "精密",
+      "traditional": "精密",
+      "pinyin": "jīngmì",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "accuracy; exact; precise; refined",
+      "id": "H2-0236"
+    },
+    {
+      "term": "糟蹋",
+      "traditional": "糟蹋",
+      "pinyin": "zāotà",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "waste; ruin; wreck; spoil; slander",
+      "id": "H2-0237"
+    },
+    {
+      "term": "纪要",
+      "traditional": "紀要",
+      "pinyin": "jìyào",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "written summary of a meeting; minutes",
+      "id": "H2-0238"
+    },
+    {
+      "term": "纵横",
+      "traditional": "縱橫",
+      "pinyin": "zònghéng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "able to move unhindered; length and breadth",
+      "ankiExample": {
+        "zh": "城市的道路纵横交错。",
+        "traditional": "城市的道路縱橫交錯。",
+        "en": "Roads criss-cross the entire city."
+      },
+      "id": "H2-0239"
+    },
+    {
+      "term": "结算",
+      "traditional": "結算",
+      "pinyin": "jiésuàn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "settle up the bill; close an account",
+      "id": "H2-0240",
+      "ankiExample": {
+        "zh": "我们月底会统一结算这个月的全部费用。",
+        "en": "We will settle all of this month's expenses together at month-end."
+      }
+    },
+    {
+      "term": "编织",
+      "traditional": "編織",
+      "pinyin": "biānzhī",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to weave; to knit; to plait; to braid; to crochet",
+      "ankiExample": {
+        "zh": "她的工作是编织地毯。",
+        "traditional": "她的工作是編織地毯。",
+        "en": "Her job is weaving carpets."
+      },
+      "id": "H2-0241"
+    },
+    {
+      "term": "考古",
+      "traditional": "考古",
+      "pinyin": "kǎogǔ",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "archaeology",
+      "id": "H2-0242"
+    },
+    {
+      "term": "耐用",
+      "traditional": "耐用",
+      "pinyin": "nàiyòng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "durable",
+      "id": "H2-0243"
+    },
+    {
+      "term": "胡乱",
+      "traditional": "胡亂",
+      "pinyin": "húluàn",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "carelessly; recklessly; casually",
+      "id": "H2-0244"
+    },
+    {
+      "term": "胡须",
+      "traditional": "胡須",
+      "pinyin": "húxū",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "beard; moustache; whiskers",
+      "ankiExample": {
+        "zh": "他在刮胡须。",
+        "traditional": "他在刮鬍鬚。",
+        "en": "He's shaving his beard."
+      },
+      "id": "H2-0245"
+    },
+    {
+      "term": "胸怀",
+      "traditional": "胸懷",
+      "pinyin": "xiōnghuái",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "think about; heart; one's bosom (the seat of emotions); breast; broad-minded and open",
+      "id": "H2-0246",
+      "ankiExample": {
+        "zh": "真正优秀的人往往拥有宽广的胸怀。",
+        "en": "Truly outstanding people often have a broad and generous mind."
+      }
+    },
+    {
+      "term": "自满",
+      "traditional": "自滿",
+      "pinyin": "zìmǎn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "complacent; self-satisfied",
+      "id": "H2-0247",
+      "ankiExample": {
+        "zh": "取得一点成绩就自满，很容易停滞不前。",
+        "en": "Getting complacent after a small achievement makes it easy to stop progressing."
+      }
+    },
+    {
+      "term": "致力",
+      "traditional": "致力",
+      "pinyin": "zhìlì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "work for; devote one's efforts",
+      "id": "H2-0248"
+    },
+    {
+      "term": "节制",
+      "traditional": "節制",
+      "pinyin": "jiézhì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to be restrained or moderate",
+      "id": "H2-0249"
+    },
+    {
+      "term": "苦涩",
+      "traditional": "苦澀",
+      "pinyin": "kǔsè",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "bitter and astringent; pained; agonized; anguished",
+      "id": "H2-0250",
+      "ankiExample": {
+        "zh": "这杯浓茶入口有些苦涩，但回味却很甘甜。",
+        "en": "This strong tea tastes a bit bitter at first, yet leaves a sweet aftertaste."
+      }
+    },
+    {
+      "term": "英明",
+      "traditional": "英明",
+      "pinyin": "yīngmíng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "wise; brilliant",
+      "id": "H2-0251"
+    },
+    {
+      "term": "草率",
+      "traditional": "草率",
+      "pinyin": "cǎoshuài",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cursory; careless; negligent; sloppy; not serious",
+      "id": "H2-0252"
+    },
+    {
+      "term": "落成",
+      "traditional": "落成",
+      "pinyin": "luòchéng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "complete a construction project",
+      "id": "H2-0253"
+    },
+    {
+      "term": "蔚蓝",
+      "traditional": "蔚藍",
+      "pinyin": "wèilán",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "azure; sky blue",
+      "id": "H2-0254",
+      "ankiExample": {
+        "zh": "雨后的天空一片蔚蓝，空气格外清新。",
+        "en": "After the rain, the sky was a deep azure blue and the air felt crisp."
+      }
+    },
+    {
+      "term": "藐视",
+      "traditional": "藐視",
+      "pinyin": "miǎoshì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "treat with contempt",
+      "id": "H2-0255",
+      "ankiExample": {
+        "zh": "我们不能藐视规则，否则迟早会付出代价。",
+        "en": "We cannot look down on the rules, or we will pay the price sooner or later."
+      }
+    },
+    {
+      "term": "虚荣",
+      "traditional": "虛榮",
+      "pinyin": "xūróng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "vanity",
+      "ankiExample": {
+        "zh": "他的虚荣心得到了极大的满足。",
+        "traditional": "他的虛榮心得到了極大的滿足。",
+        "en": "His vanity was greatly gratified."
+      },
+      "id": "H2-0256"
+    },
+    {
+      "term": "蚂蚁",
+      "traditional": "螞蟻",
+      "pinyin": "mǎyǐ",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "ant",
+      "ankiExample": {
+        "zh": "地上的米饭引来了一群蚂蚁。",
+        "traditional": "地上的米飯引來了一群螞蟻。",
+        "en": "The rice on the floor drew a swarm of ants."
+      },
+      "id": "H2-0257"
+    },
+    {
+      "term": "衣裳",
+      "traditional": "衣裳",
+      "pinyin": "yīshang",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "clothes",
+      "id": "H2-0258",
+      "ankiExample": {
+        "zh": "过年时，家家户户都喜欢给孩子买新衣裳。",
+        "en": "During Chinese New Year, families love buying new clothes for their children."
+      }
+    },
+    {
+      "term": "裁员",
+      "traditional": "裁員",
+      "pinyin": "cáiyuán",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cut staff; lay off employees",
+      "ankiExample": {
+        "zh": "由于经济不景气，该公司裁员了。",
+        "traditional": "由於經濟不景氣，該公司裁員了。",
+        "en": "Because the economy was not doing well, the company reduced staff."
+      },
+      "id": "H2-0259"
+    },
+    {
+      "term": "见闻",
+      "traditional": "見聞",
+      "pinyin": "jiànwén",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "information",
+      "id": "H2-0260"
+    },
+    {
+      "term": "规章",
+      "traditional": "規章",
+      "pinyin": "guīzhāng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "regulations; rule",
+      "id": "H2-0261"
+    },
+    {
+      "term": "记性",
+      "traditional": "記性",
+      "pinyin": "jìxing",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "memory",
+      "id": "H2-0262"
+    },
+    {
+      "term": "诬陷",
+      "traditional": "誣陷",
+      "pinyin": "wūxiàn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "entrap; to frame; plant false evidence against sb.",
+      "id": "H2-0263"
+    },
+    {
+      "term": "请示",
+      "traditional": "請示",
+      "pinyin": "qǐngshì",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "ask for instructions",
+      "id": "H2-0264",
+      "ankiExample": {
+        "zh": "这件事超出了我的权限，我必须先向经理请示。",
+        "en": "This goes beyond my authority; I need to ask the manager for instructions first."
+      }
+    },
+    {
+      "term": "调和",
+      "traditional": "調和",
+      "pinyin": "tiáohé",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "harmonious; harmony",
+      "id": "H2-0265",
+      "ankiExample": {
+        "zh": "这两方意见分歧太大，一时很难调和。",
+        "en": "The two sides differ too sharply to reconcile easily right now."
+      }
+    },
+    {
+      "term": "谢绝",
+      "traditional": "謝絕",
+      "pinyin": "xièjué",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "politely refuse",
+      "id": "H2-0266",
+      "ankiExample": {
+        "zh": "实验室门口挂着“谢绝参观”的牌子。",
+        "en": "A sign saying 'No visitors, thank you' hangs on the laboratory door."
+      }
+    },
+    {
+      "term": "败坏",
+      "traditional": "敗壞",
+      "pinyin": "bàihuài",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "ruin; corrupt; undermine",
+      "id": "H2-0267",
+      "ankiExample": {
+        "zh": "虚假宣传不仅欺骗了消费者，还败坏了品牌声誉。",
+        "en": "False advertising not only deceives consumers but also ruins a brand's reputation."
+      }
+    },
+    {
+      "term": "贫乏",
+      "traditional": "貧乏",
+      "pinyin": "pínfá",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "lacking; incomplete",
+      "id": "H2-0268"
+    },
+    {
+      "term": "走漏",
+      "traditional": "走漏",
+      "pinyin": "zǒulòu",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "leak (information, liquid, etc); divulge; reveal",
+      "id": "H2-0269",
+      "ankiExample": {
+        "zh": "在方案正式公布之前，一定要小心不要走漏消息。",
+        "en": "Before the plan is officially announced, be careful not to leak the news."
+      }
+    },
+    {
+      "term": "践踏",
+      "traditional": "踐踏",
+      "pinyin": "jiàntà",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "trample",
+      "id": "H2-0270"
+    },
+    {
+      "term": "辩证",
+      "traditional": "辯証",
+      "pinyin": "biànzhèng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "investigate; dialectical",
+      "id": "H2-0271",
+      "ankiExample": {
+        "zh": "看问题要学会辩证地分析优点和不足。",
+        "en": "When examining an issue, learn to weigh both strengths and weaknesses dialectically."
+      }
+    },
+    {
+      "term": "迁徙",
+      "traditional": "遷徙",
+      "pinyin": "qiānxǐ",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "migrate; move; change one's residence",
+      "ankiExample": {
+        "zh": "象群会迁徙到有水的地方。",
+        "traditional": "象群會遷徙到有水的地方。",
+        "en": "A herd of elephants will migrate to a place with water."
+      },
+      "id": "H2-0272"
+    },
+    {
+      "term": "过问",
+      "traditional": "過問",
+      "pinyin": "guòwèn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "take an interest in; get involved with",
+      "id": "H2-0273"
+    },
+    {
+      "term": "迎面",
+      "traditional": "迎面",
+      "pinyin": "yíng miàn",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "face to face; headlong; in one's face",
+      "ankiExample": {
+        "zh": "女儿向我迎面走来。",
+        "traditional": "女兒向我迎面走來。",
+        "en": "My daughter walked towards me head-on."
+      },
+      "id": "H2-0274"
+    },
+    {
+      "term": "运算",
+      "traditional": "運算",
+      "pinyin": "yùnsuàn",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(mathematical) operation",
+      "id": "H2-0275",
+      "ankiExample": {
+        "zh": "这台超级计算机每秒能完成惊人的运算次数。",
+        "en": "This supercomputer can perform an astonishing number of calculations per second."
+      }
+    },
+    {
+      "term": "连同",
+      "traditional": "連同",
+      "pinyin": "liántóng",
+      "pos": "Prep",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "together with; along with",
+      "id": "H2-0276"
+    },
+    {
+      "term": "连年",
+      "traditional": "連年",
+      "pinyin": "liánnián",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "successive years; over many years; once again this year",
+      "id": "H2-0277",
+      "ankiExample": {
+        "zh": "这里连年丰收，村民们的生活越来越富裕。",
+        "en": "With bumper harvests year after year, the villagers' lives have grown more prosperous."
+      }
+    },
+    {
+      "term": "迟缓",
+      "traditional": "遲緩",
+      "pinyin": "chíhuǎn",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "slow; sluggish",
+      "id": "H2-0278"
+    },
+    {
+      "term": "迟钝",
+      "traditional": "遲鈍",
+      "pinyin": "chídùn",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "slow (witted); stupid; dull",
+      "id": "H2-0279",
+      "ankiExample": {
+        "zh": "熬夜之后，我感觉自己的反应明显变得迟钝了。",
+        "en": "After staying up all night, I felt my reactions become noticeably sluggish."
+      }
+    },
+    {
+      "term": "迸发",
+      "traditional": "迸發",
+      "pinyin": "bèngfā",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "burst forth; burst out",
+      "id": "H2-0280"
+    },
+    {
+      "term": "递增",
+      "traditional": "遞增",
+      "pinyin": "dìzēng",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "increase step by step; steadily increase",
+      "id": "H2-0281",
+      "ankiExample": {
+        "zh": "过去五年里，公司的新能源车销量逐年递增。",
+        "en": "Over the past five years, the company's EV sales have increased year by year."
+      }
+    },
+    {
+      "term": "遗失",
+      "traditional": "遺失",
+      "pinyin": "yíshī",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "lose; lose due to carelessness",
+      "ankiExample": {
+        "zh": "他的钱包遗失在板凳上。",
+        "traditional": "他的錢包遺失在板凳上。",
+        "en": "He left his wallet on the bench."
+      },
+      "id": "H2-0282"
+    },
+    {
+      "term": "锋利",
+      "traditional": "鋒利",
+      "pinyin": "fēnglì",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sharp (i.e. a knife blade); incisive; to the point",
+      "ankiExample": {
+        "zh": "这把刀很锋利。",
+        "traditional": "這把刀很鋒利。",
+        "en": "This knife is sharp."
+      },
+      "id": "H2-0283"
+    },
+    {
+      "term": "镇静",
+      "traditional": "鎮靜",
+      "pinyin": "zhènjìng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "calm; cool; tranquil",
+      "id": "H2-0284"
+    },
+    {
+      "term": "闭塞",
+      "traditional": "閉塞",
+      "pinyin": "bìsè",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "stop up; shelter from; hard to get to; unenlightened",
+      "id": "H2-0285",
+      "ankiExample": {
+        "zh": "修通高速公路后，这座原本交通闭塞的山村变热闹了。",
+        "en": "After the highway opened, this once-isolated mountain village became lively."
+      }
+    },
+    {
+      "term": "闲话",
+      "traditional": "閑話",
+      "pinyin": "xiánhuà",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "gossip; digression",
+      "id": "H2-0286"
+    },
+    {
+      "term": "阵地",
+      "traditional": "陣地",
+      "pinyin": "zhèndì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "position; battlefront",
+      "ankiExample": {
+        "zh": "士兵在坚守阵地。",
+        "traditional": "士兵在堅守陣地。",
+        "en": "The soldiers are holding their ground."
+      },
+      "id": "H2-0287"
+    },
+    {
+      "term": "陷害",
+      "traditional": "陷害",
+      "pinyin": "xiànhài",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cast blame on; to frame",
+      "id": "H2-0288",
+      "ankiExample": {
+        "zh": "好在真相大白，他才没有被坏人陷害。",
+        "en": "Fortunately the truth came out, so he wasn't framed by the villains."
+      }
+    },
+    {
+      "term": "雌雄",
+      "traditional": "雌雄",
+      "pinyin": "cíxióng",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "male and female; winners and losers",
+      "id": "H2-0289",
+      "ankiExample": {
+        "zh": "单从羽毛颜色就能分辨出这种鸟的雌雄。",
+        "en": "You can tell male from female in this bird species by feather color alone."
+      }
+    },
+    {
+      "term": "零星",
+      "traditional": "零星",
+      "pinyin": "língxīng",
+      "pos": "Adj",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "partial; scattered; fragmentary",
+      "id": "H2-0290"
+    },
+    {
+      "term": "雷达",
+      "traditional": "雷達",
+      "pinyin": "léidá",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "radar",
+      "id": "H2-0291"
+    },
+    {
+      "term": "须知",
+      "traditional": "須知",
+      "pinyin": "xūzhī",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "prerequisites; knowledge requirement",
+      "id": "H2-0292"
+    },
+    {
+      "term": "驻扎",
+      "traditional": "駐扎",
+      "pinyin": "zhùzhā",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to station; to garrison (troops)",
+      "id": "H2-0293",
+      "ankiExample": {
+        "zh": "一支救援队正驻扎在山脚下随时待命。",
+        "en": "A rescue team is stationed at the foot of the mountain on standby."
+      }
+    },
+    {
+      "term": "共和国",
+      "traditional": "共和國",
+      "pinyin": "gònghéguó",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "republic",
+      "ankiExample": {
+        "zh": "中华人民共和国简称中国。",
+        "traditional": "中華人民共和國簡稱中國。",
+        "en": "The People's Republic of China is shortened to China."
+      },
+      "id": "H2-0294"
+    },
+    {
+      "term": "压岁钱",
+      "traditional": "壓歲錢",
+      "pinyin": "yāsuìqián",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "gifts of money given to children during the Spring Festival",
+      "id": "H2-0295",
+      "ankiExample": {
+        "zh": "小时候过春节，我最期待的就是收长辈给的压岁钱。",
+        "en": "When I was a kid, what I looked forward to most at Spring Festival was getting New Year's lucky money."
+      }
+    },
+    {
+      "term": "国务院",
+      "traditional": "國務院",
+      "pinyin": "guówùyuàn",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "State Council (PRC); State Department (USA)",
+      "ankiExample": {
+        "zh": "国务院召开了记者招待会。",
+        "traditional": "國務院召開了記者招待會。",
+        "en": "The State Council held a press conference."
+      },
+      "id": "H2-0296"
+    },
+    {
+      "term": "备忘录",
+      "traditional": "備忘錄",
+      "pinyin": "bèiwànglù",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "memorandum; aide-memoire; diplomacy memorandum; memorandum book",
+      "id": "H2-0297",
+      "ankiExample": {
+        "zh": "我习惯把每天的待办事项记在手机备忘录里。",
+        "en": "I'm used to jotting down my daily to-dos in my phone's notes app."
+      }
+    },
+    {
+      "term": "多元化",
+      "traditional": "多元化",
+      "pinyin": "duōyuánhuà",
+      "pos": "V",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "diversify; diversification",
+      "id": "H2-0298",
+      "ankiExample": {
+        "zh": "如今消费者的需求正变得越来越多元化。",
+        "en": "Today, consumer needs are becoming increasingly diverse."
+      }
+    },
+    {
+      "term": "大不了",
+      "traditional": "大不了",
+      "pinyin": "dàbuliǎo",
+      "pos": "Adv",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "at the worst; if worst comes to worst; serious, alarming",
+      "id": "H2-0299"
+    },
+    {
+      "term": "工艺品",
+      "traditional": "工藝品",
+      "pinyin": "gōngyìpǐn",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "handicraft; handiwork",
+      "id": "H2-0300"
+    },
+    {
+      "term": "殖民地",
+      "traditional": "殖民地",
+      "pinyin": "zhímíndì",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "colony",
+      "ankiExample": {
+        "zh": "香港回归前曾是英国的殖民地。",
+        "traditional": "香港回歸前曾是英國的殖民地。",
+        "en": "Before its return to China, Hong Kong was a colony of the UK."
+      },
+      "id": "H2-0301"
+    },
+    {
+      "term": "一举两得",
+      "traditional": "一舉兩得",
+      "pinyin": "yìjǔliǎngdé",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "kill two birds with one stone; (literally) attain two objectives with a single move",
+      "id": "H2-0302",
+      "ankiExample": {
+        "zh": "骑车上班既省钱又能锻炼身体，真是一举两得。",
+        "en": "Cycling to work saves money and gives you exercise—truly killing two birds with one stone."
+      }
+    },
+    {
+      "term": "不择手段",
+      "traditional": "不擇手段",
+      "pinyin": "bùzéshǒuduàn",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "by fair means or foul",
+      "id": "H2-0303"
+    },
+    {
+      "term": "丢三落四",
+      "traditional": "丟三落四",
+      "pinyin": "diūsān làsì",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "forgetful; scatterbrained",
+      "id": "H2-0304",
+      "ankiExample": {
+        "zh": "你出门前记得检查一下东西，别总是丢三落四的。",
+        "en": "Remember to check your things before heading out—don't keep forgetting stuff."
+      }
+    },
+    {
+      "term": "举足轻重",
+      "traditional": "舉足輕重",
+      "pinyin": "jǔzúqīngzhòng",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "a foot's move sways the balance; hold the balance of power; play a key role",
+      "id": "H2-0305",
+      "ankiExample": {
+        "zh": "港口贸易在这座城市的经济中起着举足轻重的作用。",
+        "en": "Port trade plays a pivotal role in this city's economy."
+      }
+    },
+    {
+      "term": "任重道远",
+      "traditional": "任重道遠",
+      "pinyin": "rènzhòngdàoyuǎn",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "lit. a heavy load and a long road; fig. to bear heavy responsibilities through a long struggle; shoulder heavy responsibilities",
+      "id": "H2-0306",
+      "ankiExample": {
+        "zh": "保护生态环境是一项任重道远的长期事业。",
+        "en": "Protecting the environment is a long-term mission with heavy responsibility and a long road ahead."
+      }
+    },
+    {
+      "term": "再接再厉",
+      "traditional": "再接再厲",
+      "pinyin": "zàijiēzàilì",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "continue the struggle; persist; unremitting efforts",
+      "id": "H2-0307",
+      "ankiExample": {
+        "zh": "恭喜你们拿到第一名，希望大家再接再厉！",
+        "en": "Congratulations on taking first place—keep up the great work!"
+      }
+    },
+    {
+      "term": "刻不容缓",
+      "traditional": "刻不容緩",
+      "pinyin": "kèbùrónghuǎn",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "demand immediate action; brook no delay",
+      "id": "H2-0308",
+      "ankiExample": {
+        "zh": "火势蔓延得很快，扑救工作刻不容缓。",
+        "en": "The fire is spreading fast; firefighting brooks no delay."
+      }
+    },
+    {
+      "term": "博大精深",
+      "traditional": "博大精深",
+      "pinyin": "bódàjīngshēn",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "broad and profound",
+      "id": "H2-0309",
+      "ankiExample": {
+        "zh": "中华饮食文化博大精深，各地风味各具特色。",
+        "en": "Chinese culinary culture is vast and profound, with every region boasting its own specialties."
+      }
+    },
+    {
+      "term": "吞吞吐吐",
+      "traditional": "吞吞吐吐",
+      "pinyin": "tūntūntǔtǔ",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hum and haw (idiom); mumble as if hiding something; speak and break off, then start again; to hold something back",
+      "id": "H2-0310",
+      "ankiExample": {
+        "zh": "有话就直说吧，别总是吞吞吐吐的。",
+        "en": "Just say what's on your mind—don't keep hems and hawing."
+      }
+    },
+    {
+      "term": "喜闻乐见",
+      "traditional": "喜聞樂見",
+      "pinyin": "xǐwénlèjiàn",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "a delight to see (idiom); an attractive spectacle",
+      "id": "H2-0311",
+      "ankiExample": {
+        "zh": "这部喜剧以贴近生活的方式呈现，深受观众喜闻乐见。",
+        "en": "Presented in a relatable way, this comedy was warmly loved by audiences."
+      }
+    },
+    {
+      "term": "急于求成",
+      "traditional": "急於求成",
+      "pinyin": "jíyúqiúchéng",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "impatient for success",
+      "id": "H2-0312"
+    },
+    {
+      "term": "急功近利",
+      "traditional": "急功近利",
+      "pinyin": "jígōngjìnlì",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "eager for success and profit",
+      "id": "H2-0313",
+      "ankiExample": {
+        "zh": "做学问必须脚踏实地，切忌急功近利。",
+        "en": "Scholarship requires steady effort—never chase quick, short-sighted gains."
+      }
+    },
+    {
+      "term": "无理取闹",
+      "traditional": "無理取鬧",
+      "pinyin": "wúlǐqǔnào",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to make trouble without reason (idiom); wilfully make trouble; to be deliberately provocative; deliberately awkward; pointless provocation",
+      "id": "H2-0314"
+    },
+    {
+      "term": "无穷无尽",
+      "traditional": "無窮無盡",
+      "pinyin": "wúqióngwújìn",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "vast and limitless; endless span of time; no vestige of a beginning, no prospect of an end",
+      "id": "H2-0315"
+    },
+    {
+      "term": "深情厚谊",
+      "traditional": "深情厚誼",
+      "pinyin": "shēnqínghòuyì",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "profound friendship",
+      "id": "H2-0316",
+      "ankiExample": {
+        "zh": "虽然毕业多年，老同学们之间仍保持着深情厚谊。",
+        "en": "Even years after graduation, the old classmates still maintain a deep friendship."
+      }
+    },
+    {
+      "term": "烟花爆竹",
+      "traditional": "煙花爆竹",
+      "pinyin": "yānhuābàozhú",
+      "pos": "N",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "fireworks and crackers",
+      "id": "H2-0317"
+    },
+    {
+      "term": "知足常乐",
+      "traditional": "知足常樂",
+      "pinyin": "zhīzúchánglè",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "content with what one has",
+      "id": "H2-0318"
+    },
+    {
+      "term": "礼尚往来",
+      "traditional": "禮尚往來",
+      "pinyin": "lǐshàngwǎnglái",
+      "pos": "",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "courtesy requires reciprocity",
+      "id": "H2-0319",
+      "ankiExample": {
+        "zh": "朋友过节送了特产，我也回赠了茶叶，正所谓礼尚往来。",
+        "en": "My friend sent local specialties for the holiday so I gifted tea in return—courtesy calls for reciprocity."
+      }
+    },
+    {
+      "term": "称心如意",
+      "traditional": "稱心如意",
+      "pinyin": "chènxīnrúyì",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "find sth. satisfactory; very satisfying",
+      "id": "H2-0320",
+      "ankiExample": {
+        "zh": "找了两个月，他终于租到了一套称心如意的公寓。",
+        "en": "After searching for two months, he finally rented an apartment to his heart's content."
+      }
+    },
+    {
+      "term": "空前绝后",
+      "traditional": "空前絕后",
+      "pinyin": "kōngqiánjuéhòu",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "unprecedented and unrepeatable; never to be reduplicated; the first and the last; unmatched; unique",
+      "id": "H2-0321",
+      "ankiExample": {
+        "zh": "这场音乐会的精彩程度堪称空前绝后。",
+        "en": "The brilliance of this concert was truly unmatched."
+      }
+    },
+    {
+      "term": "见多识广",
+      "traditional": "見多識廣",
+      "pinyin": "jiànduōshíguǎng",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "experienced and knowledgeable",
+      "id": "H2-0322",
+      "ankiExample": {
+        "zh": "爷爷走过很多地方，见多识广，总能讲出有趣的故事。",
+        "en": "Grandpa has traveled widely and is so knowledgeable—he always has great stories."
+      }
+    },
+    {
+      "term": "锲而不舍",
+      "traditional": "鍥而不舍",
+      "pinyin": "qiè'érbùshě",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "keep on chipping away; work with perseverance",
+      "id": "H2-0323",
+      "ankiExample": {
+        "zh": "只要有锲而不舍的精神，再难的语言也能学好。",
+        "en": "With unyielding perseverance, you can master even the hardest language."
+      }
+    },
+    {
+      "term": "难能可贵",
+      "traditional": "難能可貴",
+      "pinyin": "nánnéngkěguì",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "difficult of attainment, hence worthy of esteem; deserving praise for one's excellent performance or behaviour; estimable; commendable",
+      "id": "H2-0324",
+      "ankiExample": {
+        "zh": "在名利面前依然保持初心，实在难能可贵。",
+        "en": "Staying true to one's original purpose amid fame and fortune is truly rare and admirable."
+      }
+    },
+    {
+      "term": "风土人情",
+      "traditional": "風土人情",
+      "pinyin": "fēngtǔrénqíng",
+      "pos": "Idiom",
+      "level": "6",
+      "levelNum": 6,
+      "hsk2Level": 6,
+      "fallbackMeaning": "local conditions (human and environmental)",
+      "id": "H2-0325",
+      "ankiExample": {
+        "zh": "我最喜欢通过旅行体验不同地方的风土人情。",
+        "en": "What I love most about traveling is experiencing the local customs of different places."
+      }
+    },
+    {
+      "term": "亚洲",
+      "traditional": "亞洲",
+      "pinyin": "Yàzhōu",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 4,
+      "fallbackMeaning": "Asia",
+      "ankiExample": {
+        "zh": "亚洲一共有几个国家？",
+        "traditional": "亞洲一共有幾個國家？",
+        "en": "How many countries are there in Asia altogether?"
+      },
+      "id": "H2-0326"
+    },
+    {
+      "term": "垃圾桶",
+      "traditional": "垃圾桶",
+      "pinyin": "lājītǒng",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 4,
+      "fallbackMeaning": "garbage can",
+      "id": "H2-0327"
+    },
+    {
+      "term": "钓",
+      "traditional": "釣",
+      "pinyin": "diào",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 5,
+      "fallbackMeaning": "to fish",
+      "ankiExample": {
+        "zh": "这里不可以钓鱼。",
+        "traditional": "這裏不可以釣魚。",
+        "en": "Fishing is forbidden here."
+      },
+      "id": "H2-0328"
+    },
+    {
+      "term": "欧洲",
+      "traditional": "歐洲",
+      "pinyin": "Ōuzhōu",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 5,
+      "fallbackMeaning": "Europe",
+      "ankiExample": {
+        "zh": "我想去欧洲旅行。",
+        "traditional": "我想去歐洲旅行。",
+        "en": "I want to travel in Europe."
+      },
+      "id": "H2-0329"
+    },
+    {
+      "term": "粘贴",
+      "traditional": "粘貼",
+      "pinyin": "zhāntiē",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 5,
+      "fallbackMeaning": "to paste",
+      "ankiExample": {
+        "zh": "他身上粘贴着纸条。",
+        "traditional": "他身上粘貼著紙條。",
+        "en": "Note papers are stuck to him."
+      },
+      "id": "H2-0330"
+    },
+    {
+      "term": "象棋",
+      "traditional": "象棋",
+      "pinyin": "xiàngqí",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 5,
+      "fallbackMeaning": "chess; Chinese chess",
+      "ankiExample": {
+        "zh": "他玩象棋遂心应手。",
+        "traditional": "他玩象棋遂心應手。",
+        "en": "When he plays chess, everything goes his way."
+      },
+      "id": "H2-0331"
+    },
+    {
+      "term": "冰激凌",
+      "traditional": "冰激凌",
+      "pinyin": "bīngjīlíng",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 5,
+      "fallbackMeaning": "ice cream",
+      "id": "H2-0332"
+    },
+    {
+      "term": "名胜古迹",
+      "traditional": "名勝古跡",
+      "pinyin": "míngshènggǔjì",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 5,
+      "fallbackMeaning": "famous scenic spots and ancient historic sites",
+      "id": "H2-0333"
+    },
+    {
+      "term": "丛",
+      "traditional": "叢",
+      "pinyin": "cóng",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "crowd together; thicket; collection",
+      "ankiExample": {
+        "zh": "伊人在花丛中笑。",
+        "traditional": "伊人在花叢中笑。",
+        "en": "She is smiling in the flowers."
+      },
+      "id": "H2-0334"
+    },
+    {
+      "term": "呵",
+      "traditional": "呵",
+      "pinyin": "hē",
+      "pos": "Intj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "breathe out; scold",
+      "id": "H2-0335",
+      "ankiExample": {
+        "zh": "天气真冷，他不停往手里呵着热气。",
+        "en": "It was freezing cold, so he kept blowing warm breath onto his hands."
+      }
+    },
+    {
+      "term": "哨",
+      "traditional": "哨",
+      "pinyin": "shào",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "a whistle; sentry post",
+      "id": "H2-0336",
+      "ankiExample": {
+        "zh": "裁判吹响了终场哨，全场观众欢呼起来。",
+        "en": "The referee blew the final whistle and the whole crowd cheered."
+      }
+    },
+    {
+      "term": "孔",
+      "traditional": "孔",
+      "pinyin": "kǒng",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hole",
+      "ankiExample": {
+        "zh": "孔 小姐 决定 跟 她 男朋友 分手 了。",
+        "traditional": "孔 小姐 決定 跟 她 男朋友 分手 了。",
+        "en": "Ms. Kong decided to break up with her boyfriend."
+      },
+      "id": "H2-0337"
+    },
+    {
+      "term": "屑",
+      "traditional": "屑",
+      "pinyin": "xiè",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "crumbs; filings; worth while",
+      "ankiExample": {
+        "zh": "桌子上有一些面包屑。",
+        "traditional": "桌子上有一些麵包屑。",
+        "en": "There are some bread crumbs on the table."
+      },
+      "id": "H2-0338"
+    },
+    {
+      "term": "岔",
+      "traditional": "岔",
+      "pinyin": "chà",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "fork in the road; turn off; diverge",
+      "id": "H2-0339"
+    },
+    {
+      "term": "州",
+      "traditional": "州",
+      "pinyin": "zhōu",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "province; sub-prefecture; (United States) state",
+      "ankiExample": {
+        "zh": "我 哥哥 要 跟 我 一 起 去 苏州。",
+        "traditional": "我 哥哥 要 跟 我 一 起 去 蘇州。",
+        "en": "I am going with my older brother to Suzhou."
+      },
+      "id": "H2-0340"
+    },
+    {
+      "term": "巷",
+      "traditional": "巷",
+      "pinyin": "xiàng",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "lane; alley",
+      "ankiExample": {
+        "zh": "这条巷子很安静。",
+        "traditional": "這條巷子很安靜。",
+        "en": "This lane is very quiet."
+      },
+      "id": "H2-0341"
+    },
+    {
+      "term": "愈",
+      "traditional": "愈",
+      "pinyin": "yù",
+      "pos": "Adv",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "recover; heal; the more ... the more",
+      "ankiExample": {
+        "zh": "他们两人愈来愈恩爱。",
+        "traditional": "他們兩人愈來愈恩愛。",
+        "en": "They are getting more and more affectionate."
+      },
+      "id": "H2-0342"
+    },
+    {
+      "term": "斑",
+      "traditional": "斑",
+      "pinyin": "bān",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "variety; speckled; spot; colored patch; stripe",
+      "ankiExample": {
+        "zh": "狮子杀死了斑马。",
+        "traditional": "獅子殺死了斑馬。",
+        "en": "The lion killed the zebra."
+      },
+      "id": "H2-0343"
+    },
+    {
+      "term": "桨",
+      "traditional": "槳",
+      "pinyin": "jiǎng",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "oar; paddle",
+      "id": "H2-0344"
+    },
+    {
+      "term": "梢",
+      "traditional": "梢",
+      "pinyin": "shāo",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "tip of a branch",
+      "id": "H2-0345",
+      "ankiExample": {
+        "zh": "春风吹过，柳树梢头冒出了嫩绿的新芽。",
+        "en": "As the spring breeze blew past, tender green buds sprouted on the tips of the willow branches."
+      }
+    },
+    {
+      "term": "橙",
+      "traditional": "橙",
+      "pinyin": "chéng",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "orange (color); orange (fruit, tree)",
+      "ankiExample": {
+        "zh": "她 穿 橙色的 毛衣。",
+        "traditional": "她 穿 橙色的 毛衣。",
+        "en": "She is wearing a orange sweater."
+      },
+      "id": "H2-0346"
+    },
+    {
+      "term": "渣",
+      "traditional": "渣",
+      "pinyin": "zhā",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "dregs; slag",
+      "ankiExample": {
+        "zh": "豆腐渣也是烹饪的原料。",
+        "traditional": "豆腐渣也是烹飪的原料。",
+        "en": "The residue from the process of making bean curd is also used as an ingredient in cooking."
+      },
+      "id": "H2-0347"
+    },
+    {
+      "term": "溪",
+      "traditional": "溪",
+      "pinyin": "xī",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "creek",
+      "ankiExample": {
+        "zh": "树林里有一条小溪。",
+        "traditional": "樹林裏有一條小溪。",
+        "en": "There's a stream in the wood."
+      },
+      "id": "H2-0348"
+    },
+    {
+      "term": "烘",
+      "traditional": "烘",
+      "pinyin": "hōng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to dry or warm by the fire; to bake; to heat by fire; to set off by contrast",
+      "id": "H2-0349",
+      "ankiExample": {
+        "zh": "衣服淋湿了，快拿去烘干机里烘一下吧。",
+        "en": "Your clothes got soaked—put them in the dryer to dry off."
+      }
+    },
+    {
+      "term": "犬",
+      "traditional": "犬",
+      "pinyin": "quǎn",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "dog (Kangxi radical 94)",
+      "ankiExample": {
+        "zh": "警官在训练警犬。",
+        "traditional": "警官在訓練警犬。",
+        "en": "The police officer is training the police dog."
+      },
+      "id": "H2-0350"
+    },
+    {
+      "term": "畔",
+      "traditional": "畔",
+      "pinyin": "pàn",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "riverbank; side; boundary",
+      "id": "H2-0351",
+      "ankiExample": {
+        "zh": "傍晚时分，许多人在西湖畔散步赏景。",
+        "en": "At dusk, many people stroll along the shores of West Lake enjoying the scenery."
+      }
+    },
+    {
+      "term": "眨",
+      "traditional": "眨",
+      "pinyin": "zhǎ",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "wink; blink",
+      "ankiExample": {
+        "zh": "她笑着对我眨眼。",
+        "traditional": "她笑著對我眨眼。",
+        "en": "She smiled and winked at me."
+      },
+      "id": "H2-0352"
+    },
+    {
+      "term": "翼",
+      "traditional": "翼",
+      "pinyin": "yì",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "wings; fins on fish; shelter",
+      "ankiExample": {
+        "zh": "飞机的机翼很大。",
+        "traditional": "飛機的機翼很大。",
+        "en": "The plane's wings are very big."
+      },
+      "id": "H2-0353"
+    },
+    {
+      "term": "耸",
+      "traditional": "聳",
+      "pinyin": "sǒng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "shrug; towering; shock (alarm)",
+      "ankiExample": {
+        "zh": "摩天大厦高耸入云。",
+        "traditional": "摩天大廈高聳入雲。",
+        "en": "The skyscrapers reach to the clouds."
+      },
+      "id": "H2-0354"
+    },
+    {
+      "term": "臂",
+      "traditional": "臂",
+      "pinyin": "bì",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "arm",
+      "ankiExample": {
+        "zh": "他的手臂很有劲。",
+        "traditional": "他的手臂很有勁。",
+        "en": "He has very strong arms."
+      },
+      "id": "H2-0355"
+    },
+    {
+      "term": "舟",
+      "traditional": "舟",
+      "pinyin": "zhōu",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "boat (Kangxi radical 137)",
+      "ankiExample": {
+        "zh": "龙舟运动起源于中国。",
+        "traditional": "龍舟運動起源於中國。",
+        "en": "The dragon boat sport originated in China."
+      },
+      "id": "H2-0356"
+    },
+    {
+      "term": "锤",
+      "traditional": "錘",
+      "pinyin": "chuí",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hammer; weight",
+      "id": "H2-0357",
+      "ankiExample": {
+        "zh": "这颗钉子松了，用锤子轻轻敲几下就行。",
+        "en": "This nail is loose—just tap it lightly a few times with a hammer."
+      }
+    },
+    {
+      "term": "霞",
+      "traditional": "霞",
+      "pinyin": "xiá",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "red clouds",
+      "ankiExample": {
+        "zh": "天边布满了朝霞。",
+        "traditional": "天邊佈滿了朝霞。",
+        "en": "The horizon is full of glowing clouds."
+      },
+      "id": "H2-0358"
+    },
+    {
+      "term": "不愧",
+      "traditional": "不愧",
+      "pinyin": "bụ̀kuì",
+      "pos": "Adv",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "be worthy of; deserve to be called; prove oneself to be",
+      "id": "H2-0359",
+      "ankiExample": {
+        "zh": "桂林山水甲天下，果然名不虚传，不愧是旅游胜地。",
+        "en": "Guilin's scenery truly lives up to its fame—it's well worthy of being a top destination."
+      }
+    },
+    {
+      "term": "乐谱",
+      "traditional": "樂譜",
+      "pinyin": "yuèpǔ",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sheet music",
+      "ankiExample": {
+        "zh": "她看着乐谱弹琴。",
+        "traditional": "她看著樂譜彈琴。",
+        "en": "She's playing the piano from sheet music."
+      },
+      "id": "H2-0360"
+    },
+    {
+      "term": "亭子",
+      "traditional": "亭子",
+      "pinyin": "tíngzi",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "pavilion; kiosk",
+      "id": "H2-0361",
+      "ankiExample": {
+        "zh": "山顶有一座古色古香的木亭子可供游客休息。",
+        "en": "At the mountaintop stands a classic wooden pavilion where visitors can rest."
+      }
+    },
+    {
+      "term": "侦探",
+      "traditional": "偵探",
+      "pinyin": "zhēntàn",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "detective",
+      "id": "H2-0362"
+    },
+    {
+      "term": "俯视",
+      "traditional": "俯視",
+      "pinyin": "fǔshì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "look down at; overlook",
+      "id": "H2-0363",
+      "ankiExample": {
+        "zh": "站在观景台上，可以俯视整座城市的夜景。",
+        "en": "Standing on the observation deck, you can overlook the entire city's night view."
+      }
+    },
+    {
+      "term": "停滞",
+      "traditional": "停滯",
+      "pinyin": "tíngzhì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "stagnation; be at a standstill; bogged down",
+      "ankiExample": {
+        "zh": "这个计画暂时停滞下来了。",
+        "traditional": "這個計畫暫時停滯下來了。",
+        "en": "This plan is temporarily suspended."
+      },
+      "id": "H2-0364"
+    },
+    {
+      "term": "僵硬",
+      "traditional": "僵硬",
+      "pinyin": "jiāngyìng",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "stiff",
+      "ankiExample": {
+        "zh": "他的表情很僵硬。",
+        "traditional": "他的表情很僵硬。",
+        "en": "He wore a stiff expression."
+      },
+      "id": "H2-0365"
+    },
+    {
+      "term": "兴隆",
+      "traditional": "興隆",
+      "pinyin": "xīnglóng",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "prosperous; flourishing",
+      "id": "H2-0366",
+      "ankiExample": {
+        "zh": "开业一年来，这家面馆的生意越来越兴隆。",
+        "en": "In the year since opening, business at this noodle shop has grown more and more prosperous."
+      }
+    },
+    {
+      "term": "凝视",
+      "traditional": "凝視",
+      "pinyin": "níngshì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "gaze; stare",
+      "id": "H2-0367"
+    },
+    {
+      "term": "凹凸",
+      "traditional": "凹凸",
+      "pinyin": "āotū",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(of a surface) uneven; bumpy",
+      "ankiExample": {
+        "zh": "这条小路凹凸不平。",
+        "traditional": "這條小路凹凸不平。",
+        "en": "This path is very bumpy."
+      },
+      "id": "H2-0368"
+    },
+    {
+      "term": "刑事",
+      "traditional": "刑事",
+      "pinyin": "xíngshì",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "criminal; penal",
+      "id": "H2-0369",
+      "ankiExample": {
+        "zh": "这位律师专门负责办理重大刑事案件。",
+        "en": "This lawyer specializes in handling major criminal cases."
+      }
+    },
+    {
+      "term": "刹那",
+      "traditional": "剎那",
+      "pinyin": "chànà",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "an instant (Sanskrit: ksana); split second",
+      "ankiExample": {
+        "zh": "一刹那，赛车就冲过来了。",
+        "traditional": "一刹那，賽車就衝過來了。",
+        "en": "In an instant, the race cars came speeding towards us."
+      },
+      "id": "H2-0370"
+    },
+    {
+      "term": "勉励",
+      "traditional": "勉勵",
+      "pinyin": "miǎnlì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "encourage",
+      "id": "H2-0371",
+      "ankiExample": {
+        "zh": "老师的一番话深深勉励了我继续努力。",
+        "en": "The teacher's words deeply encouraged me to keep working hard."
+      }
+    },
+    {
+      "term": "勤俭",
+      "traditional": "勤儉",
+      "pinyin": "qínjiǎn",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "hardworking and thrifty",
+      "id": "H2-0372"
+    },
+    {
+      "term": "压榨",
+      "traditional": "壓榨",
+      "pinyin": "yāzhà",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to press; to squeeze; to extract juice, oil, etc. by squeezing",
+      "id": "H2-0373"
+    },
+    {
+      "term": "呼啸",
+      "traditional": "呼嘯",
+      "pinyin": "hūxiào",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "whistle; scream; howl",
+      "ankiExample": {
+        "zh": "赛车呼啸而过。",
+        "traditional": "賽車呼嘯而過。",
+        "en": "The racing cars whizzed past us."
+      },
+      "id": "H2-0374"
+    },
+    {
+      "term": "咀嚼",
+      "traditional": "咀嚼",
+      "pinyin": "jǔjué",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to chew",
+      "id": "H2-0375"
+    },
+    {
+      "term": "哺乳",
+      "traditional": "哺乳",
+      "pinyin": "bǔrǔ",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "breast-feeding; to suckle",
+      "ankiExample": {
+        "zh": "鲸鱼属于哺乳类动物。",
+        "traditional": "鯨魚屬於哺乳類動物。",
+        "en": "Whales belong to the mammalian class of animals."
+      },
+      "id": "H2-0376"
+    },
+    {
+      "term": "唾弃",
+      "traditional": "唾棄",
+      "pinyin": "tuòqì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cast aside; spurn",
+      "id": "H2-0377",
+      "ankiExample": {
+        "zh": "这种不诚信的商业行为遭到了消费者的唾弃。",
+        "en": "Such dishonest business practices were spurned by consumers."
+      }
+    },
+    {
+      "term": "喘气",
+      "traditional": "喘氣",
+      "pinyin": "chuǎnqì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to pant; gasp for breath",
+      "id": "H2-0378",
+      "ankiExample": {
+        "zh": "一口气爬上五楼，我累得直喘气。",
+        "en": "Climbing five flights of stairs in one go left me panting for breath."
+      }
+    },
+    {
+      "term": "四肢",
+      "traditional": "四肢",
+      "pinyin": "sìzhī",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "arms and legs; the four limbs of the body",
+      "id": "H2-0379",
+      "ankiExample": {
+        "zh": "感冒发烧时，常常会觉得四肢无力。",
+        "en": "When you have a fever from a cold, your limbs often feel weak."
+      }
+    },
+    {
+      "term": "垂直",
+      "traditional": "垂直",
+      "pinyin": "chuízhí",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "perpendicular; vertical",
+      "id": "H2-0380"
+    },
+    {
+      "term": "埋葬",
+      "traditional": "埋葬",
+      "pinyin": "máizàng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "bury (person)",
+      "id": "H2-0381"
+    },
+    {
+      "term": "城堡",
+      "traditional": "城堡",
+      "pinyin": "chéngbǎo",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "castle",
+      "ankiExample": {
+        "zh": "城堡看起来很庄严。",
+        "traditional": "城堡看起來很莊嚴。",
+        "en": "The castle looks stately."
+      },
+      "id": "H2-0382"
+    },
+    {
+      "term": "奔驰",
+      "traditional": "奔馳",
+      "pinyin": "bēnchí",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "run quickly; speed; Mercedes-Benz (German vehicle manufacturer)",
+      "id": "H2-0383",
+      "ankiExample": {
+        "zh": "高铁在广袤的平原上飞速奔驰。",
+        "en": "The high-speed train sped across the vast plain."
+      }
+    },
+    {
+      "term": "山脉",
+      "traditional": "山脈",
+      "pinyin": "shānmài",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "mountain range",
+      "id": "H2-0384"
+    },
+    {
+      "term": "巢穴",
+      "traditional": "巢穴",
+      "pinyin": "cháoxué",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "lair; nest; den; hideout",
+      "id": "H2-0385",
+      "ankiExample": {
+        "zh": "警方一举捣毁了诈骗团伙的巢穴。",
+        "en": "Police raided and dismantled the fraud gang's lair in one sweep."
+      }
+    },
+    {
+      "term": "平庸",
+      "traditional": "平庸",
+      "pinyin": "píngyōng",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "mediocre",
+      "ankiExample": {
+        "zh": "我们的生活平庸且快乐。",
+        "traditional": "我們的生活平庸且快樂。",
+        "en": "We're living an ordinary but happy life."
+      },
+      "id": "H2-0386"
+    },
+    {
+      "term": "急躁",
+      "traditional": "急躁",
+      "pinyin": "jízào",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "irritable; impetuous; impatient",
+      "id": "H2-0387"
+    },
+    {
+      "term": "恭敬",
+      "traditional": "恭敬",
+      "pinyin": "gōngjìng",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "dutiful; deferential",
+      "id": "H2-0388"
+    },
+    {
+      "term": "恳切",
+      "traditional": "懇切",
+      "pinyin": "kěnqiè",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "earnest; genuine; fair-spoken",
+      "id": "H2-0389"
+    },
+    {
+      "term": "恼火",
+      "traditional": "惱火",
+      "pinyin": "nǎohuǒ",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "get angry; irritated; annoy",
+      "ankiExample": {
+        "zh": "说 实话, 我们 感到 很 恼火。",
+        "traditional": "說 實話, 我們 感到 很 惱火。",
+        "en": "To tell the truth, we feel very annoyed."
+      },
+      "id": "H2-0390"
+    },
+    {
+      "term": "惹祸",
+      "traditional": "惹禍",
+      "pinyin": "rěhuò",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "stir up troubles",
+      "id": "H2-0391"
+    },
+    {
+      "term": "愚昧",
+      "traditional": "愚昧",
+      "pinyin": "yúmèi",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "ignorant; benighted; backwards",
+      "ankiExample": {
+        "zh": "不学习就会愚昧无知。",
+        "traditional": "不學習就會愚昧無知。",
+        "en": "Without studying, one will end up stupid and ignorant."
+      },
+      "id": "H2-0392"
+    },
+    {
+      "term": "战役",
+      "traditional": "戰役",
+      "pinyin": "zhànyì",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "military campaign; battle",
+      "ankiExample": {
+        "zh": "在这次战役中，敌人很狡猾。",
+        "traditional": "在這次戰役中，敵人很狡猾。",
+        "en": "In this battle, the enemy was very cunning."
+      },
+      "id": "H2-0393"
+    },
+    {
+      "term": "抹杀",
+      "traditional": "抹殺",
+      "pinyin": "mǒshā",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "write off; erase; remove from evidence",
+      "id": "H2-0394",
+      "ankiExample": {
+        "zh": "不管结果如何，大家付出的努力都不容抹杀。",
+        "en": "No matter the outcome, everyone's hard work cannot be erased."
+      }
+    },
+    {
+      "term": "挥霍",
+      "traditional": "揮霍",
+      "pinyin": "huīhuò",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "squander money without restraint; squander",
+      "id": "H2-0395",
+      "ankiExample": {
+        "zh": "年轻人应该学会理性消费，不要随意挥霍钱财。",
+        "en": "Young people should learn to spend wisely rather than squander money."
+      }
+    },
+    {
+      "term": "捆绑",
+      "traditional": "捆綁",
+      "pinyin": "kǔnbǎng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "tie up; bundled",
+      "id": "H2-0396"
+    },
+    {
+      "term": "摧残",
+      "traditional": "摧殘",
+      "pinyin": "cuīcán",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to ruin; devastate; vandalize",
+      "id": "H2-0397",
+      "ankiExample": {
+        "zh": "连绵的战火摧残了无数百姓的家园。",
+        "en": "Relentless warfare ravaged the homes of countless ordinary people."
+      }
+    },
+    {
+      "term": "攀登",
+      "traditional": "攀登",
+      "pinyin": "pāndēng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to climb; clamber; to pull oneself up",
+      "ankiExample": {
+        "zh": "他努力的向上攀登。",
+        "traditional": "他努力的向上攀登。",
+        "en": "He's trying hard to climb up."
+      },
+      "id": "H2-0398"
+    },
+    {
+      "term": "敷衍",
+      "traditional": "敷衍",
+      "pinyin": "fūyǎn",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to elaborate (on a theme); to expound (the classics); to do sth. half-heartedly or just for show; barely enough to get by; perfunctory; apathetic; to skimp; to botch",
+      "id": "H2-0399"
+    },
+    {
+      "term": "斟酌",
+      "traditional": "斟酌",
+      "pinyin": "zhēnzhuó",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "Consider; deliberate",
+      "ankiExample": {
+        "zh": "小组成员正在斟酌案子。",
+        "traditional": "小組成員正在斟酌案子。",
+        "en": "The team members are deliberating the case."
+      },
+      "id": "H2-0400"
+    },
+    {
+      "term": "斯文",
+      "traditional": "斯文",
+      "pinyin": "sīwen",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "refined; educated; cultured; intellectual; men of letters; scholars; literati; polite; gentle",
+      "ankiExample": {
+        "zh": "她看起来很斯文。",
+        "traditional": "她看起來很斯文。",
+        "en": "She looks very refined."
+      },
+      "id": "H2-0401"
+    },
+    {
+      "term": "无耻",
+      "traditional": "無恥",
+      "pinyin": "wúchǐ",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "without any sense of shame; shameless; audaciousness",
+      "id": "H2-0402"
+    },
+    {
+      "term": "暧昧",
+      "traditional": "曖昧",
+      "pinyin": "ài mèi",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "ambiguous; shady",
+      "id": "H2-0403"
+    },
+    {
+      "term": "杠杆",
+      "traditional": "杠杆",
+      "pinyin": "gànggǎn",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "lever; pry bar; crowbar; financial leverage",
+      "id": "H2-0404",
+      "ankiExample": {
+        "zh": "工人们用一根铁棒当杠杆，撬起了那块大石头。",
+        "en": "The workers used an iron bar as a lever to pry up the heavy boulder."
+      }
+    },
+    {
+      "term": "枯萎",
+      "traditional": "枯萎",
+      "pinyin": "kūwěi",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "wither; withered",
+      "ankiExample": {
+        "zh": "花枯萎了。",
+        "traditional": "花枯萎了。",
+        "en": "The flower has withered."
+      },
+      "id": "H2-0405"
+    },
+    {
+      "term": "棍棒",
+      "traditional": "棍棒",
+      "pinyin": "gùnbàng",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "club",
+      "id": "H2-0406",
+      "ankiExample": {
+        "zh": "古代武术练习中常用到刀、枪和棍棒。",
+        "en": "Traditional martial arts practice often uses sabers, spears, and staffs."
+      }
+    },
+    {
+      "term": "武侠",
+      "traditional": "武俠",
+      "pinyin": "wǔxiá",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "knight-errant; a genre of swordplay martial arts movies and books",
+      "id": "H2-0407"
+    },
+    {
+      "term": "污蔑",
+      "traditional": "污蔑",
+      "pinyin": "wūmiè",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to slander",
+      "id": "H2-0408",
+      "ankiExample": {
+        "zh": "面对毫无根据的污蔑，他决定用法律维护名誉。",
+        "en": "Facing baseless slander, he decided to defend his reputation through the law."
+      }
+    },
+    {
+      "term": "沐浴",
+      "traditional": "沐浴",
+      "pinyin": "mùyù",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "take a bath; revel; immerse",
+      "id": "H2-0409"
+    },
+    {
+      "term": "油漆",
+      "traditional": "油漆",
+      "pinyin": "yóuqī",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "oil paint; varnish",
+      "ankiExample": {
+        "zh": "油漆未干。",
+        "traditional": "油漆未乾。",
+        "en": "Wet Paint [lit., \"The paint has not yet dried.\"]"
+      },
+      "id": "H2-0410"
+    },
+    {
+      "term": "油腻",
+      "traditional": "油膩",
+      "pinyin": "yóunì",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "greasy or oily (food)",
+      "id": "H2-0411"
+    },
+    {
+      "term": "涂抹",
+      "traditional": "涂抹",
+      "pinyin": "túmǒ",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "scribble; smear; doodle",
+      "ankiExample": {
+        "zh": "她在涂抹胭脂。",
+        "traditional": "她在塗抹胭脂。",
+        "en": "She's putting on face powder and lipstick."
+      },
+      "id": "H2-0412"
+    },
+    {
+      "term": "淹没",
+      "traditional": "淹沒",
+      "pinyin": "yānmò",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "submerge; drown; to flood",
+      "ankiExample": {
+        "zh": "他快被水淹没了。",
+        "traditional": "他快被水淹沒了。",
+        "en": "He was about to be inundated by the water."
+      },
+      "id": "H2-0413"
+    },
+    {
+      "term": "炊烟",
+      "traditional": "炊煙",
+      "pinyin": "chuīyān",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "smoke from kitchen chimneys",
+      "id": "H2-0414",
+      "ankiExample": {
+        "zh": "黄昏时分，安静的小村庄升起了袅袅炊烟。",
+        "en": "At twilight, wisps of cooking smoke rose from the quiet little village."
+      }
+    },
+    {
+      "term": "烹饪",
+      "traditional": "烹飪",
+      "pinyin": "pēngrèn",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cooking; culinary arts",
+      "ankiExample": {
+        "zh": "她对烹饪有兴趣。",
+        "traditional": "她對烹飪有興趣。",
+        "en": "She is interested in cooking."
+      },
+      "id": "H2-0415"
+    },
+    {
+      "term": "熄灭",
+      "traditional": "熄滅",
+      "pinyin": "xīmiè",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "extinguish; go out (of fire); die out; extinction",
+      "id": "H2-0416"
+    },
+    {
+      "term": "牢骚",
+      "traditional": "牢騷",
+      "pinyin": "láosāo",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "grumble; complaint",
+      "id": "H2-0417"
+    },
+    {
+      "term": "珍稀",
+      "traditional": "珍稀",
+      "pinyin": "zhēnxī",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "rare; precious and uncommon",
+      "id": "H2-0418"
+    },
+    {
+      "term": "瓦解",
+      "traditional": "瓦解",
+      "pinyin": "wǎjiě",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "collapse; disintegrate; crumble",
+      "ankiExample": {
+        "zh": "苏联已经瓦解了。",
+        "traditional": "蘇聯已經瓦解了。",
+        "en": "The former Soviet Union has disintegrated."
+      },
+      "id": "H2-0419"
+    },
+    {
+      "term": "生疏",
+      "traditional": "生疏",
+      "pinyin": "shēngshū",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "unfamiliar; strange; out of practice",
+      "id": "H2-0420",
+      "ankiExample": {
+        "zh": "好几年没弹钢琴，我的指法已经有些生疏了。",
+        "en": "Having not played the piano for years, my fingering has gotten a bit rusty."
+      }
+    },
+    {
+      "term": "生肖",
+      "traditional": "生肖",
+      "pinyin": "shēngxiào",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "Chinese zodiac",
+      "id": "H2-0421"
+    },
+    {
+      "term": "生锈",
+      "traditional": "生鏽",
+      "pinyin": "shēngxiù",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to rust",
+      "ankiExample": {
+        "zh": "这辆车生锈了。",
+        "traditional": "這輛車生鏽了。",
+        "en": "The car has rusted."
+      },
+      "id": "H2-0422"
+    },
+    {
+      "term": "畜牧",
+      "traditional": "畜牧",
+      "pinyin": "xùmù",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "raise animals",
+      "ankiExample": {
+        "zh": "他从事畜牧业。",
+        "traditional": "他從事畜牧業。",
+        "en": "He is in animal husbandry."
+      },
+      "id": "H2-0423"
+    },
+    {
+      "term": "疏远",
+      "traditional": "疏遠",
+      "pinyin": "shūyuǎn",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "drift apart; keep at a distance; not in close touch; estranged",
+      "id": "H2-0424"
+    },
+    {
+      "term": "皱纹",
+      "traditional": "皺紋",
+      "pinyin": "zhòuwén",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "wrinkle; furrow",
+      "ankiExample": {
+        "zh": "外婆的脸上有很多皱纹。",
+        "traditional": "外婆的臉上有很多皺紋。",
+        "en": "There are a lot of wrinkles on my grandmother's face."
+      },
+      "id": "H2-0425"
+    },
+    {
+      "term": "砍伐",
+      "traditional": "砍伐",
+      "pinyin": "kǎnfá",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cut down; lop; hew (as a tree); fell",
+      "id": "H2-0426"
+    },
+    {
+      "term": "稻谷",
+      "traditional": "稻谷",
+      "pinyin": "dàogǔ",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "rice crops/paddy",
+      "ankiExample": {
+        "zh": "今年的稻谷丰收了。",
+        "traditional": "今年的稻穀豐收了。",
+        "en": "There is a bumper crop of rice this year."
+      },
+      "id": "H2-0427"
+    },
+    {
+      "term": "笨拙",
+      "traditional": "笨拙",
+      "pinyin": "bènzhuō",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "clumsy; awkward; stupid",
+      "id": "H2-0428",
+      "ankiExample": {
+        "zh": "刚开始学用筷子时，我的动作非常笨拙。",
+        "en": "When I first started learning to use chopsticks, my movements were very clumsy."
+      }
+    },
+    {
+      "term": "经纬",
+      "traditional": "經緯",
+      "pinyin": "jīngwěi",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "warp and woof; longitude and latitude; main points",
+      "ankiExample": {
+        "zh": "地图上标有经纬度。",
+        "traditional": "地圖上標有經緯度。",
+        "en": "The latitude and longitude are marked on the map."
+      },
+      "id": "H2-0429"
+    },
+    {
+      "term": "缠绕",
+      "traditional": "纏繞",
+      "pinyin": "chánrào",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "bind; wind; twirl; twist; intertwine",
+      "id": "H2-0430",
+      "ankiExample": {
+        "zh": "古老的藤蔓紧紧缠绕在石墙上。",
+        "en": "Ancient vines twined tightly around the stone wall."
+      }
+    },
+    {
+      "term": "羞耻",
+      "traditional": "羞恥",
+      "pinyin": "xiūchǐ",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(a feeling of) shame",
+      "ankiExample": {
+        "zh": "学习成绩差，她感到很羞耻。",
+        "traditional": "學習成績差，她感到很羞恥。",
+        "en": "She is ashamed of her poor academic performance."
+      },
+      "id": "H2-0431"
+    },
+    {
+      "term": "聋哑",
+      "traditional": "聾啞",
+      "pinyin": "lóngyǎ",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "deaf and dumb; deaf-mute",
+      "id": "H2-0432"
+    },
+    {
+      "term": "舰艇",
+      "traditional": "艦艇",
+      "pinyin": "jiàntǐng",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "warship; naval vessel",
+      "ankiExample": {
+        "zh": "港口停泊着一艘舰艇。",
+        "traditional": "港口停泊著一艘艦艇。",
+        "en": "A naval ship is anchored at port."
+      },
+      "id": "H2-0433"
+    },
+    {
+      "term": "花蕾",
+      "traditional": "花蕾",
+      "pinyin": "huālěi",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(flower) bud",
+      "id": "H2-0434"
+    },
+    {
+      "term": "苍白",
+      "traditional": "蒼白",
+      "pinyin": "cāngbái",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "pale; wan; pallid",
+      "id": "H2-0435"
+    },
+    {
+      "term": "茫茫",
+      "traditional": "茫茫",
+      "pinyin": "mángmáng",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "boundless; vast and obscure",
+      "ankiExample": {
+        "zh": "帆船在茫茫大海中航行。",
+        "traditional": "帆船在茫茫大海中航行。",
+        "en": "The boat is sailing on the boundless ocean."
+      },
+      "id": "H2-0436"
+    },
+    {
+      "term": "荒唐",
+      "traditional": "荒唐",
+      "pinyin": "huāngtáng",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "beyond belief; preposterous; absurd; intemperate",
+      "id": "H2-0437"
+    },
+    {
+      "term": "蒸发",
+      "traditional": "蒸發",
+      "pinyin": "zhēngfā",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "evaporate; evaporation",
+      "ankiExample": {
+        "zh": "水汽不停地在蒸发。",
+        "traditional": "水汽不停地在蒸發。",
+        "en": "The steam is constantly evaporating."
+      },
+      "id": "H2-0438"
+    },
+    {
+      "term": "蔑视",
+      "traditional": "蔑視",
+      "pinyin": "mièshì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "despise; loathe; disparage; scorn",
+      "id": "H2-0439"
+    },
+    {
+      "term": "裁缝",
+      "traditional": "裁縫",
+      "pinyin": "cáifeng",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "tailor; dressmaker",
+      "id": "H2-0440"
+    },
+    {
+      "term": "装卸",
+      "traditional": "裝卸",
+      "pinyin": "zhuāngxiè",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "load and unload; to transfer",
+      "id": "H2-0441",
+      "ankiExample": {
+        "zh": "港口工人正在有序地装卸集装箱货物。",
+        "en": "The port workers are loading and unloading container cargo in an orderly way."
+      }
+    },
+    {
+      "term": "调剂",
+      "traditional": "調劑",
+      "pinyin": "tiáojì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "make an adjustment",
+      "id": "H2-0442",
+      "ankiExample": {
+        "zh": "工作太忙时，听听音乐可以很好地调剂心情。",
+        "en": "When work gets hectic, listening to music is a great way to refresh your mood."
+      }
+    },
+    {
+      "term": "豪迈",
+      "traditional": "豪邁",
+      "pinyin": "háomài",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "bold and generous; heroic",
+      "id": "H2-0443",
+      "ankiExample": {
+        "zh": "这首边塞诗读起来气势恢宏，十分豪迈。",
+        "en": "This frontier poem reads with grand, bold, and heroic spirit."
+      }
+    },
+    {
+      "term": "贤惠",
+      "traditional": "賢惠",
+      "pinyin": "xiánhuì",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "virtuous and dutiful (of women)",
+      "id": "H2-0444",
+      "ankiExample": {
+        "zh": "邻居阿姨非常贤惠，把家里打理得井井有条。",
+        "en": "Our neighbor is so kind and capable—she keeps her home running smoothly."
+      }
+    },
+    {
+      "term": "贬义",
+      "traditional": "貶義",
+      "pinyin": "biǎnyì",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "negative connotation; derogatory sense",
+      "id": "H2-0445",
+      "ankiExample": {
+        "zh": "学中文时要分清一个词是褒义还是贬义。",
+        "en": "When learning Chinese, pay attention to whether a word has a positive or derogatory sense."
+      }
+    },
+    {
+      "term": "贬低",
+      "traditional": "貶低",
+      "pinyin": "biǎndī",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to belittle; depreciate; disparage",
+      "id": "H2-0446",
+      "ankiExample": {
+        "zh": "真正自信的人不会通过贬低别人来抬高自己。",
+        "en": "Truly confident people don't belittle others to elevate themselves."
+      }
+    },
+    {
+      "term": "赤道",
+      "traditional": "赤道",
+      "pinyin": "chìdào",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "the equator",
+      "id": "H2-0447"
+    },
+    {
+      "term": "起哄",
+      "traditional": "起哄",
+      "pinyin": "qǐ hòng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "gather together; cause a commotion",
+      "id": "H2-0448",
+      "ankiExample": {
+        "zh": "他刚说完要唱歌，台下的朋友们就开始起哄鼓掌。",
+        "en": "The moment he said he'd sing, his friends in the audience started cheering and egging him on."
+      }
+    },
+    {
+      "term": "踪迹",
+      "traditional": "蹤跡",
+      "pinyin": "zōngjì",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "tracks; trail; footprint; trace; vestige",
+      "ankiExample": {
+        "zh": "沙滩上有狗的踪迹。",
+        "traditional": "沙灘上有狗的蹤跡。",
+        "en": "There are dog tracks on the shore."
+      },
+      "id": "H2-0449"
+    },
+    {
+      "term": "追悼",
+      "traditional": "追悼",
+      "pinyin": "zhuīdào",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "mourning; memorial (service, etc.)",
+      "id": "H2-0450"
+    },
+    {
+      "term": "逆行",
+      "traditional": "逆行",
+      "pinyin": "nìxíng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "go/drive against the traffic; go in the wrong direction; regress; retrograde",
+      "id": "H2-0451",
+      "ankiExample": {
+        "zh": "在单行道上逆行是非常危险的违章行为。",
+        "en": "Going the wrong way down a one-way street is a very dangerous traffic violation."
+      }
+    },
+    {
+      "term": "遮挡",
+      "traditional": "遮擋",
+      "pinyin": "zhēdǎng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "shelter from; keep out",
+      "ankiExample": {
+        "zh": "伞可以遮挡阳光。",
+        "traditional": "傘可以遮擋陽光。",
+        "en": "Umbrellas can block the sunshine."
+      },
+      "id": "H2-0452"
+    },
+    {
+      "term": "陡峭",
+      "traditional": "陡峭",
+      "pinyin": "dǒuqiào",
+      "pos": "Adj",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "steep; precipitous",
+      "id": "H2-0453"
+    },
+    {
+      "term": "霸道",
+      "traditional": "霸道",
+      "pinyin": "bàdào",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "overbearing; despotic hegemony; rule by force; (of liquor, medicine, etc.) strong",
+      "ankiExample": {
+        "zh": "这个人很霸道，不讲道理。",
+        "traditional": "這個人很霸道，不講道理。",
+        "en": "This person is overbearing and does not speak logically."
+      },
+      "id": "H2-0454"
+    },
+    {
+      "term": "颈椎",
+      "traditional": "頸椎",
+      "pinyin": "jǐngzhuī",
+      "pos": "N",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cervical vertebra; the seven cervical vertebrae in the neck of humans and most mammals",
+      "ankiExample": {
+        "zh": "医生在帮我按摩颈椎。",
+        "traditional": "醫生在幫我按摩頸椎。",
+        "en": "The doctor is massaging the vertebrae of my neck."
+      },
+      "id": "H2-0455"
+    },
+    {
+      "term": "颠簸",
+      "traditional": "顛簸",
+      "pinyin": "diānbǒ",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "shake; to jolt; bump",
+      "ankiExample": {
+        "zh": "橡皮筏在河里颠簸着。",
+        "traditional": "橡皮筏在河裏顛簸著。",
+        "en": "The rubber raft tossed about on the river."
+      },
+      "id": "H2-0456"
+    },
+    {
+      "term": "飘扬",
+      "traditional": "飄揚",
+      "pinyin": "piāoyáng",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "wave in the wind; flutter; fly",
+      "id": "H2-0457"
+    },
+    {
+      "term": "涮火锅",
+      "traditional": "涮火鍋",
+      "pinyin": "shuànhuǒguō",
+      "pos": "V",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to instant-boil (mutton, beef, vegetables, etc.)",
+      "id": "H2-0458",
+      "ankiExample": {
+        "zh": "冬天最幸福的事就是和朋友一起涮火锅。",
+        "en": "The happiest thing in winter is eating hot pot together with friends."
+      }
+    },
+    {
+      "term": "一丝不苟",
+      "traditional": "一絲不苟",
+      "pinyin": "yìsībùgǒu",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(literally) not one thread loose; strictly according to the rules; meticulous",
+      "ankiExample": {
+        "zh": "医生做事一丝不苟。",
+        "traditional": "醫生做事一絲不苟。",
+        "en": "The doctor is scrupulous about every detail."
+      },
+      "id": "H2-0459"
+    },
+    {
+      "term": "不屑一顾",
+      "traditional": "不屑一顧",
+      "pinyin": "búxièyígù",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "not worth seeing; disdain as beneath contempt",
+      "id": "H2-0460"
+    },
+    {
+      "term": "不言而喻",
+      "traditional": "不言而喻",
+      "pinyin": "bùyán'éryù",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "it goes without saying; it is self-evident",
+      "id": "H2-0461"
+    },
+    {
+      "term": "优胜劣汰",
+      "traditional": "優勝劣汰",
+      "pinyin": "yōushèngliètài",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "survival of the fittest",
+      "id": "H2-0462",
+      "ankiExample": {
+        "zh": "市场竞争遵循优胜劣汰的自然规律。",
+        "en": "Market competition follows the natural law of survival of the fittest."
+      }
+    },
+    {
+      "term": "侃侃而谈",
+      "traditional": "侃侃而談",
+      "pinyin": "kǎnkǎn'értán",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "speak frankly and in measured tones; argue about leisurely and boldly",
+      "id": "H2-0463",
+      "ankiExample": {
+        "zh": "面试时他面对考官侃侃而谈，表现得非常自信。",
+        "en": "During the interview he spoke fluently and confidently before the panel."
+      }
+    },
+    {
+      "term": "兴致勃勃",
+      "traditional": "興致勃勃",
+      "pinyin": "xìngzhìbóbó",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "in high spirits",
+      "id": "H2-0464",
+      "ankiExample": {
+        "zh": "孩子们兴致勃勃地讨论着周末的春游计划。",
+        "en": "The children enthusiastically discussed their weekend spring-outing plans."
+      }
+    },
+    {
+      "term": "南辕北辙",
+      "traditional": "南轅北轍",
+      "pinyin": "nányuánběizhé",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "at odds with; act in a way that defeats one's purpose",
+      "id": "H2-0465"
+    },
+    {
+      "term": "各抒己见",
+      "traditional": "各抒己見",
+      "pinyin": "gèshūjǐjiàn",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "everyone gives their own view",
+      "id": "H2-0466",
+      "ankiExample": {
+        "zh": "会上大家各抒己见，提出了许多有价值的建议。",
+        "en": "Everyone spoke their mind at the meeting and offered many valuable suggestions."
+      }
+    },
+    {
+      "term": "天伦之乐",
+      "traditional": "天倫之樂",
+      "pinyin": "tiānlúnzhīlè",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "family happiness",
+      "id": "H2-0467",
+      "ankiExample": {
+        "zh": "退休后，爷爷每天在家带孙子，尽享天伦之乐。",
+        "en": "After retiring, Grandpa spends his days with his grandson, enjoying family bliss."
+      }
+    },
+    {
+      "term": "心甘情愿",
+      "traditional": "心甘情願",
+      "pinyin": "xīngānqíngyuàn",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "totally willing; perfectly happy to",
+      "id": "H2-0468",
+      "ankiExample": {
+        "zh": "为了实现梦想，他心甘情愿付出全部努力。",
+        "en": "To realize his dream, he was completely willing to give it his all."
+      }
+    },
+    {
+      "term": "悬崖峭壁",
+      "traditional": "懸崖峭壁",
+      "pinyin": "xuányáqiàobì",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "cliffside",
+      "id": "H2-0469",
+      "ankiExample": {
+        "zh": "这段山路紧挨着悬崖峭壁，开车必须格外小心。",
+        "en": "This mountain road hugs sheer cliffs, so you have to drive with extra caution."
+      }
+    },
+    {
+      "term": "拔苗助长",
+      "traditional": "拔苗助長",
+      "pinyin": "bámiáozhùzhǎng",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(literally) help shoots grow by pulling them out; spoil things by excessive enthusiasm",
+      "id": "H2-0470",
+      "ankiExample": {
+        "zh": "教育孩子要循序渐进，千万不能拔苗助长。",
+        "en": "Raising children takes patience—never try to force growth too fast."
+      }
+    },
+    {
+      "term": "斩钉截铁",
+      "traditional": "斬釘截鐵",
+      "pinyin": "zhǎn dīng jié tiě",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "to chop the nail and slice the iron (idiom); resolute and decisive; definitely",
+      "id": "H2-0471"
+    },
+    {
+      "term": "无动于衷",
+      "traditional": "無動於衷",
+      "pinyin": "wúdòngyúzhōng",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "aloof; indifferent; unconcerned; untouched",
+      "id": "H2-0472",
+      "ankiExample": {
+        "zh": "看到别人需要帮助，我们不应该无动于衷。",
+        "en": "When we see someone in need of help, we shouldn't remain indifferent."
+      }
+    },
+    {
+      "term": "有条不紊",
+      "traditional": "有條不紊",
+      "pinyin": "yǒutiáobùwěn",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "in an orderly way; methodically; systematically; methodical",
+      "id": "H2-0473",
+      "ankiExample": {
+        "zh": "在她的安排下，整场会议进行得有条不紊。",
+        "en": "Under her coordination, the entire conference ran smoothly and methodically."
+      }
+    },
+    {
+      "term": "热泪盈眶",
+      "traditional": "熱淚盈眶",
+      "pinyin": "rè lèi yíng kuàng",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "(saying) eyes brimming with tears; extremely moved",
+      "id": "H2-0474"
+    },
+    {
+      "term": "物美价廉",
+      "traditional": "物美價廉",
+      "pinyin": "wùměijiàlián",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "attractive goods at inexpensive prices",
+      "ankiExample": {
+        "zh": "这些蔬菜物美价廉。",
+        "traditional": "這些蔬菜物美價廉。",
+        "en": "These vegetables are good, and they're cheap too."
+      },
+      "id": "H2-0475"
+    },
+    {
+      "term": "狼吞虎咽",
+      "traditional": "狼吞虎咽",
+      "pinyin": "lángtūnhǔyàn",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "wolf down one's food (idiom); gorge oneself",
+      "id": "H2-0476"
+    },
+    {
+      "term": "统筹兼顾",
+      "traditional": "統籌兼顧",
+      "pinyin": "tǒngchóujiāngù",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "take every aspects into consideration through plan and preparation",
+      "id": "H2-0477",
+      "ankiExample": {
+        "zh": "制定城市规划时，必须统筹兼顾发展与环保。",
+        "en": "When making urban plans, we must balance development and environmental protection overall."
+      }
+    },
+    {
+      "term": "肆无忌惮",
+      "traditional": "肆無忌憚",
+      "pinyin": "sìwújìdàn",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "absolutely unrestrained; unbridled; without the slightest scruple",
+      "id": "H2-0478",
+      "ankiExample": {
+        "zh": "面对肆无忌惮的违规行为，监管部门迅速采取了行动。",
+        "en": "Faced with brazen violations, regulators took swift action."
+      }
+    },
+    {
+      "term": "苦尽甘来",
+      "traditional": "苦盡甘來",
+      "pinyin": "kǔjìngānlái",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "sweetness comes after bitterness; the hard times are over and the good times are just beginning",
+      "id": "H2-0479"
+    },
+    {
+      "term": "通货膨胀",
+      "traditional": "通貨膨脹",
+      "pinyin": "tōnghuò péngzhàng",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "inflation",
+      "ankiExample": {
+        "zh": "该国通货膨胀严重。",
+        "traditional": "該國通貨膨脹嚴重。",
+        "en": "There is high inflation in that nation."
+      },
+      "id": "H2-0480"
+    },
+    {
+      "term": "锦上添花",
+      "traditional": "錦上添花",
+      "pinyin": "jǐnshàngtiānhuā",
+      "pos": "Idiom",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "lit. on brocade, add flowers (idiom); to decorate sth already perfect / gilding the lily",
+      "id": "H2-0481",
+      "ankiExample": {
+        "zh": "你在这个原本就很棒的方案上又加了新创意，真是锦上添花。",
+        "en": "Adding that fresh idea to an already great plan is truly the icing on the cake."
+      }
+    },
+    {
+      "term": "飞禽走兽",
+      "traditional": "飛禽走獸",
+      "pinyin": "fēiqínzǒushòu",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "birds and animals; the beasts of the field and the birds of the air",
+      "id": "H2-0482",
+      "ankiExample": {
+        "zh": "这片自然保护区栖息着各种珍稀的飞禽走兽。",
+        "en": "This nature reserve is home to all kinds of rare birds and wildlife."
+      }
+    },
+    {
+      "term": "饱经沧桑",
+      "traditional": "飽經滄桑",
+      "pinyin": "bǎojīngcāngsāng",
+      "pos": "",
+      "level": "7-9",
+      "levelNum": 7,
+      "hsk2Level": 6,
+      "fallbackMeaning": "experienced many changes",
+      "id": "H2-0483",
+      "ankiExample": {
+        "zh": "这座饱经沧桑的古城见证了数百年的历史变迁。",
+        "en": "This weathered ancient city has witnessed centuries of historical change."
+      }
+    }
+  ]
+}

@@ -14,7 +14,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 425,
+    "usedInCount": 446,
     "exampleHanzi": [
       "事",
       "中",
@@ -42,7 +42,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 407,
+    "usedInCount": 420,
     "exampleHanzi": [
       "不",
       "子",
@@ -70,7 +70,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 197,
+    "usedInCount": 202,
     "exampleHanzi": [
       "来",
       "体",
@@ -100,7 +100,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 189,
+    "usedInCount": 190,
     "exampleHanzi": [
       "打",
       "热",
@@ -128,7 +128,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 178,
+    "usedInCount": 185,
     "exampleHanzi": [
       "有",
       "儿",
@@ -156,7 +156,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 177,
+    "usedInCount": 182,
     "exampleHanzi": [
       "得",
       "时",
@@ -187,7 +187,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 173,
+    "usedInCount": 177,
     "exampleHanzi": [
       "没",
       "洗",
@@ -217,7 +217,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 150,
+    "usedInCount": 154,
     "exampleHanzi": [
       "体",
       "作",
@@ -247,7 +247,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 128,
+    "usedInCount": 133,
     "exampleHanzi": [
       "花",
       "睡",
@@ -277,7 +277,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 123,
+    "usedInCount": 124,
     "exampleHanzi": [
       "分",
       "小",
@@ -293,62 +293,6 @@
   {
     "id": "rad-011",
     "order": 11,
-    "radical": "十",
-    "name": "ten",
-    "meaning": "ten; complete; cross",
-    "pinyin": "shí",
-    "pinyinNumbered": "shi2",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 24,
-    "canonicalRadical": "十",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 117,
-    "exampleHanzi": [
-      "车",
-      "在",
-      "干",
-      "真",
-      "早",
-      "半",
-      "南",
-      "读"
-    ],
-    "mnemonicHint": "Simple cross shape; distinguish from 土 (earth) and 士 (scholar) which have a bottom bar."
-  },
-  {
-    "id": "rad-012",
-    "order": 12,
-    "radical": "土",
-    "name": "earth",
-    "meaning": "earth; soil; ground",
-    "pinyin": "tǔ",
-    "pinyinNumbered": "tu3",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 32,
-    "canonicalRadical": "土",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 116,
-    "exampleHanzi": [
-      "生",
-      "地",
-      "场",
-      "去",
-      "在",
-      "里",
-      "先",
-      "走"
-    ],
-    "mnemonicHint": "BOTTOM horizontal stroke is LONGER — distinguish from 士 (scholar, where the TOP stroke is longer)."
-  },
-  {
-    "id": "rad-013",
-    "order": 13,
     "radical": "人",
     "name": "person",
     "meaning": "person; human",
@@ -363,7 +307,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 115,
+    "usedInCount": 120,
     "exampleHanzi": [
       "人",
       "大",
@@ -375,6 +319,62 @@
       "冷"
     ],
     "mnemonicHint": "Standalone 人; compresses to 亻 on the left side. Don't confuse with 入 (enter) or 八 (eight)."
+  },
+  {
+    "id": "rad-012",
+    "order": 12,
+    "radical": "十",
+    "name": "ten",
+    "meaning": "ten; complete; cross",
+    "pinyin": "shí",
+    "pinyinNumbered": "shi2",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 24,
+    "canonicalRadical": "十",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 120,
+    "exampleHanzi": [
+      "车",
+      "在",
+      "干",
+      "真",
+      "早",
+      "半",
+      "南",
+      "读"
+    ],
+    "mnemonicHint": "Simple cross shape; distinguish from 土 (earth) and 士 (scholar) which have a bottom bar."
+  },
+  {
+    "id": "rad-013",
+    "order": 13,
+    "radical": "土",
+    "name": "earth",
+    "meaning": "earth; soil; ground",
+    "pinyin": "tǔ",
+    "pinyinNumbered": "tu3",
+    "strokes": 3,
+    "category": "kangxi",
+    "kangxiNumber": 32,
+    "canonicalRadical": "土",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 117,
+    "exampleHanzi": [
+      "生",
+      "地",
+      "场",
+      "去",
+      "在",
+      "里",
+      "先",
+      "走"
+    ],
+    "mnemonicHint": "BOTTOM horizontal stroke is LONGER — distinguish from 士 (scholar, where the TOP stroke is longer)."
   },
   {
     "id": "rad-014",
@@ -391,7 +391,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 113,
+    "usedInCount": 116,
     "exampleHanzi": [
       "同",
       "热",
@@ -421,7 +421,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 108,
+    "usedInCount": 112,
     "exampleHanzi": [
       "来",
       "说",
@@ -449,7 +449,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 97,
+    "usedInCount": 100,
     "exampleHanzi": [
       "大",
       "天",
@@ -465,62 +465,6 @@
   {
     "id": "rad-017",
     "order": 17,
-    "radical": "亠",
-    "name": "lid",
-    "meaning": "lid; top; head cover",
-    "pinyin": "tóu",
-    "pinyinNumbered": "tou2",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 8,
-    "canonicalRadical": "亠",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 92,
-    "exampleHanzi": [
-      "高",
-      "方",
-      "文",
-      "就",
-      "商",
-      "影",
-      "忙",
-      "脑"
-    ],
-    "mnemonicHint": "A dot above a horizontal bar, like a pot lid."
-  },
-  {
-    "id": "rad-018",
-    "order": 18,
-    "radical": "又",
-    "name": "right hand",
-    "meaning": "again; right hand",
-    "pinyin": "yòu",
-    "pinyinNumbered": "you4",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 29,
-    "canonicalRadical": "又",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 92,
-    "exampleHanzi": [
-      "对",
-      "难",
-      "服",
-      "爱",
-      "友",
-      "树",
-      "饭",
-      "欢"
-    ],
-    "mnemonicHint": "Historically a right hand holding or doing something (as in 友, 取, 受, 反)."
-  },
-  {
-    "id": "rad-019",
-    "order": 19,
     "radical": "⺼",
     "name": "flesh / meat",
     "meaning": "meat; flesh; body part",
@@ -535,7 +479,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 92,
+    "usedInCount": 96,
     "exampleHanzi": [
       "能",
       "脑",
@@ -547,6 +491,62 @@
       "脏"
     ],
     "mnemonicHint": "Looks identical to 月 (moon) in most fonts, but represents 肉 (flesh/body) in 脸, 脚, 腿, 脑, 胖, 肚, 服."
+  },
+  {
+    "id": "rad-018",
+    "order": 18,
+    "radical": "亠",
+    "name": "lid",
+    "meaning": "lid; top; head cover",
+    "pinyin": "tóu",
+    "pinyinNumbered": "tou2",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 8,
+    "canonicalRadical": "亠",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 94,
+    "exampleHanzi": [
+      "高",
+      "方",
+      "文",
+      "就",
+      "商",
+      "影",
+      "忙",
+      "脑"
+    ],
+    "mnemonicHint": "A dot above a horizontal bar, like a pot lid."
+  },
+  {
+    "id": "rad-019",
+    "order": 19,
+    "radical": "又",
+    "name": "right hand",
+    "meaning": "again; right hand",
+    "pinyin": "yòu",
+    "pinyinNumbered": "you4",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 29,
+    "canonicalRadical": "又",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 93,
+    "exampleHanzi": [
+      "对",
+      "难",
+      "服",
+      "爱",
+      "友",
+      "树",
+      "饭",
+      "欢"
+    ],
+    "mnemonicHint": "Historically a right hand holding or doing something (as in 友, 取, 受, 反)."
   },
   {
     "id": "rad-020",
@@ -563,7 +563,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 85,
+    "usedInCount": 87,
     "exampleHanzi": [
       "家",
       "字",
@@ -593,7 +593,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 77,
+    "usedInCount": 78,
     "exampleHanzi": [
       "过",
       "道",
@@ -623,7 +623,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 74,
+    "usedInCount": 75,
     "exampleHanzi": [
       "说",
       "话",
@@ -651,7 +651,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 71,
+    "usedInCount": 72,
     "exampleHanzi": [
       "用",
       "高",
@@ -770,7 +770,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 64,
+    "usedInCount": 65,
     "exampleHanzi": [
       "想",
       "息",
@@ -798,7 +798,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 63,
+    "usedInCount": 64,
     "exampleHanzi": [
       "动",
       "会",
@@ -829,7 +829,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 62,
+    "usedInCount": 64,
     "exampleHanzi": [
       "院",
       "那",
@@ -857,7 +857,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 62,
+    "usedInCount": 63,
     "exampleHanzi": [
       "里",
       "果",
@@ -873,6 +873,36 @@
   {
     "id": "rad-031",
     "order": 31,
+    "radical": "小",
+    "name": "small",
+    "meaning": "small; little; tiny",
+    "pinyin": "xiǎo",
+    "pinyinNumbered": "xiao3",
+    "strokes": 3,
+    "category": "kangxi",
+    "kangxiNumber": 42,
+    "canonicalRadical": "小",
+    "variants": [
+      "⺌"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 62,
+    "exampleHanzi": [
+      "不",
+      "小",
+      "新",
+      "就",
+      "少",
+      "影",
+      "东",
+      "坏"
+    ],
+    "mnemonicHint": "Top variant ⺌ appears in 当, 常, 光, 尚."
+  },
+  {
+    "id": "rad-032",
+    "order": 32,
     "radical": "禾",
     "name": "grain",
     "meaning": "standing grain; cereal; crop",
@@ -885,7 +915,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 60,
+    "usedInCount": 61,
     "exampleHanzi": [
       "和",
       "利",
@@ -899,8 +929,8 @@
     "mnemonicHint": "木 (tree) with a slanted grain-head tick on top (和, 种, 秋, 科, 移, 秒)."
   },
   {
-    "id": "rad-032",
-    "order": 32,
+    "id": "rad-033",
+    "order": 33,
     "radical": "刂",
     "name": "knife (right)",
     "meaning": "knife; cut; sharp",
@@ -916,7 +946,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 59,
+    "usedInCount": 60,
     "exampleHanzi": [
       "到",
       "前",
@@ -928,36 +958,6 @@
       "例"
     ],
     "mnemonicHint": "Standing-knife form of 刀 on the right (到, 别, 刻, 划, 利, 剩)."
-  },
-  {
-    "id": "rad-033",
-    "order": 33,
-    "radical": "小",
-    "name": "small",
-    "meaning": "small; little; tiny",
-    "pinyin": "xiǎo",
-    "pinyinNumbered": "xiao3",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 42,
-    "canonicalRadical": "小",
-    "variants": [
-      "⺌"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 59,
-    "exampleHanzi": [
-      "不",
-      "小",
-      "新",
-      "就",
-      "少",
-      "影",
-      "东",
-      "坏"
-    ],
-    "mnemonicHint": "Top variant ⺌ appears in 当, 常, 光, 尚."
   },
   {
     "id": "rad-034",
@@ -974,7 +974,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 58,
+    "usedInCount": 60,
     "exampleHanzi": [
       "场",
       "包",
@@ -990,34 +990,6 @@
   {
     "id": "rad-035",
     "order": 35,
-    "radical": "二",
-    "name": "two",
-    "meaning": "two; heaven and earth",
-    "pinyin": "èr",
-    "pinyinNumbered": "er4",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 7,
-    "canonicalRadical": "二",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 56,
-    "exampleHanzi": [
-      "动",
-      "会",
-      "用",
-      "远",
-      "月",
-      "院",
-      "元",
-      "那"
-    ],
-    "mnemonicHint": "Two horizontal strokes (top shorter than bottom)."
-  },
-  {
-    "id": "rad-036",
-    "order": 36,
     "radical": "儿",
     "name": "legs",
     "meaning": "human legs; child; son",
@@ -1030,7 +1002,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 56,
+    "usedInCount": 58,
     "exampleHanzi": [
       "儿",
       "说",
@@ -1044,8 +1016,64 @@
     "mnemonicHint": "Two legs at the bottom of a character (e.g., 见, 元, 光)."
   },
   {
+    "id": "rad-036",
+    "order": 36,
+    "radical": "二",
+    "name": "two",
+    "meaning": "two; heaven and earth",
+    "pinyin": "èr",
+    "pinyinNumbered": "er4",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 7,
+    "canonicalRadical": "二",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 57,
+    "exampleHanzi": [
+      "动",
+      "会",
+      "用",
+      "远",
+      "月",
+      "院",
+      "元",
+      "那"
+    ],
+    "mnemonicHint": "Two horizontal strokes (top shorter than bottom)."
+  },
+  {
     "id": "rad-037",
     "order": 37,
+    "radical": "乂",
+    "name": "cross / mow",
+    "meaning": "cross; cut grass; govern",
+    "pinyin": "yì",
+    "pinyinNumbered": "yi4",
+    "strokes": 2,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "乂",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 57,
+    "exampleHanzi": [
+      "风",
+      "文",
+      "网",
+      "脑",
+      "校",
+      "交",
+      "便",
+      "离"
+    ],
+    "mnemonicHint": "Crossed blades (as in 义, 区, 风, 杀, 希, 凶, 爽)."
+  },
+  {
+    "id": "rad-038",
+    "order": 38,
     "radical": "火",
     "name": "fire",
     "meaning": "fire; flame; heat",
@@ -1060,7 +1088,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 56,
+    "usedInCount": 57,
     "exampleHanzi": [
       "火",
       "灯",
@@ -1074,8 +1102,36 @@
     "mnemonicHint": "Standalone/left 火 (灯, 烧, 烤); bottom FOUR dots 灬 (热, 煮, 照, 黑)."
   },
   {
-    "id": "rad-038",
-    "order": 38,
+    "id": "rad-039",
+    "order": 39,
+    "radical": "目",
+    "name": "eye",
+    "meaning": "eye; look; item; list",
+    "pinyin": "mù",
+    "pinyinNumbered": "mu4",
+    "strokes": 5,
+    "category": "kangxi",
+    "kangxiNumber": 109,
+    "canonicalRadical": "目",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 57,
+    "exampleHanzi": [
+      "看",
+      "着",
+      "想",
+      "真",
+      "睡",
+      "相",
+      "目",
+      "眼"
+    ],
+    "mnemonicHint": "Box with TWO horizontal bars inside (unlike 日 sun which has ONE). Horizontal form on top is 罒."
+  },
+  {
+    "id": "rad-040",
+    "order": 40,
     "radical": "厂",
     "name": "cliff",
     "meaning": "cliff; overhang; factory",
@@ -1102,62 +1158,6 @@
     "mnemonicHint": "Cliff overhang WITHOUT a top dot — distinguish from 广 (shelter, which has a dot on top)."
   },
   {
-    "id": "rad-039",
-    "order": 39,
-    "radical": "乂",
-    "name": "cross / mow",
-    "meaning": "cross; cut grass; govern",
-    "pinyin": "yì",
-    "pinyinNumbered": "yi4",
-    "strokes": 2,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "乂",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 55,
-    "exampleHanzi": [
-      "风",
-      "文",
-      "网",
-      "脑",
-      "校",
-      "交",
-      "便",
-      "离"
-    ],
-    "mnemonicHint": "Crossed blades (as in 义, 区, 风, 杀, 希, 凶, 爽)."
-  },
-  {
-    "id": "rad-040",
-    "order": 40,
-    "radical": "目",
-    "name": "eye",
-    "meaning": "eye; look; item; list",
-    "pinyin": "mù",
-    "pinyinNumbered": "mu4",
-    "strokes": 5,
-    "category": "kangxi",
-    "kangxiNumber": 109,
-    "canonicalRadical": "目",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 55,
-    "exampleHanzi": [
-      "看",
-      "着",
-      "想",
-      "真",
-      "睡",
-      "相",
-      "目",
-      "眼"
-    ],
-    "mnemonicHint": "Box with TWO horizontal bars inside (unlike 日 sun which has ONE). Horizontal form on top is 罒."
-  },
-  {
     "id": "rad-041",
     "order": 41,
     "radical": "寸",
@@ -1172,7 +1172,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 53,
+    "usedInCount": 55,
     "exampleHanzi": [
       "得",
       "时",
@@ -1188,62 +1188,6 @@
   {
     "id": "rad-042",
     "order": 42,
-    "radical": "力",
-    "name": "power",
-    "meaning": "strength; force; power",
-    "pinyin": "lì",
-    "pinyinNumbered": "li4",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 19,
-    "canonicalRadical": "力",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 51,
-    "exampleHanzi": [
-      "动",
-      "边",
-      "别",
-      "男",
-      "力",
-      "为",
-      "加",
-      "务"
-    ],
-    "mnemonicHint": "Diagonal stroke crosses THROUGH the top bar (unlike 刀 knife)."
-  },
-  {
-    "id": "rad-043",
-    "order": 43,
-    "radical": "丨",
-    "name": "line",
-    "meaning": "vertical line; rod",
-    "pinyin": "gǔn",
-    "pinyinNumbered": "gun3",
-    "strokes": 1,
-    "category": "kangxi",
-    "kangxiNumber": 2,
-    "canonicalRadical": "丨",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 50,
-    "exampleHanzi": [
-      "中",
-      "用",
-      "工",
-      "书",
-      "山",
-      "个",
-      "介",
-      "十"
-    ],
-    "mnemonicHint": "Single vertical stroke."
-  },
-  {
-    "id": "rad-044",
-    "order": 44,
     "radical": "尸",
     "name": "corpse / shelter",
     "meaning": "body; corpse; seated figure; house",
@@ -1256,7 +1200,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 50,
+    "usedInCount": 53,
     "exampleHanzi": [
       "呢",
       "声",
@@ -1270,8 +1214,92 @@
     "mnemonicHint": "Often represents a body (尾, 尿) or building/shelter (屋, 居, 层, 局)."
   },
   {
+    "id": "rad-043",
+    "order": 43,
+    "radical": "力",
+    "name": "power",
+    "meaning": "strength; force; power",
+    "pinyin": "lì",
+    "pinyinNumbered": "li4",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 19,
+    "canonicalRadical": "力",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 52,
+    "exampleHanzi": [
+      "动",
+      "边",
+      "别",
+      "男",
+      "力",
+      "为",
+      "加",
+      "务"
+    ],
+    "mnemonicHint": "Diagonal stroke crosses THROUGH the top bar (unlike 刀 knife)."
+  },
+  {
+    "id": "rad-044",
+    "order": 44,
+    "radical": "丨",
+    "name": "line",
+    "meaning": "vertical line; rod",
+    "pinyin": "gǔn",
+    "pinyinNumbered": "gun3",
+    "strokes": 1,
+    "category": "kangxi",
+    "kangxiNumber": 2,
+    "canonicalRadical": "丨",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 51,
+    "exampleHanzi": [
+      "中",
+      "用",
+      "工",
+      "书",
+      "山",
+      "个",
+      "介",
+      "十"
+    ],
+    "mnemonicHint": "Single vertical stroke."
+  },
+  {
     "id": "rad-045",
     "order": 45,
+    "radical": "冖",
+    "name": "cover",
+    "meaning": "cover; crown",
+    "pinyin": "mì",
+    "pinyinNumbered": "mi4",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 14,
+    "canonicalRadical": "冖",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 51,
+    "exampleHanzi": [
+      "学",
+      "爱",
+      "觉",
+      "写",
+      "受",
+      "带",
+      "停",
+      "亮"
+    ],
+    "mnemonicHint": "Flat cover WITHOUT a top dot — distinguish from 宀 (roof, which has a dot/chimney)."
+  },
+  {
+    "id": "rad-046",
+    "order": 46,
     "radical": "忄",
     "name": "heart (left)",
     "meaning": "heart; mind; emotion",
@@ -1287,7 +1315,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 50,
+    "usedInCount": 51,
     "exampleHanzi": [
       "快",
       "忙",
@@ -1299,34 +1327,6 @@
       "筷"
     ],
     "mnemonicHint": "Standing-heart form of 心 on the left (情, 忙, 快, 怕, 懂)."
-  },
-  {
-    "id": "rad-046",
-    "order": 46,
-    "radical": "冖",
-    "name": "cover",
-    "meaning": "cover; crown",
-    "pinyin": "mì",
-    "pinyinNumbered": "mi4",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 14,
-    "canonicalRadical": "冖",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 48,
-    "exampleHanzi": [
-      "学",
-      "爱",
-      "觉",
-      "写",
-      "受",
-      "带",
-      "停",
-      "亮"
-    ],
-    "mnemonicHint": "Flat cover WITHOUT a top dot — distinguish from 宀 (roof, which has a dot/chimney)."
   },
   {
     "id": "rad-047",
@@ -1346,7 +1346,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 45,
+    "usedInCount": 47,
     "exampleHanzi": [
       "分",
       "那",
@@ -1374,7 +1374,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 44,
+    "usedInCount": 46,
     "exampleHanzi": [
       "有",
       "前",
@@ -1390,64 +1390,6 @@
   {
     "id": "rad-049",
     "order": 49,
-    "radical": "广",
-    "name": "shelter",
-    "meaning": "wide shelter; building; house",
-    "pinyin": "guǎng",
-    "pinyinNumbered": "guang3",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 53,
-    "canonicalRadical": "广",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 43,
-    "exampleHanzi": [
-      "店",
-      "床",
-      "度",
-      "平",
-      "应",
-      "广",
-      "座",
-      "脏"
-    ],
-    "mnemonicHint": "Shelter WITH a top dot — distinguish from 厂 (cliff, no dot) and 疒 (sickness, extra ice-dots on left)."
-  },
-  {
-    "id": "rad-050",
-    "order": 50,
-    "radical": "王",
-    "name": "king / jade",
-    "meaning": "king; ruler; (on left side: jade 玉)",
-    "pinyin": "wáng",
-    "pinyinNumbered": "wang2",
-    "strokes": 4,
-    "category": "variant",
-    "kangxiNumber": 96,
-    "canonicalRadical": "玉",
-    "variants": [
-      "玉"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 43,
-    "exampleHanzi": [
-      "现",
-      "球",
-      "住",
-      "班",
-      "玩",
-      "理",
-      "主",
-      "往"
-    ],
-    "mnemonicHint": "Standalone 王 = king; as a left radical in 玩, 现, 珍, 珠, 班 it is actually 玉 (jade) with the dot dropped!"
-  },
-  {
-    "id": "rad-051",
-    "order": 51,
     "radical": "钅",
     "name": "metal (left)",
     "meaning": "metal; gold; tool; money",
@@ -1462,7 +1404,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 43,
+    "usedInCount": 45,
     "exampleHanzi": [
       "钱",
       "错",
@@ -1476,8 +1418,122 @@
     "mnemonicHint": "Simplified left form of 金 (钱, 银, 铁, 钢, 钟, 镜, 错, 针, 链)."
   },
   {
+    "id": "rad-050",
+    "order": 50,
+    "radical": "广",
+    "name": "shelter",
+    "meaning": "wide shelter; building; house",
+    "pinyin": "guǎng",
+    "pinyinNumbered": "guang3",
+    "strokes": 3,
+    "category": "kangxi",
+    "kangxiNumber": 53,
+    "canonicalRadical": "广",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 44,
+    "exampleHanzi": [
+      "店",
+      "床",
+      "度",
+      "平",
+      "应",
+      "广",
+      "座",
+      "脏"
+    ],
+    "mnemonicHint": "Shelter WITH a top dot — distinguish from 厂 (cliff, no dot) and 疒 (sickness, extra ice-dots on left)."
+  },
+  {
+    "id": "rad-051",
+    "order": 51,
+    "radical": "王",
+    "name": "king / jade",
+    "meaning": "king; ruler; (on left side: jade 玉)",
+    "pinyin": "wáng",
+    "pinyinNumbered": "wang2",
+    "strokes": 4,
+    "category": "variant",
+    "kangxiNumber": 96,
+    "canonicalRadical": "玉",
+    "variants": [
+      "玉"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 44,
+    "exampleHanzi": [
+      "现",
+      "球",
+      "住",
+      "班",
+      "玩",
+      "理",
+      "主",
+      "往"
+    ],
+    "mnemonicHint": "Standalone 王 = king; as a left radical in 玩, 现, 珍, 珠, 班 it is actually 玉 (jade) with the dot dropped!"
+  },
+  {
     "id": "rad-052",
     "order": 52,
+    "radical": "廾",
+    "name": "two hands",
+    "meaning": "two hands joined; twenty",
+    "pinyin": "gǒng",
+    "pinyinNumbered": "gong3",
+    "strokes": 3,
+    "category": "kangxi",
+    "kangxiNumber": 55,
+    "canonicalRadical": "廾",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 43,
+    "exampleHanzi": [
+      "开",
+      "共",
+      "弄",
+      "瓶",
+      "形",
+      "展",
+      "升",
+      "并"
+    ],
+    "mnemonicHint": "Two hands holding up from below (as in 开, 弄, 弃, 异)."
+  },
+  {
+    "id": "rad-053",
+    "order": 53,
+    "radical": "匕",
+    "name": "spoon",
+    "meaning": "spoon; ladle; dagger",
+    "pinyin": "bǐ",
+    "pinyinNumbered": "bi3",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 21,
+    "canonicalRadical": "匕",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 42,
+    "exampleHanzi": [
+      "能",
+      "老",
+      "花",
+      "比",
+      "北",
+      "些",
+      "呢",
+      "背"
+    ],
+    "mnemonicHint": "Curved spoon shape (as in 北, 化, 比)."
+  },
+  {
+    "id": "rad-054",
+    "order": 54,
     "radical": "巾",
     "name": "cloth",
     "meaning": "cloth; towel; scarf; banner",
@@ -1504,36 +1560,8 @@
     "mnemonicHint": "Hanging piece of cloth (as in 布, 帮, 帽, 帆, 师)."
   },
   {
-    "id": "rad-053",
-    "order": 53,
-    "radical": "廾",
-    "name": "two hands",
-    "meaning": "two hands joined; twenty",
-    "pinyin": "gǒng",
-    "pinyinNumbered": "gong3",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 55,
-    "canonicalRadical": "廾",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 42,
-    "exampleHanzi": [
-      "开",
-      "共",
-      "弄",
-      "瓶",
-      "形",
-      "展",
-      "升",
-      "并"
-    ],
-    "mnemonicHint": "Two hands holding up from below (as in 开, 弄, 弃, 异)."
-  },
-  {
-    "id": "rad-054",
-    "order": 54,
+    "id": "rad-055",
+    "order": 55,
     "radical": "冫",
     "name": "ice",
     "meaning": "ice; cold; freeze",
@@ -1558,34 +1586,6 @@
       "头"
     ],
     "mnemonicHint": "TWO drops (ice) — distinguish carefully from 氵 (THREE drops, water)."
-  },
-  {
-    "id": "rad-055",
-    "order": 55,
-    "radical": "匕",
-    "name": "spoon",
-    "meaning": "spoon; ladle; dagger",
-    "pinyin": "bǐ",
-    "pinyinNumbered": "bi3",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 21,
-    "canonicalRadical": "匕",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 41,
-    "exampleHanzi": [
-      "能",
-      "老",
-      "花",
-      "比",
-      "北",
-      "些",
-      "呢",
-      "背"
-    ],
-    "mnemonicHint": "Curved spoon shape (as in 北, 化, 比)."
   },
   {
     "id": "rad-056",
@@ -1618,6 +1618,36 @@
   {
     "id": "rad-057",
     "order": 57,
+    "radical": "⺌",
+    "name": "small (top)",
+    "meaning": "small; shining; top tuft",
+    "pinyin": "xiǎo",
+    "pinyinNumbered": "xiao3",
+    "strokes": 3,
+    "category": "variant",
+    "kangxiNumber": 42,
+    "canonicalRadical": "小",
+    "variants": [
+      "小"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 39,
+    "exampleHanzi": [
+      "常",
+      "当",
+      "堂",
+      "光",
+      "消",
+      "销",
+      "尚",
+      "赏"
+    ],
+    "mnemonicHint": "Top form of 小 (当, 尝, 常, 光, 尚, 党, 堂, 掌)."
+  },
+  {
+    "id": "rad-058",
+    "order": 58,
     "radical": "山",
     "name": "mountain",
     "meaning": "mountain; hill; peak",
@@ -1630,7 +1660,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 38,
+    "usedInCount": 39,
     "exampleHanzi": [
       "山",
       "岁",
@@ -1644,8 +1674,38 @@
     "mnemonicHint": "Three mountain peaks (as in 岛, 峰, 岩, 岁)."
   },
   {
-    "id": "rad-058",
-    "order": 58,
+    "id": "rad-059",
+    "order": 59,
+    "radical": "攵",
+    "name": "tap / strike (right)",
+    "meaning": "strike lightly; hand with stick; action",
+    "pinyin": "pū",
+    "pinyinNumbered": "pu1",
+    "strokes": 4,
+    "category": "variant",
+    "kangxiNumber": 66,
+    "canonicalRadical": "攴",
+    "variants": [
+      "攴"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 39,
+    "exampleHanzi": [
+      "放",
+      "教",
+      "做",
+      "收",
+      "数",
+      "改",
+      "故",
+      "修"
+    ],
+    "mnemonicHint": "Right-side form of 攴 (放, 改, 教, 收, 故, 政, 救, 散). Distinguish from 文 (writing)."
+  },
+  {
+    "id": "rad-060",
+    "order": 60,
     "radical": "彐",
     "name": "snout",
     "meaning": "pig's snout; hand holding",
@@ -1674,38 +1734,38 @@
     "mnemonicHint": "Three horizontal strokes opening left (as in 当, 录, 扫, 归, 寻)."
   },
   {
-    "id": "rad-059",
-    "order": 59,
-    "radical": "攵",
-    "name": "tap / strike (right)",
-    "meaning": "strike lightly; hand with stick; action",
-    "pinyin": "pū",
-    "pinyinNumbered": "pu1",
+    "id": "rad-061",
+    "order": 61,
+    "radical": "车",
+    "name": "vehicle",
+    "meaning": "cart; car; vehicle",
+    "pinyin": "chē",
+    "pinyinNumbered": "che1",
     "strokes": 4,
-    "category": "variant",
-    "kangxiNumber": 66,
-    "canonicalRadical": "攴",
+    "category": "kangxi",
+    "kangxiNumber": 159,
+    "canonicalRadical": "車",
     "variants": [
-      "攴"
+      "車"
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 38,
     "exampleHanzi": [
-      "放",
-      "教",
-      "做",
-      "收",
-      "数",
-      "改",
-      "故",
-      "修"
+      "车",
+      "轻",
+      "辆",
+      "转",
+      "连",
+      "输",
+      "较",
+      "裤"
     ],
-    "mnemonicHint": "Right-side form of 攴 (放, 改, 教, 收, 故, 政, 救, 散). Distinguish from 文 (writing)."
+    "mnemonicHint": "Simplified form of 車 (辆, 轻, 较, 输, 转, 轮)."
   },
   {
-    "id": "rad-060",
-    "order": 60,
+    "id": "rad-062",
+    "order": 62,
     "radical": "夂",
     "name": "go slowly",
     "meaning": "go slowly; trailing foot",
@@ -1732,38 +1792,36 @@
     "mnemonicHint": "Foot stepping downward (as in 冬, 各, 夏, 复)."
   },
   {
-    "id": "rad-061",
-    "order": 61,
-    "radical": "⺌",
-    "name": "small (top)",
-    "meaning": "small; shining; top tuft",
-    "pinyin": "xiǎo",
-    "pinyinNumbered": "xiao3",
+    "id": "rad-063",
+    "order": 63,
+    "radical": "工",
+    "name": "work",
+    "meaning": "work; craft; tool",
+    "pinyin": "gōng",
+    "pinyinNumbered": "gong1",
     "strokes": 3,
-    "category": "variant",
-    "kangxiNumber": 42,
-    "canonicalRadical": "小",
-    "variants": [
-      "小"
-    ],
+    "category": "kangxi",
+    "kangxiNumber": 48,
+    "canonicalRadical": "工",
+    "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 37,
     "exampleHanzi": [
-      "常",
-      "当",
-      "堂",
-      "光",
-      "消",
-      "销",
-      "尚",
-      "赏"
+      "工",
+      "试",
+      "差",
+      "左",
+      "经",
+      "空",
+      "红",
+      "轻"
     ],
-    "mnemonicHint": "Top form of 小 (当, 尝, 常, 光, 尚, 党, 堂, 掌)."
+    "mnemonicHint": "Carpenter's square / tool (as in 左, 差, 功, 空)."
   },
   {
-    "id": "rad-062",
-    "order": 62,
+    "id": "rad-064",
+    "order": 64,
     "radical": "斤",
     "name": "axe",
     "meaning": "axe; catty (500g)",
@@ -1790,8 +1848,36 @@
     "mnemonicHint": "Axe blade (as in 新, 断, 斩, 近, 听, 所)."
   },
   {
-    "id": "rad-063",
-    "order": 63,
+    "id": "rad-065",
+    "order": 65,
+    "radical": "白",
+    "name": "white",
+    "meaning": "white; clear; plain; free",
+    "pinyin": "bái",
+    "pinyinNumbered": "bai2",
+    "strokes": 5,
+    "category": "kangxi",
+    "kangxiNumber": 106,
+    "canonicalRadical": "白",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 37,
+    "exampleHanzi": [
+      "白",
+      "的",
+      "百",
+      "原",
+      "愿",
+      "怕",
+      "牌",
+      "拍"
+    ],
+    "mnemonicHint": "日 (sun) with a small tick on top. Add one bar on top -> 百 (hundred); add an inner bar -> 自 (self)."
+  },
+  {
+    "id": "rad-066",
+    "order": 66,
     "radical": "⺈",
     "name": "knife (top)",
     "meaning": "knife; slanted head/blade",
@@ -1821,94 +1907,64 @@
     "mnemonicHint": "Slanted top form of 刀 (鱼, 免, 兔, 色, 急, 负, 象, 争)."
   },
   {
-    "id": "rad-064",
-    "order": 64,
-    "radical": "工",
-    "name": "work",
-    "meaning": "work; craft; tool",
-    "pinyin": "gōng",
-    "pinyinNumbered": "gong1",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 48,
-    "canonicalRadical": "工",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 36,
-    "exampleHanzi": [
-      "工",
-      "试",
-      "差",
-      "左",
-      "经",
-      "空",
-      "红",
-      "轻"
-    ],
-    "mnemonicHint": "Carpenter's square / tool (as in 左, 差, 功, 空)."
-  },
-  {
-    "id": "rad-065",
-    "order": 65,
-    "radical": "车",
-    "name": "vehicle",
-    "meaning": "cart; car; vehicle",
-    "pinyin": "chē",
-    "pinyinNumbered": "che1",
-    "strokes": 4,
-    "category": "kangxi",
-    "kangxiNumber": 159,
-    "canonicalRadical": "車",
-    "variants": [
-      "車"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 36,
-    "exampleHanzi": [
-      "车",
-      "轻",
-      "辆",
-      "转",
-      "连",
-      "输",
-      "较",
-      "裤"
-    ],
-    "mnemonicHint": "Simplified form of 車 (辆, 轻, 较, 输, 转, 轮)."
-  },
-  {
-    "id": "rad-066",
-    "order": 66,
-    "radical": "白",
-    "name": "white",
-    "meaning": "white; clear; plain; free",
-    "pinyin": "bái",
-    "pinyinNumbered": "bai2",
-    "strokes": 5,
-    "category": "kangxi",
-    "kangxiNumber": 106,
-    "canonicalRadical": "白",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 36,
-    "exampleHanzi": [
-      "白",
-      "的",
-      "百",
-      "原",
-      "愿",
-      "怕",
-      "牌",
-      "拍"
-    ],
-    "mnemonicHint": "日 (sun) with a small tick on top. Add one bar on top -> 百 (hundred); add an inner bar -> 自 (self)."
-  },
-  {
     "id": "rad-067",
     "order": 67,
+    "radical": "止",
+    "name": "stop",
+    "meaning": "stop; foot; toe",
+    "pinyin": "zhǐ",
+    "pinyinNumbered": "zhi3",
+    "strokes": 4,
+    "category": "kangxi",
+    "kangxiNumber": 77,
+    "canonicalRadical": "止",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 35,
+    "exampleHanzi": [
+      "正",
+      "走",
+      "些",
+      "嘴",
+      "此",
+      "证",
+      "步",
+      "止"
+    ],
+    "mnemonicHint": "Footprint meaning stop or walk (as in 正, 步, 武, 此, 岁)."
+  },
+  {
+    "id": "rad-068",
+    "order": 68,
+    "radical": "隹",
+    "name": "short-tailed bird",
+    "meaning": "short-tailed bird",
+    "pinyin": "zhuī",
+    "pinyinNumbered": "zhui1",
+    "strokes": 8,
+    "category": "kangxi",
+    "kangxiNumber": 172,
+    "canonicalRadical": "隹",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 35,
+    "exampleHanzi": [
+      "难",
+      "准",
+      "谁",
+      "推",
+      "集",
+      "蕉",
+      "维",
+      "售"
+    ],
+    "mnemonicHint": "Very common component in 谁, 准, 难, 推, 堆, 维, 唯, 集, 雄, 雇, 离, 虽. Notice the FOUR horizontal bars!"
+  },
+  {
+    "id": "rad-069",
+    "order": 69,
     "radical": "乚",
     "name": "bent hook",
     "meaning": "hidden; bent hook stroke",
@@ -1938,8 +1994,8 @@
     "mnemonicHint": "Variant of 乙 (礼, 乱, 扎, 乳, 断, 继)."
   },
   {
-    "id": "rad-068",
-    "order": 68,
+    "id": "rad-070",
+    "order": 70,
     "radical": "丁",
     "name": "male adult",
     "meaning": "male adult; robust, vigorous; 4th heavenly stem",
@@ -1966,8 +2022,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-069",
-    "order": 69,
+    "id": "rad-071",
+    "order": 71,
     "radical": "立",
     "name": "stand",
     "meaning": "stand; establish; upright",
@@ -1994,36 +2050,36 @@
     "mnemonicHint": "Person standing on the ground (站, 位, 音, 章, 童, 亲, 意)."
   },
   {
-    "id": "rad-070",
-    "order": 70,
-    "radical": "隹",
-    "name": "short-tailed bird",
-    "meaning": "short-tailed bird",
-    "pinyin": "zhuī",
-    "pinyinNumbered": "zhui1",
-    "strokes": 8,
+    "id": "rad-072",
+    "order": 72,
+    "radical": "囗",
+    "name": "enclosure",
+    "meaning": "enclosure; border; territory",
+    "pinyin": "wéi",
+    "pinyinNumbered": "wei2",
+    "strokes": 3,
     "category": "kangxi",
-    "kangxiNumber": 172,
-    "canonicalRadical": "隹",
+    "kangxiNumber": 31,
+    "canonicalRadical": "囗",
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 33,
+    "usedInCount": 32,
     "exampleHanzi": [
-      "难",
-      "准",
-      "谁",
-      "推",
-      "集",
-      "蕉",
-      "维",
-      "售"
+      "国",
+      "回",
+      "图",
+      "西",
+      "四",
+      "园",
+      "因",
+      "墙"
     ],
-    "mnemonicHint": "Very common component in 谁, 准, 难, 推, 堆, 维, 唯, 集, 雄, 雇, 离, 虽. Notice the FOUR horizontal bars!"
+    "mnemonicHint": "Large framing box surrounding inner components (as in 国, 园, 回, 因); larger than 口."
   },
   {
-    "id": "rad-071",
-    "order": 71,
+    "id": "rad-073",
+    "order": 73,
     "radical": "子",
     "name": "child",
     "meaning": "child; son; seed",
@@ -2050,8 +2106,8 @@
     "mnemonicHint": "Swaddled baby; horizontal stroke turns upward when on the left (e.g., 孩, 孙)."
   },
   {
-    "id": "rad-072",
-    "order": 72,
+    "id": "rad-074",
+    "order": 74,
     "radical": "戈",
     "name": "halberd",
     "meaning": "halberd; spear; weapon",
@@ -2078,36 +2134,8 @@
     "mnemonicHint": "Weapon radical (战, 我, 成, 戒, 戏); has an extra crossing slash compared to 弋."
   },
   {
-    "id": "rad-073",
-    "order": 73,
-    "radical": "止",
-    "name": "stop",
-    "meaning": "stop; foot; toe",
-    "pinyin": "zhǐ",
-    "pinyinNumbered": "zhi3",
-    "strokes": 4,
-    "category": "kangxi",
-    "kangxiNumber": 77,
-    "canonicalRadical": "止",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 32,
-    "exampleHanzi": [
-      "正",
-      "走",
-      "些",
-      "嘴",
-      "此",
-      "证",
-      "步",
-      "止"
-    ],
-    "mnemonicHint": "Footprint meaning stop or walk (as in 正, 步, 武, 此, 岁)."
-  },
-  {
-    "id": "rad-074",
-    "order": 74,
+    "id": "rad-075",
+    "order": 75,
     "radical": "⺊",
     "name": "divination (top)",
     "meaning": "divination; upright mark",
@@ -2136,8 +2164,38 @@
     "mnemonicHint": "Top form of 卜 (上, 卡, 叔, 肯, 督, 桌)."
   },
   {
-    "id": "rad-075",
-    "order": 75,
+    "id": "rad-076",
+    "order": 76,
+    "radical": "⺮",
+    "name": "bamboo (top)",
+    "meaning": "bamboo; basket; writing tool",
+    "pinyin": "zhú",
+    "pinyinNumbered": "zhu2",
+    "strokes": 6,
+    "category": "variant",
+    "kangxiNumber": 118,
+    "canonicalRadical": "竹",
+    "variants": [
+      "竹"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 31,
+    "exampleHanzi": [
+      "笑",
+      "等",
+      "答",
+      "第",
+      "算",
+      "笔",
+      "篇",
+      "篮"
+    ],
+    "mnemonicHint": "Bamboo crown on top (笑, 笔, 第, 等, 算, 管, 篮)."
+  },
+  {
+    "id": "rad-077",
+    "order": 77,
     "radical": "艮",
     "name": "stopping",
     "meaning": "stubborn; blunt; stopping",
@@ -2164,66 +2222,38 @@
     "mnemonicHint": "Eye turning back; very common phonetic component (很, 跟, 根, 银, 眼, 限, 恨, 退)."
   },
   {
-    "id": "rad-076",
-    "order": 76,
-    "radical": "囗",
-    "name": "enclosure",
-    "meaning": "enclosure; border; territory",
-    "pinyin": "wéi",
-    "pinyinNumbered": "wei2",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 31,
-    "canonicalRadical": "囗",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 30,
-    "exampleHanzi": [
-      "国",
-      "回",
-      "图",
-      "西",
-      "四",
-      "园",
-      "因",
-      "墙"
-    ],
-    "mnemonicHint": "Large framing box surrounding inner components (as in 国, 园, 回, 因); larger than 口."
-  },
-  {
-    "id": "rad-077",
-    "order": 77,
-    "radical": "⺮",
-    "name": "bamboo (top)",
-    "meaning": "bamboo; basket; writing tool",
-    "pinyin": "zhú",
-    "pinyinNumbered": "zhu2",
-    "strokes": 6,
-    "category": "variant",
-    "kangxiNumber": 118,
-    "canonicalRadical": "竹",
-    "variants": [
-      "竹"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 30,
-    "exampleHanzi": [
-      "笑",
-      "等",
-      "答",
-      "第",
-      "算",
-      "笔",
-      "篇",
-      "篮"
-    ],
-    "mnemonicHint": "Bamboo crown on top (笑, 笔, 第, 等, 算, 管, 篮)."
-  },
-  {
     "id": "rad-078",
     "order": 78,
+    "radical": "页",
+    "name": "page / head",
+    "meaning": "head; page; leaf",
+    "pinyin": "yè",
+    "pinyinNumbered": "ye4",
+    "strokes": 6,
+    "category": "kangxi",
+    "kangxiNumber": 181,
+    "canonicalRadical": "頁",
+    "variants": [
+      "頁"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 30,
+    "exampleHanzi": [
+      "页",
+      "顺",
+      "题",
+      "顾",
+      "须",
+      "颜",
+      "领",
+      "预"
+    ],
+    "mnemonicHint": "Simplified form of 頁 (题, 颜, 顾, 顺, 领, 顶, 颗)."
+  },
+  {
+    "id": "rad-079",
+    "order": 79,
     "radical": "干",
     "name": "dry / shield",
     "meaning": "dry; shield; interfere; stem",
@@ -2250,36 +2280,6 @@
     "mnemonicHint": "Flat top bar — distinguish from 千 (thousand, slanted top stroke) and 于 (hooked bottom)."
   },
   {
-    "id": "rad-079",
-    "order": 79,
-    "radical": "页",
-    "name": "page / head",
-    "meaning": "head; page; leaf",
-    "pinyin": "yè",
-    "pinyinNumbered": "ye4",
-    "strokes": 6,
-    "category": "kangxi",
-    "kangxiNumber": 181,
-    "canonicalRadical": "頁",
-    "variants": [
-      "頁"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 29,
-    "exampleHanzi": [
-      "页",
-      "顺",
-      "题",
-      "顾",
-      "须",
-      "颜",
-      "领",
-      "预"
-    ],
-    "mnemonicHint": "Simplified form of 頁 (题, 颜, 顾, 顺, 领, 顶, 颗)."
-  },
-  {
     "id": "rad-080",
     "order": 80,
     "radical": "米",
@@ -2294,7 +2294,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 28,
+    "usedInCount": 29,
     "exampleHanzi": [
       "米",
       "精",
@@ -2324,7 +2324,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 28,
+    "usedInCount": 29,
     "exampleHanzi": [
       "路",
       "跑",
@@ -2340,6 +2340,62 @@
   {
     "id": "rad-082",
     "order": 82,
+    "radical": "虫",
+    "name": "insect",
+    "meaning": "insect; worm; reptile; creature",
+    "pinyin": "chóng",
+    "pinyinNumbered": "chong2",
+    "strokes": 6,
+    "category": "kangxi",
+    "kangxiNumber": 142,
+    "canonicalRadical": "虫",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 28,
+    "exampleHanzi": [
+      "蛋",
+      "虽",
+      "强",
+      "独",
+      "虫",
+      "触",
+      "蛇",
+      "蝴"
+    ],
+    "mnemonicHint": "Marks bugs, reptiles, and small creatures (蚊, 蜜, 蜂, 蝴, 蝶, 蛇, 虾, 蛋)."
+  },
+  {
+    "id": "rad-083",
+    "order": 83,
+    "radical": "夕",
+    "name": "evening",
+    "meaning": "evening; dusk; sunset",
+    "pinyin": "xī",
+    "pinyinNumbered": "xi1",
+    "strokes": 3,
+    "category": "kangxi",
+    "kangxiNumber": 36,
+    "canonicalRadical": "夕",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 27,
+    "exampleHanzi": [
+      "外",
+      "名",
+      "多",
+      "岁",
+      "夜",
+      "餐",
+      "够",
+      "将"
+    ],
+    "mnemonicHint": "Crescent moon with ONE dot inside (as in 多, 外, 名, 夜)."
+  },
+  {
+    "id": "rad-084",
+    "order": 84,
     "radical": "牛",
     "name": "cow",
     "meaning": "cow; ox; cattle",
@@ -2368,36 +2424,38 @@
     "mnemonicHint": "Vertical stroke pokes THROUGH top bar (unlike 午 noon!). Left-side variant 牜 (物, 特, 牧)."
   },
   {
-    "id": "rad-083",
-    "order": 83,
-    "radical": "夕",
-    "name": "evening",
-    "meaning": "evening; dusk; sunset",
-    "pinyin": "xī",
-    "pinyinNumbered": "xi1",
+    "id": "rad-085",
+    "order": 85,
+    "radical": "马",
+    "name": "horse",
+    "meaning": "horse",
+    "pinyin": "mǎ",
+    "pinyinNumbered": "ma3",
     "strokes": 3,
     "category": "kangxi",
-    "kangxiNumber": 36,
-    "canonicalRadical": "夕",
-    "variants": [],
+    "kangxiNumber": 187,
+    "canonicalRadical": "馬",
+    "variants": [
+      "馬"
+    ],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 26,
     "exampleHanzi": [
-      "外",
-      "名",
-      "多",
-      "岁",
-      "夜",
-      "餐",
-      "够",
-      "将"
+      "马",
+      "妈",
+      "吗",
+      "骑",
+      "验",
+      "码",
+      "骗",
+      "驾"
     ],
-    "mnemonicHint": "Crescent moon with ONE dot inside (as in 多, 外, 名, 夜)."
+    "mnemonicHint": "Simplified form of 馬 (骑, 驾, 验, 妈, 吗, 码)."
   },
   {
-    "id": "rad-084",
-    "order": 84,
+    "id": "rad-086",
+    "order": 86,
     "radical": "欠",
     "name": "yawn / lack",
     "meaning": "yawn; owe; lack; open mouth",
@@ -2424,8 +2482,36 @@
     "mnemonicHint": "Person opening mouth wide (as in 欢, 歌, 吹, 饮, 次, 欲)."
   },
   {
-    "id": "rad-085",
-    "order": 85,
+    "id": "rad-087",
+    "order": 87,
+    "radical": "疒",
+    "name": "sickness",
+    "meaning": "illness; disease; leaning on a bed",
+    "pinyin": "nè",
+    "pinyinNumbered": "ne4",
+    "strokes": 5,
+    "category": "kangxi",
+    "kangxiNumber": 104,
+    "canonicalRadical": "疒",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 26,
+    "exampleHanzi": [
+      "病",
+      "疼",
+      "痛",
+      "疗",
+      "疯",
+      "瘦",
+      "症",
+      "疾"
+    ],
+    "mnemonicHint": "Like 广 (shelter) with TWO ice-dots on the left — marks medical/illness characters (病, 痛, 瘦, 疲, 疗)."
+  },
+  {
+    "id": "rad-088",
+    "order": 88,
     "radical": "弓",
     "name": "bow",
     "meaning": "bow (archery); bend",
@@ -2452,38 +2538,36 @@
     "mnemonicHint": "Curved archery bow (as in 张, 引, 强, 弹, 弯)."
   },
   {
-    "id": "rad-086",
-    "order": 86,
-    "radical": "马",
-    "name": "horse",
-    "meaning": "horse",
-    "pinyin": "mǎ",
-    "pinyinNumbered": "ma3",
+    "id": "rad-089",
+    "order": 89,
+    "radical": "彳",
+    "name": "step",
+    "meaning": "step; walk; street",
+    "pinyin": "chì",
+    "pinyinNumbered": "chi4",
     "strokes": 3,
     "category": "kangxi",
-    "kangxiNumber": 187,
-    "canonicalRadical": "馬",
-    "variants": [
-      "馬"
-    ],
+    "kangxiNumber": 60,
+    "canonicalRadical": "彳",
+    "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 25,
     "exampleHanzi": [
-      "马",
-      "妈",
-      "吗",
-      "骑",
-      "验",
-      "码",
-      "骗",
-      "驾"
+      "得",
+      "行",
+      "很",
+      "往",
+      "待",
+      "微",
+      "征",
+      "律"
     ],
-    "mnemonicHint": "Simplified form of 馬 (骑, 驾, 验, 妈, 吗, 码)."
+    "mnemonicHint": "DOUBLE person (two slanted strokes on left) meaning walk/road — distinguish from 亻 (single person)."
   },
   {
-    "id": "rad-087",
-    "order": 87,
+    "id": "rad-090",
+    "order": 90,
     "radical": "户",
     "name": "door",
     "meaning": "single-leaf door; household",
@@ -2510,8 +2594,8 @@
     "mnemonicHint": "Half of a double door (as in 房, 所, 扇, 启); compare with 门 (double gate)."
   },
   {
-    "id": "rad-088",
-    "order": 88,
+    "id": "rad-091",
+    "order": 91,
     "radical": "方",
     "name": "square",
     "meaning": "square; direction; side; method",
@@ -2538,8 +2622,8 @@
     "mnemonicHint": "Appears in 放, 房, 防, 访, 旅, 族, 旗."
   },
   {
-    "id": "rad-089",
-    "order": 89,
+    "id": "rad-092",
+    "order": 92,
     "radical": "灬",
     "name": "fire (bottom)",
     "meaning": "fire; heat; cook",
@@ -2568,8 +2652,8 @@
     "mnemonicHint": "Four fire dots at the bottom (热, 煮, 照, 熟, 黑, 点)."
   },
   {
-    "id": "rad-090",
-    "order": 90,
+    "id": "rad-093",
+    "order": 93,
     "radical": "耳",
     "name": "ear",
     "meaning": "ear; listen; handle",
@@ -2596,36 +2680,8 @@
     "mnemonicHint": "Ear radical (闻, 聊, 聪, 职, 联, 取, 敢)."
   },
   {
-    "id": "rad-091",
-    "order": 91,
-    "radical": "彳",
-    "name": "step",
-    "meaning": "step; walk; street",
-    "pinyin": "chì",
-    "pinyinNumbered": "chi4",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 60,
-    "canonicalRadical": "彳",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 24,
-    "exampleHanzi": [
-      "得",
-      "行",
-      "很",
-      "往",
-      "待",
-      "微",
-      "征",
-      "律"
-    ],
-    "mnemonicHint": "DOUBLE person (two slanted strokes on left) meaning walk/road — distinguish from 亻 (single person)."
-  },
-  {
-    "id": "rad-092",
-    "order": 92,
+    "id": "rad-094",
+    "order": 94,
     "radical": "门",
     "name": "gate",
     "meaning": "gate; door; doorway",
@@ -2654,8 +2710,8 @@
     "mnemonicHint": "Simplified form of 門 (问, 间, 闻, 闲, 闪, 闭)."
   },
   {
-    "id": "rad-093",
-    "order": 93,
+    "id": "rad-095",
+    "order": 95,
     "radical": "羊",
     "name": "sheep",
     "meaning": "sheep; goat; auspicious",
@@ -2682,36 +2738,38 @@
     "mnemonicHint": "Horns on top (美, 群, 鲜, 样, 洋, 差, 着)."
   },
   {
-    "id": "rad-094",
-    "order": 94,
-    "radical": "虫",
-    "name": "insect",
-    "meaning": "insect; worm; reptile; creature",
-    "pinyin": "chóng",
-    "pinyinNumbered": "chong2",
+    "id": "rad-096",
+    "order": 96,
+    "radical": "衣",
+    "name": "clothes",
+    "meaning": "clothes; garment; coat",
+    "pinyin": "yī",
+    "pinyinNumbered": "yi1",
     "strokes": 6,
     "category": "kangxi",
-    "kangxiNumber": 142,
-    "canonicalRadical": "虫",
-    "variants": [],
+    "kangxiNumber": 145,
+    "canonicalRadical": "衣",
+    "variants": [
+      "衤"
+    ],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 24,
     "exampleHanzi": [
-      "蛋",
-      "虽",
-      "强",
-      "独",
-      "虫",
-      "触",
-      "蛇",
-      "融"
+      "衣",
+      "表",
+      "装",
+      "喂",
+      "展",
+      "农",
+      "依",
+      "浓"
     ],
-    "mnemonicHint": "Marks bugs, reptiles, and small creatures (蚊, 蜜, 蜂, 蝴, 蝶, 蛇, 虾, 蛋)."
+    "mnemonicHint": "Left variant 衤 has TWO dots on the right (衬, 衫, 裤, 裙, 被) — distinguish from 礻 (spirit, ONE dot)!"
   },
   {
-    "id": "rad-095",
-    "order": 95,
+    "id": "rad-097",
+    "order": 97,
     "radical": "耂",
     "name": "old (top)",
     "meaning": "old; elder",
@@ -2740,8 +2798,8 @@
     "mnemonicHint": "Top form of 老 (考, 者, 孝, 煮, 都, 教)."
   },
   {
-    "id": "rad-096",
-    "order": 96,
+    "id": "rad-098",
+    "order": 98,
     "radical": "穴",
     "name": "cave",
     "meaning": "cave; hole; den",
@@ -2768,64 +2826,6 @@
     "mnemonicHint": "宀 (roof) + 八 (open space below) — indicates holes/emptiness (空, 穿, 窗, 突, 究, 穷)."
   },
   {
-    "id": "rad-097",
-    "order": 97,
-    "radical": "疒",
-    "name": "sickness",
-    "meaning": "illness; disease; leaning on a bed",
-    "pinyin": "nè",
-    "pinyinNumbered": "ne4",
-    "strokes": 5,
-    "category": "kangxi",
-    "kangxiNumber": 104,
-    "canonicalRadical": "疒",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 22,
-    "exampleHanzi": [
-      "病",
-      "疼",
-      "痛",
-      "疗",
-      "疯",
-      "瘦",
-      "症",
-      "疾"
-    ],
-    "mnemonicHint": "Like 广 (shelter) with TWO ice-dots on the left — marks medical/illness characters (病, 痛, 瘦, 疲, 疗)."
-  },
-  {
-    "id": "rad-098",
-    "order": 98,
-    "radical": "衣",
-    "name": "clothes",
-    "meaning": "clothes; garment; coat",
-    "pinyin": "yī",
-    "pinyinNumbered": "yi1",
-    "strokes": 6,
-    "category": "kangxi",
-    "kangxiNumber": 145,
-    "canonicalRadical": "衣",
-    "variants": [
-      "衤"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 22,
-    "exampleHanzi": [
-      "衣",
-      "表",
-      "装",
-      "喂",
-      "展",
-      "农",
-      "依",
-      "浓"
-    ],
-    "mnemonicHint": "Left variant 衤 has TWO dots on the right (衬, 衫, 裤, 裙, 被) — distinguish from 礻 (spirit, ONE dot)!"
-  },
-  {
     "id": "rad-099",
     "order": 99,
     "radical": "龴",
@@ -2840,7 +2840,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 21,
+    "usedInCount": 22,
     "exampleHanzi": [
       "冷",
       "零",
@@ -2856,6 +2856,92 @@
   {
     "id": "rad-100",
     "order": 100,
+    "radical": "甘",
+    "name": "sweet",
+    "meaning": "sweet; willing",
+    "pinyin": "gān",
+    "pinyinNumbered": "gan1",
+    "strokes": 5,
+    "category": "kangxi",
+    "kangxiNumber": 99,
+    "canonicalRadical": "甘",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 22,
+    "exampleHanzi": [
+      "期",
+      "其",
+      "基",
+      "甜",
+      "媒",
+      "某",
+      "甚",
+      "煤"
+    ],
+    "mnemonicHint": "Mouth holding something sweet (as in 甜, 甚, 某)."
+  },
+  {
+    "id": "rad-101",
+    "order": 101,
+    "radical": "示",
+    "name": "spirit / altar",
+    "meaning": "show; altar; spirit; omen",
+    "pinyin": "shì",
+    "pinyinNumbered": "shi4",
+    "strokes": 5,
+    "category": "kangxi",
+    "kangxiNumber": 113,
+    "canonicalRadical": "示",
+    "variants": [
+      "礻"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 22,
+    "exampleHanzi": [
+      "票",
+      "示",
+      "际",
+      "漂",
+      "标",
+      "察",
+      "禁",
+      "综"
+    ],
+    "mnemonicHint": "Left variant 礻 has ONE dot on the right — distinguish carefully from 衤 (clothes, TWO dots on the right)!"
+  },
+  {
+    "id": "rad-102",
+    "order": 102,
+    "radical": "丰",
+    "name": "abundant",
+    "meaning": "abundant, lush, bountiful, plenty",
+    "pinyin": "fēng",
+    "pinyinNumbered": "feng1",
+    "strokes": 4,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "丰",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 21,
+    "exampleHanzi": [
+      "帮",
+      "害",
+      "寿",
+      "棒",
+      "艳",
+      "奉",
+      "慧",
+      "锲"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-103",
+    "order": 103,
     "radical": "矢",
     "name": "arrow",
     "meaning": "arrow; dart; swear",
@@ -2882,8 +2968,8 @@
     "mnemonicHint": "Arrowhead — distinguish from 失 (lose, whose vertical stroke pokes through the top). Appears in 知, 短, 矮, 族."
   },
   {
-    "id": "rad-101",
-    "order": 101,
+    "id": "rad-104",
+    "order": 104,
     "radical": "亅",
     "name": "hook",
     "meaning": "vertical hook; barb",
@@ -2910,8 +2996,8 @@
     "mnemonicHint": "Vertical stroke ending in a sharp left hook."
   },
   {
-    "id": "rad-102",
-    "order": 102,
+    "id": "rad-105",
+    "order": 105,
     "radical": "凵",
     "name": "open box",
     "meaning": "receptacle; open mouth; pit",
@@ -2938,8 +3024,36 @@
     "mnemonicHint": "Three-sided container open at the top (as in 出, 画, 凶)."
   },
   {
-    "id": "rad-103",
-    "order": 103,
+    "id": "rad-106",
+    "order": 106,
+    "radical": "曰",
+    "name": "say",
+    "meaning": "say; speak",
+    "pinyin": "yuē",
+    "pinyinNumbered": "yue1",
+    "strokes": 4,
+    "category": "kangxi",
+    "kangxiNumber": 73,
+    "canonicalRadical": "曰",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 20,
+    "exampleHanzi": [
+      "电",
+      "唱",
+      "最",
+      "便",
+      "典",
+      "更",
+      "曾",
+      "替"
+    ],
+    "mnemonicHint": "Wider and flatter than 日 (sun) (as in 曲, 替, 曾, 曹, 曼)."
+  },
+  {
+    "id": "rad-107",
+    "order": 107,
     "radical": "水",
     "name": "water",
     "meaning": "water; liquid; river",
@@ -2969,120 +3083,6 @@
     "mnemonicHint": "Standalone 水; left-side THREE drops 氵 (河, 海, 洗); bottom 氺 (求, 泰, 录). Distinguish 氵 from 冫 (2 drops, ice)."
   },
   {
-    "id": "rad-104",
-    "order": 104,
-    "radical": "丰",
-    "name": "abundant",
-    "meaning": "abundant, lush, bountiful, plenty",
-    "pinyin": "fēng",
-    "pinyinNumbered": "feng1",
-    "strokes": 4,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "丰",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 20,
-    "exampleHanzi": [
-      "帮",
-      "害",
-      "寿",
-      "棒",
-      "艳",
-      "奉",
-      "慧",
-      "筹"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-105",
-    "order": 105,
-    "radical": "甘",
-    "name": "sweet",
-    "meaning": "sweet; willing",
-    "pinyin": "gān",
-    "pinyinNumbered": "gan1",
-    "strokes": 5,
-    "category": "kangxi",
-    "kangxiNumber": 99,
-    "canonicalRadical": "甘",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 20,
-    "exampleHanzi": [
-      "期",
-      "其",
-      "基",
-      "甜",
-      "媒",
-      "某",
-      "甚",
-      "煤"
-    ],
-    "mnemonicHint": "Mouth holding something sweet (as in 甜, 甚, 某)."
-  },
-  {
-    "id": "rad-106",
-    "order": 106,
-    "radical": "曰",
-    "name": "say",
-    "meaning": "say; speak",
-    "pinyin": "yuē",
-    "pinyinNumbered": "yue1",
-    "strokes": 4,
-    "category": "kangxi",
-    "kangxiNumber": 73,
-    "canonicalRadical": "曰",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 19,
-    "exampleHanzi": [
-      "电",
-      "唱",
-      "最",
-      "便",
-      "典",
-      "更",
-      "曾",
-      "替"
-    ],
-    "mnemonicHint": "Wider and flatter than 日 (sun) (as in 曲, 替, 曾, 曹, 曼)."
-  },
-  {
-    "id": "rad-107",
-    "order": 107,
-    "radical": "示",
-    "name": "spirit / altar",
-    "meaning": "show; altar; spirit; omen",
-    "pinyin": "shì",
-    "pinyinNumbered": "shi4",
-    "strokes": 5,
-    "category": "kangxi",
-    "kangxiNumber": 113,
-    "canonicalRadical": "示",
-    "variants": [
-      "礻"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 19,
-    "exampleHanzi": [
-      "票",
-      "示",
-      "际",
-      "漂",
-      "标",
-      "察",
-      "禁",
-      "综"
-    ],
-    "mnemonicHint": "Left variant 礻 has ONE dot on the right — distinguish carefully from 衤 (clothes, TWO dots on the right)!"
-  },
-  {
     "id": "rad-108",
     "order": 108,
     "radical": "乛",
@@ -3100,7 +3100,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 18,
+    "usedInCount": 19,
     "exampleHanzi": [
       "了",
       "今",
@@ -3116,6 +3116,66 @@
   {
     "id": "rad-109",
     "order": 109,
+    "radical": "饣",
+    "name": "food (left)",
+    "meaning": "food; eat; feed",
+    "pinyin": "shí",
+    "pinyinNumbered": "shi2",
+    "strokes": 3,
+    "category": "variant",
+    "kangxiNumber": 184,
+    "canonicalRadical": "食",
+    "variants": [
+      "食"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 19,
+    "exampleHanzi": [
+      "饭",
+      "馆",
+      "饿",
+      "饱",
+      "饺",
+      "饮",
+      "饰",
+      "饼"
+    ],
+    "mnemonicHint": "Simplified left form of 食 (饭, 饿, 饱, 饮, 馆, 饺, 饼, 饲, 饰)."
+  },
+  {
+    "id": "rad-110",
+    "order": 110,
+    "radical": "爫",
+    "name": "claw (top)",
+    "meaning": "claw; hand grabbing from above",
+    "pinyin": "zhǎo",
+    "pinyinNumbered": "zhao3",
+    "strokes": 4,
+    "category": "variant",
+    "kangxiNumber": 87,
+    "canonicalRadical": "爪",
+    "variants": [
+      "爪"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 19,
+    "exampleHanzi": [
+      "爱",
+      "菜",
+      "受",
+      "采",
+      "彩",
+      "摇",
+      "授",
+      "踩"
+    ],
+    "mnemonicHint": "Top claw form of 爪 (爱, 采, 妥, 受, 争, 爵)."
+  },
+  {
+    "id": "rad-111",
+    "order": 111,
     "radical": "彡",
     "name": "bristle",
     "meaning": "bristle; beard; pattern; rays",
@@ -3142,66 +3202,6 @@
     "mnemonicHint": "Three parallel slanted strokes indicating pattern, light, or hair (彩, 形, 影, 须)."
   },
   {
-    "id": "rad-110",
-    "order": 110,
-    "radical": "饣",
-    "name": "food (left)",
-    "meaning": "food; eat; feed",
-    "pinyin": "shí",
-    "pinyinNumbered": "shi2",
-    "strokes": 3,
-    "category": "variant",
-    "kangxiNumber": 184,
-    "canonicalRadical": "食",
-    "variants": [
-      "食"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 18,
-    "exampleHanzi": [
-      "饭",
-      "馆",
-      "饿",
-      "饱",
-      "饺",
-      "饮",
-      "饰",
-      "饼"
-    ],
-    "mnemonicHint": "Simplified left form of 食 (饭, 饿, 饱, 饮, 馆, 饺, 饼, 饲, 饰)."
-  },
-  {
-    "id": "rad-111",
-    "order": 111,
-    "radical": "爫",
-    "name": "claw (top)",
-    "meaning": "claw; hand grabbing from above",
-    "pinyin": "zhǎo",
-    "pinyinNumbered": "zhao3",
-    "strokes": 4,
-    "category": "variant",
-    "kangxiNumber": 87,
-    "canonicalRadical": "爪",
-    "variants": [
-      "爪"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 18,
-    "exampleHanzi": [
-      "爱",
-      "菜",
-      "受",
-      "采",
-      "彩",
-      "摇",
-      "授",
-      "踩"
-    ],
-    "mnemonicHint": "Top claw form of 爪 (爱, 采, 妥, 受, 争, 爵)."
-  },
-  {
     "id": "rad-112",
     "order": 112,
     "radical": "巳",
@@ -3216,7 +3216,7 @@
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 17,
+    "usedInCount": 18,
     "exampleHanzi": [
       "包",
       "跑",
@@ -3246,7 +3246,7 @@
     ],
     "hskLevel": "1",
     "hskLevelNum": 1,
-    "usedInCount": 17,
+    "usedInCount": 18,
     "exampleHanzi": [
       "是",
       "蛋",
@@ -3320,6 +3320,62 @@
   {
     "id": "rad-116",
     "order": 116,
+    "radical": "雨",
+    "name": "rain",
+    "meaning": "rain; weather; sky",
+    "pinyin": "yǔ",
+    "pinyinNumbered": "yu3",
+    "strokes": 8,
+    "category": "kangxi",
+    "kangxiNumber": 173,
+    "canonicalRadical": "雨",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 16,
+    "exampleHanzi": [
+      "雨",
+      "零",
+      "雪",
+      "需",
+      "雷",
+      "震",
+      "露",
+      "雹"
+    ],
+    "mnemonicHint": "Compresses on top of weather characters (雪, 雷, 云, 雾, 露, 霜, 需, 零, 震)."
+  },
+  {
+    "id": "rad-117",
+    "order": 117,
+    "radical": "匸",
+    "name": "hiding enclosure",
+    "meaning": "hide; conceal",
+    "pinyin": "xǐ",
+    "pinyinNumbered": "xi3",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 23,
+    "canonicalRadical": "匸",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 15,
+    "exampleHanzi": [
+      "医",
+      "区",
+      "甚",
+      "匹",
+      "堪",
+      "匿",
+      "驱",
+      "勘"
+    ],
+    "mnemonicHint": "Hiding enclosure similar to 匚."
+  },
+  {
+    "id": "rad-118",
+    "order": 118,
     "radical": "卜",
     "name": "divination",
     "meaning": "divination; fortune-telling",
@@ -3348,8 +3404,8 @@
     "mnemonicHint": "Crack in an oracle bone; upper variant ⺊ (as in 上, 卡)."
   },
   {
-    "id": "rad-117",
-    "order": 117,
+    "id": "rad-119",
+    "order": 119,
     "radical": "丂",
     "name": "bend / exhale",
     "meaning": "obstructed breath; curved hook",
@@ -3376,8 +3432,8 @@
     "mnemonicHint": "Component in 考, 号, 巧, 朽, 粤, 亏."
   },
   {
-    "id": "rad-118",
-    "order": 118,
+    "id": "rad-120",
+    "order": 120,
     "radical": "千",
     "name": "thousand",
     "meaning": "thousand; many, numerous; very",
@@ -3404,8 +3460,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-119",
-    "order": 119,
+    "id": "rad-121",
+    "order": 121,
     "radical": "廿",
     "name": "twenty",
     "meaning": "twenty",
@@ -3432,8 +3488,36 @@
     "mnemonicHint": "Two tens joined (as in 世, 庶, 某, 甘, 革)."
   },
   {
-    "id": "rad-120",
-    "order": 120,
+    "id": "rad-122",
+    "order": 122,
+    "radical": "舌",
+    "name": "tongue",
+    "meaning": "tongue; speak",
+    "pinyin": "shé",
+    "pinyinNumbered": "she2",
+    "strokes": 6,
+    "category": "kangxi",
+    "kangxiNumber": 135,
+    "canonicalRadical": "舌",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 15,
+    "exampleHanzi": [
+      "话",
+      "活",
+      "适",
+      "舒",
+      "乱",
+      "甜",
+      "括",
+      "敌"
+    ],
+    "mnemonicHint": "千 + 口 (as in 话, 甜, 活, 乱, 敌, 舍)."
+  },
+  {
+    "id": "rad-123",
+    "order": 123,
     "radical": "豕",
     "name": "pig",
     "meaning": "pig; swine; hog",
@@ -3460,8 +3544,8 @@
     "mnemonicHint": "Pig under a roof = 家 (home)! Also in 象, 豪, 逐, 猪."
   },
   {
-    "id": "rad-121",
-    "order": 121,
+    "id": "rad-124",
+    "order": 124,
     "radical": "里",
     "name": "village / mile",
     "meaning": "village; inside; Chinese mile (li)",
@@ -3488,64 +3572,8 @@
     "mnemonicHint": "田 (field) + 土 (earth) (as in 理, 重, 量, 野, 埋)."
   },
   {
-    "id": "rad-122",
-    "order": 122,
-    "radical": "雨",
-    "name": "rain",
-    "meaning": "rain; weather; sky",
-    "pinyin": "yǔ",
-    "pinyinNumbered": "yu3",
-    "strokes": 8,
-    "category": "kangxi",
-    "kangxiNumber": 173,
-    "canonicalRadical": "雨",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 15,
-    "exampleHanzi": [
-      "雨",
-      "零",
-      "雪",
-      "需",
-      "雷",
-      "震",
-      "露",
-      "儒"
-    ],
-    "mnemonicHint": "Compresses on top of weather characters (雪, 雷, 云, 雾, 露, 霜, 需, 零, 震)."
-  },
-  {
-    "id": "rad-123",
-    "order": 123,
-    "radical": "匸",
-    "name": "hiding enclosure",
-    "meaning": "hide; conceal",
-    "pinyin": "xǐ",
-    "pinyinNumbered": "xi3",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 23,
-    "canonicalRadical": "匸",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 14,
-    "exampleHanzi": [
-      "医",
-      "区",
-      "甚",
-      "匹",
-      "堪",
-      "匿",
-      "驱",
-      "勘"
-    ],
-    "mnemonicHint": "Hiding enclosure similar to 匚."
-  },
-  {
-    "id": "rad-124",
-    "order": 124,
+    "id": "rad-125",
+    "order": 125,
     "radical": "九",
     "name": "nine",
     "meaning": "nine",
@@ -3572,8 +3600,36 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-125",
-    "order": 125,
+    "id": "rad-126",
+    "order": 126,
+    "radical": "比",
+    "name": "compare",
+    "meaning": "compare; match; side by side",
+    "pinyin": "bǐ",
+    "pinyinNumbered": "bi3",
+    "strokes": 4,
+    "category": "kangxi",
+    "kangxiNumber": 81,
+    "canonicalRadical": "比",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 14,
+    "exampleHanzi": [
+      "比",
+      "批",
+      "毕",
+      "混",
+      "谐",
+      "屁",
+      "庇",
+      "棍"
+    ],
+    "mnemonicHint": "Two spoons/people side by side (as in 批, 毕, 皆, 昆)."
+  },
+  {
+    "id": "rad-127",
+    "order": 127,
     "radical": "见",
     "name": "see",
     "meaning": "see; meet; perceive",
@@ -3602,8 +3658,8 @@
     "mnemonicHint": "Simplified form of 見 (视, 观, 觉, 现, 规). Distinguish from 贝 (shell)."
   },
   {
-    "id": "rad-126",
-    "order": 126,
+    "id": "rad-128",
+    "order": 128,
     "radical": "中",
     "name": "central",
     "meaning": "central; center, middle; amidst; to hit (target), to attain; China; Chinese",
@@ -3630,36 +3686,67 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-127",
-    "order": 127,
-    "radical": "舌",
-    "name": "tongue",
-    "meaning": "tongue; speak",
-    "pinyin": "shé",
-    "pinyinNumbered": "she2",
-    "strokes": 6,
-    "category": "kangxi",
-    "kangxiNumber": 135,
-    "canonicalRadical": "舌",
+    "id": "rad-129",
+    "order": 129,
+    "radical": "且",
+    "name": "moreover",
+    "meaning": "moreover, also (post-subject); about to, will soon (pre-verb)",
+    "pinyin": "qiě",
+    "pinyinNumbered": "qie3",
+    "strokes": 5,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "且",
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 14,
     "exampleHanzi": [
-      "话",
-      "活",
-      "适",
-      "舒",
-      "乱",
-      "甜",
-      "括",
-      "敌"
+      "姐",
+      "助",
+      "组",
+      "租",
+      "宜",
+      "粗",
+      "阻",
+      "县"
     ],
-    "mnemonicHint": "千 + 口 (as in 话, 甜, 活, 乱, 敌, 舍)."
+    "mnemonicHint": ""
   },
   {
-    "id": "rad-128",
-    "order": 128,
+    "id": "rad-130",
+    "order": 130,
+    "radical": "乙",
+    "name": "second",
+    "meaning": "second; twist; hook",
+    "pinyin": "yǐ",
+    "pinyinNumbered": "yi3",
+    "strokes": 1,
+    "category": "kangxi",
+    "kangxiNumber": 5,
+    "canonicalRadical": "乙",
+    "variants": [
+      "乚",
+      "乛"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 13,
+    "exampleHanzi": [
+      "气",
+      "吃",
+      "几",
+      "九",
+      "亿",
+      "艺",
+      "忆",
+      "乙"
+    ],
+    "mnemonicHint": "Curved hook stroke; variants include 乚 and 乛."
+  },
+  {
+    "id": "rad-131",
+    "order": 131,
     "radical": "手",
     "name": "hand",
     "meaning": "hand; action",
@@ -3688,8 +3775,8 @@
     "mnemonicHint": "Standalone 手; left-side variant 扌 (打, 找, 把, 拿) — one of the most common radicals!"
   },
   {
-    "id": "rad-129",
-    "order": 129,
+    "id": "rad-132",
+    "order": 132,
     "radical": "礻",
     "name": "spirit (left)",
     "meaning": "spirit; altar; blessing; ceremony",
@@ -3718,8 +3805,8 @@
     "mnemonicHint": "ONE dot on the right (礼, 祝, 福, 神, 社, 视) — distinguish carefully from 衤 (clothes, TWO dots)!"
   },
   {
-    "id": "rad-130",
-    "order": 130,
+    "id": "rad-133",
+    "order": 133,
     "radical": "氺",
     "name": "water (bottom)",
     "meaning": "water; stream",
@@ -3749,36 +3836,8 @@
     "mnemonicHint": "Bottom variant of 水 (求, 泰, 录, 绿, 康, 暴, 黎)."
   },
   {
-    "id": "rad-131",
-    "order": 131,
-    "radical": "且",
-    "name": "moreover",
-    "meaning": "moreover, also (post-subject); about to, will soon (pre-verb)",
-    "pinyin": "qiě",
-    "pinyinNumbered": "qie3",
-    "strokes": 5,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "且",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 13,
-    "exampleHanzi": [
-      "姐",
-      "助",
-      "组",
-      "租",
-      "宜",
-      "粗",
-      "阻",
-      "县"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-132",
-    "order": 132,
+    "id": "rad-134",
+    "order": 134,
     "radical": "走",
     "name": "walk / run",
     "meaning": "walk; run; go; leave",
@@ -3805,39 +3864,8 @@
     "mnemonicHint": "Encloses from bottom-left (起, 赶, 超, 越, 趣, 趁, 赵)."
   },
   {
-    "id": "rad-133",
-    "order": 133,
-    "radical": "乙",
-    "name": "second",
-    "meaning": "second; twist; hook",
-    "pinyin": "yǐ",
-    "pinyinNumbered": "yi3",
-    "strokes": 1,
-    "category": "kangxi",
-    "kangxiNumber": 5,
-    "canonicalRadical": "乙",
-    "variants": [
-      "乚",
-      "乛"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 12,
-    "exampleHanzi": [
-      "气",
-      "吃",
-      "几",
-      "九",
-      "亿",
-      "艺",
-      "忆",
-      "乙"
-    ],
-    "mnemonicHint": "Curved hook stroke; variants include 乚 and 乛."
-  },
-  {
-    "id": "rad-134",
-    "order": 134,
+    "id": "rad-135",
+    "order": 135,
     "radical": "卩",
     "name": "seal",
     "meaning": "official seal; kneel; joint",
@@ -3864,36 +3892,36 @@
     "mnemonicHint": "Kneeling person / tally seal on the right (as in 印, 却, 即); bottom flat form in 危, 卷."
   },
   {
-    "id": "rad-135",
-    "order": 135,
-    "radical": "比",
-    "name": "compare",
-    "meaning": "compare; match; side by side",
-    "pinyin": "bǐ",
-    "pinyinNumbered": "bi3",
+    "id": "rad-136",
+    "order": 136,
+    "radical": "文",
+    "name": "script",
+    "meaning": "writing; culture; pattern",
+    "pinyin": "wén",
+    "pinyinNumbered": "wen2",
     "strokes": 4,
     "category": "kangxi",
-    "kangxiNumber": 81,
-    "canonicalRadical": "比",
+    "kangxiNumber": 67,
+    "canonicalRadical": "文",
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 12,
     "exampleHanzi": [
-      "比",
-      "批",
-      "毕",
-      "混",
-      "谐",
-      "棍",
-      "皆",
-      "媲"
+      "文",
+      "这",
+      "齐",
+      "吝",
+      "坟",
+      "浏",
+      "蚊",
+      "斑"
     ],
-    "mnemonicHint": "Two spoons/people side by side (as in 批, 毕, 皆, 昆)."
+    "mnemonicHint": "Crossed pattern / text (as in 纹, 蚊, 齐, 产)."
   },
   {
-    "id": "rad-136",
-    "order": 136,
+    "id": "rad-137",
+    "order": 137,
     "radical": "鸟",
     "name": "bird",
     "meaning": "bird",
@@ -3922,8 +3950,8 @@
     "mnemonicHint": "Simplified form of 鳥 (鸡, 鸭, 鹅, 鸣, 鸽). Has an eye dot unlike 乌 (crow)."
   },
   {
-    "id": "rad-137",
-    "order": 137,
+    "id": "rad-138",
+    "order": 138,
     "radical": "糸",
     "name": "silk",
     "meaning": "fine silk; thread; tie",
@@ -3952,8 +3980,8 @@
     "mnemonicHint": "Left simplified variant 纟 (红, 绿, 经, 结, 给, 纸, 练); bottom form 糸 (紧, 素, 累, 繁)."
   },
   {
-    "id": "rad-138",
-    "order": 138,
+    "id": "rad-139",
+    "order": 139,
     "radical": "乃",
     "name": "then",
     "meaning": "then; really, indeed, after all",
@@ -3980,8 +4008,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-139",
-    "order": 139,
+    "id": "rad-140",
+    "order": 140,
     "radical": "尢",
     "name": "lame",
     "meaning": "lame; bent leg",
@@ -4008,36 +4036,36 @@
     "mnemonicHint": "Appears in 尤 (especially), 就 (then/accomplish), 尴."
   },
   {
-    "id": "rad-140",
-    "order": 140,
-    "radical": "文",
-    "name": "script",
-    "meaning": "writing; culture; pattern",
-    "pinyin": "wén",
-    "pinyinNumbered": "wen2",
-    "strokes": 4,
+    "id": "rad-141",
+    "order": 141,
+    "radical": "屮",
+    "name": "sprout",
+    "meaning": "sprout; young shoot",
+    "pinyin": "chè",
+    "pinyinNumbered": "che4",
+    "strokes": 3,
     "category": "kangxi",
-    "kangxiNumber": 67,
-    "canonicalRadical": "文",
+    "kangxiNumber": 45,
+    "canonicalRadical": "屮",
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 11,
     "exampleHanzi": [
-      "文",
-      "这",
-      "齐",
-      "坟",
-      "浏",
-      "蚊",
-      "斑",
-      "紊"
+      "出",
+      "顿",
+      "纯",
+      "塑",
+      "吨",
+      "钝",
+      "逆",
+      "屯"
     ],
-    "mnemonicHint": "Crossed pattern / text (as in 纹, 蚊, 齐, 产)."
+    "mnemonicHint": "Single sprouting plant (doubled it becomes 艹 grass)."
   },
   {
-    "id": "rad-141",
-    "order": 141,
+    "id": "rad-142",
+    "order": 142,
     "radical": "夭",
     "name": "young / bent",
     "meaning": "tender; young; die young",
@@ -4064,8 +4092,8 @@
     "mnemonicHint": "大 with slanted head — component in 笑, 妖, 沃, 跃, 桥, 侨, 骄, 娇!"
   },
   {
-    "id": "rad-142",
-    "order": 142,
+    "id": "rad-143",
+    "order": 143,
     "radical": "生",
     "name": "life / birth",
     "meaning": "give birth; life; grow; raw",
@@ -4092,8 +4120,8 @@
     "mnemonicHint": "Plant sprouting from earth (as in 性, 姓, 星, 胜, 产)."
   },
   {
-    "id": "rad-143",
-    "order": 143,
+    "id": "rad-144",
+    "order": 144,
     "radical": "自",
     "name": "self / nose",
     "meaning": "self; from; originally nose",
@@ -4120,8 +4148,8 @@
     "mnemonicHint": "目 (eye) with a tick on top — distinguish from 白 (white, 1 bar inside) and 目 (eye, no top tick)."
   },
   {
-    "id": "rad-144",
-    "order": 144,
+    "id": "rad-145",
+    "order": 145,
     "radical": "非",
     "name": "wrong / not",
     "meaning": "not; wrong; non-",
@@ -4146,34 +4174,6 @@
       "匪"
     ],
     "mnemonicHint": "Two opposing wings (as in 排, 悲, 罪, 靠, 辈, 菲, 咖啡)."
-  },
-  {
-    "id": "rad-145",
-    "order": 145,
-    "radical": "屮",
-    "name": "sprout",
-    "meaning": "sprout; young shoot",
-    "pinyin": "chè",
-    "pinyinNumbered": "che4",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 45,
-    "canonicalRadical": "屮",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 10,
-    "exampleHanzi": [
-      "出",
-      "顿",
-      "纯",
-      "塑",
-      "吨",
-      "逆",
-      "屯",
-      "溯"
-    ],
-    "mnemonicHint": "Single sprouting plant (doubled it becomes 艹 grass)."
   },
   {
     "id": "rad-146",
@@ -4206,6 +4206,34 @@
   {
     "id": "rad-147",
     "order": 147,
+    "radical": "巴",
+    "name": "to desire",
+    "meaning": "to desire, to wish for",
+    "pinyin": "bā",
+    "pinyinNumbered": "ba1",
+    "strokes": 4,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "巴",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 10,
+    "exampleHanzi": [
+      "吧",
+      "爸",
+      "色",
+      "爬",
+      "把",
+      "肥",
+      "巴",
+      "疤"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-148",
+    "order": 148,
     "radical": "弋",
     "name": "shoot / dart",
     "meaning": "shoot; arrow with string; stake",
@@ -4232,8 +4260,8 @@
     "mnemonicHint": "Slanted dart with ONE bar — distinguish from 戈 (halberd, which has an extra crossing stroke)."
   },
   {
-    "id": "rad-148",
-    "order": 148,
+    "id": "rad-149",
+    "order": 149,
     "radical": "也",
     "name": "also",
     "meaning": "also, too",
@@ -4260,8 +4288,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-149",
-    "order": 149,
+    "id": "rad-150",
+    "order": 150,
     "radical": "毛",
     "name": "fur",
     "meaning": "hair; fur; feather; wool",
@@ -4288,8 +4316,8 @@
     "mnemonicHint": "Distinguish from 手 (hand, straight vertical hook) — 毛 bends rightward at the bottom."
   },
   {
-    "id": "rad-150",
-    "order": 150,
+    "id": "rad-151",
+    "order": 151,
     "radical": "井",
     "name": "well",
     "meaning": "well, mine shaft, pit",
@@ -4316,36 +4344,36 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-151",
-    "order": 151,
-    "radical": "巴",
-    "name": "to desire",
-    "meaning": "to desire, to wish for",
-    "pinyin": "bā",
-    "pinyinNumbered": "ba1",
-    "strokes": 4,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "巴",
+    "id": "rad-152",
+    "order": 152,
+    "radical": "至",
+    "name": "arrive",
+    "meaning": "arrive; reach; extreme",
+    "pinyin": "zhì",
+    "pinyinNumbered": "zhi4",
+    "strokes": 6,
+    "category": "kangxi",
+    "kangxiNumber": 133,
+    "canonicalRadical": "至",
     "variants": [],
     "hskLevel": "1",
     "hskLevelNum": 1,
     "usedInCount": 9,
     "exampleHanzi": [
-      "吧",
-      "爸",
-      "色",
-      "爬",
-      "把",
-      "肥",
-      "巴",
-      "芭"
+      "到",
+      "倒",
+      "室",
+      "至",
+      "屋",
+      "握",
+      "致",
+      "侄"
     ],
-    "mnemonicHint": ""
+    "mnemonicHint": "Arrow hitting the ground (到, 致, 室, 屋, 台)."
   },
   {
-    "id": "rad-152",
-    "order": 152,
+    "id": "rad-153",
+    "order": 153,
     "radical": "青",
     "name": "blue-green",
     "meaning": "blue; green; young",
@@ -4372,8 +4400,8 @@
     "mnemonicHint": "Super productive phonetic family: 清, 请, 晴, 情, 睛, 精, 静, 猜!"
   },
   {
-    "id": "rad-153",
-    "order": 153,
+    "id": "rad-154",
+    "order": 154,
     "radical": "七",
     "name": "seven",
     "meaning": "seven",
@@ -4400,8 +4428,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-154",
-    "order": 154,
+    "id": "rad-155",
+    "order": 155,
     "radical": "牙",
     "name": "fang / tooth",
     "meaning": "tooth; tusk; ivory",
@@ -4428,8 +4456,8 @@
     "mnemonicHint": "Interlocking teeth (as in 穿, 鸦, 芽, 雅)."
   },
   {
-    "id": "rad-155",
-    "order": 155,
+    "id": "rad-156",
+    "order": 156,
     "radical": "玉",
     "name": "jade",
     "meaning": "jade; jewel; precious",
@@ -4458,8 +4486,36 @@
     "mnemonicHint": "Standalone 玉 has a dot; on the left side of characters the dot drops, looking identical to 王 (king) (玩, 现, 珍, 珠, 班)."
   },
   {
-    "id": "rad-156",
-    "order": 156,
+    "id": "rad-157",
+    "order": 157,
+    "radical": "乍",
+    "name": "suddenly / first",
+    "meaning": "for the first time; suddenly",
+    "pinyin": "zhà",
+    "pinyinNumbered": "zha4",
+    "strokes": 5,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "乍",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 8,
+    "exampleHanzi": [
+      "作",
+      "怎",
+      "昨",
+      "炸",
+      "咋",
+      "诈",
+      "窄",
+      "榨"
+    ],
+    "mnemonicHint": "Phonetic block in 作, 昨, 怎, 炸, 窄, 诈!"
+  },
+  {
+    "id": "rad-158",
+    "order": 158,
     "radical": "戋",
     "name": "small / double halberd",
     "meaning": "small; narrow; shallow",
@@ -4486,36 +4542,8 @@
     "mnemonicHint": "Simplified phonetic block in 钱, 浅, 线, 残, 践, 贱, 盏!"
   },
   {
-    "id": "rad-157",
-    "order": 157,
-    "radical": "至",
-    "name": "arrive",
-    "meaning": "arrive; reach; extreme",
-    "pinyin": "zhì",
-    "pinyinNumbered": "zhi4",
-    "strokes": 6,
-    "category": "kangxi",
-    "kangxiNumber": 133,
-    "canonicalRadical": "至",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 8,
-    "exampleHanzi": [
-      "到",
-      "倒",
-      "室",
-      "至",
-      "屋",
-      "握",
-      "致",
-      "窒"
-    ],
-    "mnemonicHint": "Arrow hitting the ground (到, 致, 室, 屋, 台)."
-  },
-  {
-    "id": "rad-158",
-    "order": 158,
+    "id": "rad-159",
+    "order": 159,
     "radical": "覀",
     "name": "cover / west (top)",
     "meaning": "cover; west",
@@ -4545,8 +4573,8 @@
     "mnemonicHint": "Top form of 西/襾 (要, 票, 覆, 栗, 贾)."
   },
   {
-    "id": "rad-159",
-    "order": 159,
+    "id": "rad-160",
+    "order": 160,
     "radical": "了",
     "name": "clear",
     "meaning": "clear; to finish; particle of completed action",
@@ -4572,8 +4600,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-160",
-    "order": 160,
+    "id": "rad-161",
+    "order": 161,
     "radical": "⺍",
     "name": "three-dot crown",
     "meaning": "three dots; hands/sparks on top",
@@ -4599,8 +4627,8 @@
     "mnemonicHint": "Appears atop 学, 觉, 举, 兴, 荣, 劳, 营, 誉 (simplified top of 學/榮)."
   },
   {
-    "id": "rad-161",
-    "order": 161,
+    "id": "rad-162",
+    "order": 162,
     "radical": "兀",
     "name": "towering / bald",
     "meaning": "high and flat; bald",
@@ -4626,8 +4654,35 @@
     "mnemonicHint": "Component in 元, 光, 完, 尧, 冠!"
   },
   {
-    "id": "rad-162",
-    "order": 162,
+    "id": "rad-163",
+    "order": 163,
+    "radical": "用",
+    "name": "use",
+    "meaning": "use; employ; apply",
+    "pinyin": "yòng",
+    "pinyinNumbered": "yong4",
+    "strokes": 5,
+    "category": "kangxi",
+    "kangxiNumber": 101,
+    "canonicalRadical": "用",
+    "variants": [],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 7,
+    "exampleHanzi": [
+      "用",
+      "角",
+      "拥",
+      "甭",
+      "庸",
+      "佣",
+      "甩"
+    ],
+    "mnemonicHint": "Bucket/utility (as in 拥, 甩, 备)."
+  },
+  {
+    "id": "rad-164",
+    "order": 164,
     "radical": "㠯",
     "name": "use / ancient 以",
     "meaning": "use; ancient form of 以",
@@ -4653,35 +4708,8 @@
     "mnemonicHint": "Left side of 官, 管, 馆, 追, 师, 归!"
   },
   {
-    "id": "rad-163",
-    "order": 163,
-    "radical": "乍",
-    "name": "suddenly / first",
-    "meaning": "for the first time; suddenly",
-    "pinyin": "zhà",
-    "pinyinNumbered": "zha4",
-    "strokes": 5,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "乍",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 7,
-    "exampleHanzi": [
-      "作",
-      "怎",
-      "昨",
-      "炸",
-      "诈",
-      "窄",
-      "榨"
-    ],
-    "mnemonicHint": "Phonetic block in 作, 昨, 怎, 炸, 窄, 诈!"
-  },
-  {
-    "id": "rad-164",
-    "order": 164,
+    "id": "rad-165",
+    "order": 165,
     "radical": "亥",
     "name": "12th earthly branch",
     "meaning": "pig (zodiac); 9-11 PM",
@@ -4707,8 +4735,8 @@
     "mnemonicHint": "Phonetic block in 该, 孩, 刻, 核, 咳, 骇!"
   },
   {
-    "id": "rad-165",
-    "order": 165,
+    "id": "rad-166",
+    "order": 166,
     "radical": "身",
     "name": "body",
     "meaning": "body; torso; self",
@@ -4734,8 +4762,8 @@
     "mnemonicHint": "Marks posture and physique (躺, 躲, 射, 躯)."
   },
   {
-    "id": "rad-166",
-    "order": 166,
+    "id": "rad-167",
+    "order": 167,
     "radical": "曷",
     "name": "why / what",
     "meaning": "why; how; stop",
@@ -4761,8 +4789,8 @@
     "mnemonicHint": "Phonetic block in 喝 (drink), 渴 (thirsty), 歇 (rest), 揭 (uncover), 竭 (exhaust), 褐 (brown)!"
   },
   {
-    "id": "rad-167",
-    "order": 167,
+    "id": "rad-168",
+    "order": 168,
     "radical": "夬",
     "name": "decisive / forked",
     "meaning": "decisive; forked; part",
@@ -4785,32 +4813,6 @@
       "诀"
     ],
     "mnemonicHint": "Phonetic block in 快, 块, 决, 缺, 诀, 筷!"
-  },
-  {
-    "id": "rad-168",
-    "order": 168,
-    "radical": "用",
-    "name": "use",
-    "meaning": "use; employ; apply",
-    "pinyin": "yòng",
-    "pinyinNumbered": "yong4",
-    "strokes": 5,
-    "category": "kangxi",
-    "kangxiNumber": 101,
-    "canonicalRadical": "用",
-    "variants": [],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 6,
-    "exampleHanzi": [
-      "用",
-      "角",
-      "拥",
-      "庸",
-      "佣",
-      "甩"
-    ],
-    "mnemonicHint": "Bucket/utility (as in 拥, 甩, 备)."
   },
   {
     "id": "rad-169",
@@ -5188,6 +5190,31 @@
   {
     "id": "rad-184",
     "order": 184,
+    "radical": "肉",
+    "name": "meat / flesh",
+    "meaning": "meat; flesh; body part",
+    "pinyin": "ròu",
+    "pinyinNumbered": "rou4",
+    "strokes": 6,
+    "category": "kangxi",
+    "kangxiNumber": 130,
+    "canonicalRadical": "肉",
+    "variants": [
+      "⺼"
+    ],
+    "hskLevel": "1",
+    "hskLevelNum": 1,
+    "usedInCount": 3,
+    "exampleHanzi": [
+      "肉",
+      "腐",
+      "瘸"
+    ],
+    "mnemonicHint": "Left/bottom variant ⺼ looks like 月 (moon) — appears in nearly all body-part characters (脸, 脚, 腿, 脑, 肚, 肺, 胖)."
+  },
+  {
+    "id": "rad-185",
+    "order": 185,
     "radical": "五",
     "name": "five",
     "meaning": "five; surname",
@@ -5206,30 +5233,6 @@
       "伍"
     ],
     "mnemonicHint": ""
-  },
-  {
-    "id": "rad-185",
-    "order": 185,
-    "radical": "肉",
-    "name": "meat / flesh",
-    "meaning": "meat; flesh; body part",
-    "pinyin": "ròu",
-    "pinyinNumbered": "rou4",
-    "strokes": 6,
-    "category": "kangxi",
-    "kangxiNumber": 130,
-    "canonicalRadical": "肉",
-    "variants": [
-      "⺼"
-    ],
-    "hskLevel": "1",
-    "hskLevelNum": 1,
-    "usedInCount": 2,
-    "exampleHanzi": [
-      "肉",
-      "腐"
-    ],
-    "mnemonicHint": "Left/bottom variant ⺼ looks like 月 (moon) — appears in nearly all body-part characters (脸, 脚, 腿, 脑, 肚, 肺, 胖)."
   },
   {
     "id": "rad-186",
@@ -5735,6 +5738,34 @@
   {
     "id": "rad-208",
     "order": 208,
+    "radical": "士",
+    "name": "scholar",
+    "meaning": "scholar; soldier; gentleman",
+    "pinyin": "shì",
+    "pinyinNumbered": "shi4",
+    "strokes": 3,
+    "category": "kangxi",
+    "kangxiNumber": 33,
+    "canonicalRadical": "士",
+    "variants": [],
+    "hskLevel": "2",
+    "hskLevelNum": 2,
+    "usedInCount": 21,
+    "exampleHanzi": [
+      "声",
+      "结",
+      "装",
+      "庭",
+      "挺",
+      "任",
+      "志",
+      "士"
+    ],
+    "mnemonicHint": "TOP horizontal stroke is LONGER — distinguish from 土 (earth, where the BOTTOM stroke is longer)."
+  },
+  {
+    "id": "rad-209",
+    "order": 209,
     "radical": "㔾",
     "name": "seal",
     "meaning": "seal; kneeling person",
@@ -5759,34 +5790,6 @@
       "抢"
     ],
     "mnemonicHint": ""
-  },
-  {
-    "id": "rad-209",
-    "order": 209,
-    "radical": "士",
-    "name": "scholar",
-    "meaning": "scholar; soldier; gentleman",
-    "pinyin": "shì",
-    "pinyinNumbered": "shi4",
-    "strokes": 3,
-    "category": "kangxi",
-    "kangxiNumber": 33,
-    "canonicalRadical": "士",
-    "variants": [],
-    "hskLevel": "2",
-    "hskLevelNum": 2,
-    "usedInCount": 19,
-    "exampleHanzi": [
-      "声",
-      "结",
-      "装",
-      "庭",
-      "挺",
-      "任",
-      "志",
-      "士"
-    ],
-    "mnemonicHint": "TOP horizontal stroke is LONGER — distinguish from 土 (earth, where the BOTTOM stroke is longer)."
   },
   {
     "id": "rad-210",
@@ -6019,6 +6022,36 @@
   {
     "id": "rad-218",
     "order": 218,
+    "radical": "母",
+    "name": "mother",
+    "meaning": "mother; female",
+    "pinyin": "mǔ",
+    "pinyinNumbered": "mu3",
+    "strokes": 5,
+    "category": "variant",
+    "kangxiNumber": 80,
+    "canonicalRadical": "毋",
+    "variants": [
+      "毋"
+    ],
+    "hskLevel": "2",
+    "hskLevelNum": 2,
+    "usedInCount": 12,
+    "exampleHanzi": [
+      "海",
+      "母",
+      "每",
+      "毒",
+      "繁",
+      "敏",
+      "悔",
+      "梅"
+    ],
+    "mnemonicHint": "Two dots inside represent nurturing mother (每, 毒, 拇, 姆)."
+  },
+  {
+    "id": "rad-219",
+    "order": 219,
     "radical": "舟",
     "name": "boat",
     "meaning": "boat; ship; vessel",
@@ -6043,36 +6076,6 @@
       "舱"
     ],
     "mnemonicHint": "Left side of boat/navigation characters (船, 航, 般, 盘, 舰)."
-  },
-  {
-    "id": "rad-219",
-    "order": 219,
-    "radical": "母",
-    "name": "mother",
-    "meaning": "mother; female",
-    "pinyin": "mǔ",
-    "pinyinNumbered": "mu3",
-    "strokes": 5,
-    "category": "variant",
-    "kangxiNumber": 80,
-    "canonicalRadical": "毋",
-    "variants": [
-      "毋"
-    ],
-    "hskLevel": "2",
-    "hskLevelNum": 2,
-    "usedInCount": 11,
-    "exampleHanzi": [
-      "海",
-      "母",
-      "每",
-      "毒",
-      "繁",
-      "敏",
-      "悔",
-      "梅"
-    ],
-    "mnemonicHint": "Two dots inside represent nurturing mother (每, 毒, 拇, 姆)."
   },
   {
     "id": "rad-220",
@@ -6217,6 +6220,34 @@
   {
     "id": "rad-225",
     "order": 225,
+    "radical": "甲",
+    "name": "armor",
+    "meaning": "armor, shell; fingernails; 1st heavenly stem",
+    "pinyin": "jiǎ",
+    "pinyinNumbered": "jia3",
+    "strokes": 5,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "甲",
+    "variants": [],
+    "hskLevel": "2",
+    "hskLevelNum": 2,
+    "usedInCount": 9,
+    "exampleHanzi": [
+      "单",
+      "弹",
+      "押",
+      "甲",
+      "鸭",
+      "禅",
+      "闸",
+      "阐"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-226",
+    "order": 226,
     "radical": "佥",
     "name": "all / together",
     "meaning": "all; together",
@@ -6241,34 +6272,6 @@
       "俭"
     ],
     "mnemonicHint": "Simplified phonetic block in 检, 险, 验, 脸, 签, 剑, 捡, 俭, 敛!"
-  },
-  {
-    "id": "rad-226",
-    "order": 226,
-    "radical": "甲",
-    "name": "armor",
-    "meaning": "armor, shell; fingernails; 1st heavenly stem",
-    "pinyin": "jiǎ",
-    "pinyinNumbered": "jia3",
-    "strokes": 5,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "甲",
-    "variants": [],
-    "hskLevel": "2",
-    "hskLevelNum": 2,
-    "usedInCount": 8,
-    "exampleHanzi": [
-      "单",
-      "弹",
-      "押",
-      "甲",
-      "鸭",
-      "禅",
-      "闸",
-      "阐"
-    ],
-    "mnemonicHint": ""
   },
   {
     "id": "rad-227",
@@ -6359,6 +6362,33 @@
   {
     "id": "rad-230",
     "order": 230,
+    "radical": "斗",
+    "name": "dipper",
+    "meaning": "ladle; dipper; measure; struggle",
+    "pinyin": "dǒu",
+    "pinyinNumbered": "dou3",
+    "strokes": 4,
+    "category": "kangxi",
+    "kangxiNumber": 68,
+    "canonicalRadical": "斗",
+    "variants": [],
+    "hskLevel": "2",
+    "hskLevelNum": 2,
+    "usedInCount": 7,
+    "exampleHanzi": [
+      "科",
+      "料",
+      "斗",
+      "斜",
+      "抖",
+      "魁",
+      "斟"
+    ],
+    "mnemonicHint": "Measuring scoop with handle (as in 料, 斜, 科)."
+  },
+  {
+    "id": "rad-231",
+    "order": 231,
     "radical": "龶",
     "name": "sprout / blue top",
     "meaning": "lush growth; top of 青/责/表/素",
@@ -6384,8 +6414,8 @@
     "mnemonicHint": "Top of 青, 责, 素, 表, 毒, 麦."
   },
   {
-    "id": "rad-231",
-    "order": 231,
+    "id": "rad-232",
+    "order": 232,
     "radical": "卯",
     "name": "4th earthly branch",
     "meaning": "rabbit (zodiac); 5-7 AM; mortise",
@@ -6411,8 +6441,8 @@
     "mnemonicHint": "Component in 留, 柳, 聊, 贸, 昂, 迎!"
   },
   {
-    "id": "rad-232",
-    "order": 232,
+    "id": "rad-233",
+    "order": 233,
     "radical": "聿",
     "name": "brush",
     "meaning": "writing brush",
@@ -6440,8 +6470,8 @@
     "mnemonicHint": "Hand holding a brush (as in 建, 律, 津, 笔, 肃)."
   },
   {
-    "id": "rad-233",
-    "order": 233,
+    "id": "rad-234",
+    "order": 234,
     "radical": "角",
     "name": "horn",
     "meaning": "horn; corner; angle; dime",
@@ -6467,8 +6497,8 @@
     "mnemonicHint": "Animal horn (as in 解, 触, 嘴)."
   },
   {
-    "id": "rad-234",
-    "order": 234,
+    "id": "rad-235",
+    "order": 235,
     "radical": "咅",
     "name": "spit / divide",
     "meaning": "spit out; divide",
@@ -6494,8 +6524,8 @@
     "mnemonicHint": "立 + 口 — phonetic block in 部, 陪, 赔, 培, 倍, 剖, 焙!"
   },
   {
-    "id": "rad-235",
-    "order": 235,
+    "id": "rad-236",
+    "order": 236,
     "radical": "喿",
     "name": "chirping birds",
     "meaning": "birds chirping in a tree",
@@ -6519,32 +6549,6 @@
       "藻"
     ],
     "mnemonicHint": "Three mouths 品 atop 木 (tree) — phonetic block in 操, 噪, 燥, 澡, 躁!"
-  },
-  {
-    "id": "rad-236",
-    "order": 236,
-    "radical": "斗",
-    "name": "dipper",
-    "meaning": "ladle; dipper; measure; struggle",
-    "pinyin": "dǒu",
-    "pinyinNumbered": "dou3",
-    "strokes": 4,
-    "category": "kangxi",
-    "kangxiNumber": 68,
-    "canonicalRadical": "斗",
-    "variants": [],
-    "hskLevel": "2",
-    "hskLevelNum": 2,
-    "usedInCount": 6,
-    "exampleHanzi": [
-      "科",
-      "料",
-      "斗",
-      "斜",
-      "抖",
-      "魁"
-    ],
-    "mnemonicHint": "Measuring scoop with handle (as in 料, 斜, 科)."
   },
   {
     "id": "rad-237",
@@ -7650,27 +7654,6 @@
   {
     "id": "rad-284",
     "order": 284,
-    "radical": "啬",
-    "name": "miserly",
-    "meaning": "miserly, stingy, thrifty",
-    "pinyin": "sè",
-    "pinyinNumbered": "se4",
-    "strokes": 11,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "啬",
-    "variants": [],
-    "hskLevel": "2",
-    "hskLevelNum": 2,
-    "usedInCount": 1,
-    "exampleHanzi": [
-      "墙"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-285",
-    "order": 285,
     "radical": "孰",
     "name": "who? which? what? which one?",
     "meaning": "who? which? what? which one?",
@@ -7690,8 +7673,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-286",
-    "order": 286,
+    "id": "rad-285",
+    "order": 285,
     "radical": "觜",
     "name": "beak",
     "meaning": "beak",
@@ -7711,8 +7694,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-287",
-    "order": 287,
+    "id": "rad-286",
+    "order": 286,
     "radical": "罒",
     "name": "net (top)",
     "meaning": "net; mesh; eye sideways",
@@ -7728,7 +7711,7 @@
     ],
     "hskLevel": "3",
     "hskLevelNum": 3,
-    "usedInCount": 21,
+    "usedInCount": 22,
     "exampleHanzi": [
       "深",
       "置",
@@ -7740,6 +7723,34 @@
       "罪"
     ],
     "mnemonicHint": "Compressed top form of 网 (net) in 罗, 罪, 罚, 署, 置, 罢 (sometimes sideways 目 eye in 曼, 德)."
+  },
+  {
+    "id": "rad-287",
+    "order": 287,
+    "radical": "皮",
+    "name": "skin",
+    "meaning": "skin; leather; bark; peel",
+    "pinyin": "pí",
+    "pinyinNumbered": "pi2",
+    "strokes": 5,
+    "category": "kangxi",
+    "kangxiNumber": 107,
+    "canonicalRadical": "皮",
+    "variants": [],
+    "hskLevel": "3",
+    "hskLevelNum": 3,
+    "usedInCount": 13,
+    "exampleHanzi": [
+      "破",
+      "皮",
+      "被",
+      "婆",
+      "彼",
+      "披",
+      "玻",
+      "波"
+    ],
+    "mnemonicHint": "Both semantic and phonetic (波, 破, 坡, 披, 疲, 被)."
   },
   {
     "id": "rad-288",
@@ -7774,34 +7785,6 @@
   {
     "id": "rad-289",
     "order": 289,
-    "radical": "皮",
-    "name": "skin",
-    "meaning": "skin; leather; bark; peel",
-    "pinyin": "pí",
-    "pinyinNumbered": "pi2",
-    "strokes": 5,
-    "category": "kangxi",
-    "kangxiNumber": 107,
-    "canonicalRadical": "皮",
-    "variants": [],
-    "hskLevel": "3",
-    "hskLevelNum": 3,
-    "usedInCount": 12,
-    "exampleHanzi": [
-      "破",
-      "皮",
-      "被",
-      "婆",
-      "彼",
-      "披",
-      "玻",
-      "波"
-    ],
-    "mnemonicHint": "Both semantic and phonetic (波, 破, 坡, 披, 疲, 被)."
-  },
-  {
-    "id": "rad-290",
-    "order": 290,
     "radical": "幺",
     "name": "tiny thread",
     "meaning": "tiny; smallest; silk thread",
@@ -7828,8 +7811,8 @@
     "mnemonicHint": "Twisted silk thread (as in 幼, 幻, 幽, 乡)."
   },
   {
-    "id": "rad-291",
-    "order": 291,
+    "id": "rad-290",
+    "order": 290,
     "radical": "龙",
     "name": "dragon",
     "meaning": "dragon",
@@ -7858,8 +7841,8 @@
     "mnemonicHint": "Simplified form of 龍 (笼, 聋, 拢, 庞, 宠)."
   },
   {
-    "id": "rad-292",
-    "order": 292,
+    "id": "rad-291",
+    "order": 291,
     "radical": "谷",
     "name": "valley",
     "meaning": "valley; gorge; grain",
@@ -7886,8 +7869,8 @@
     "mnemonicHint": "Water flowing out of a mountain mouth (as in 欲, 俗, 容, 裕)."
   },
   {
-    "id": "rad-293",
-    "order": 293,
+    "id": "rad-292",
+    "order": 292,
     "radical": "支",
     "name": "branch",
     "meaning": "branch; support; pay",
@@ -7913,8 +7896,8 @@
     "mnemonicHint": "Hand holding a bamboo branch (as in 技, 枝, 鼓)."
   },
   {
-    "id": "rad-294",
-    "order": 294,
+    "id": "rad-293",
+    "order": 293,
     "radical": "韦",
     "name": "tanned leather",
     "meaning": "soft leather; surround",
@@ -7942,8 +7925,8 @@
     "mnemonicHint": "Simplified form of 韋 (围, 伟, 违, 纬, 韩)."
   },
   {
-    "id": "rad-295",
-    "order": 295,
+    "id": "rad-294",
+    "order": 294,
     "radical": "朩",
     "name": "hemp / wood-cross",
     "meaning": "hemp plant; split wood",
@@ -7969,8 +7952,8 @@
     "mnemonicHint": "Tree-like component in 杀, 刹, 索, 杂, 亲."
   },
   {
-    "id": "rad-296",
-    "order": 296,
+    "id": "rad-295",
+    "order": 295,
     "radical": "出",
     "name": "to go out",
     "meaning": "to go out, to send out; stand; produce",
@@ -7996,8 +7979,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-297",
-    "order": 297,
+    "id": "rad-296",
+    "order": 296,
     "radical": "缶",
     "name": "jar",
     "meaning": "earthenware jar; pot",
@@ -8023,8 +8006,8 @@
     "mnemonicHint": "Appears in 缺 (lack), 缸 (vat), 罐 (can/jar), 陶."
   },
   {
-    "id": "rad-298",
-    "order": 298,
+    "id": "rad-297",
+    "order": 297,
     "radical": "釆",
     "name": "distinguish",
     "meaning": "distinguish; separate; paw print",
@@ -8050,8 +8033,8 @@
     "mnemonicHint": "Top of 采 (pick), 番 (turn), 释 (explain), 悉 (know). Distinguish from 米 (rice, flat top stroke vs slanted top tick)."
   },
   {
-    "id": "rad-299",
-    "order": 299,
+    "id": "rad-298",
+    "order": 298,
     "radical": "俞",
     "name": "agree / dugout boat",
     "meaning": "agree; boat; heal",
@@ -8077,8 +8060,8 @@
     "mnemonicHint": "Phonetic block in 愉, 愈, 偷, 输, 喻, 逾, 榆!"
   },
   {
-    "id": "rad-300",
-    "order": 300,
+    "id": "rad-299",
+    "order": 299,
     "radical": "昜",
     "name": "sun rising",
     "meaning": "bright; open; rising sun",
@@ -8104,8 +8087,60 @@
     "mnemonicHint": "Sun 日 above rays — phonetic block in 场, 肠, 汤, 杨, 扬, 畅, 伤!"
   },
   {
+    "id": "rad-300",
+    "order": 300,
+    "radical": "世",
+    "name": "generation",
+    "meaning": "generation, era, age; world",
+    "pinyin": "shì",
+    "pinyinNumbered": "shi4",
+    "strokes": 5,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "世",
+    "variants": [],
+    "hskLevel": "3",
+    "hskLevelNum": 3,
+    "usedInCount": 6,
+    "exampleHanzi": [
+      "世",
+      "蝶",
+      "泄",
+      "屉",
+      "碟",
+      "谍"
+    ],
+    "mnemonicHint": ""
+  },
+  {
     "id": "rad-301",
     "order": 301,
+    "radical": "申",
+    "name": "to report",
+    "meaning": "to report; to extend; to explain; to declare",
+    "pinyin": "shēn",
+    "pinyinNumbered": "shen1",
+    "strokes": 5,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "申",
+    "variants": [],
+    "hskLevel": "3",
+    "hskLevelNum": 3,
+    "usedInCount": 6,
+    "exampleHanzi": [
+      "神",
+      "伸",
+      "审",
+      "畅",
+      "呻",
+      "绅"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-302",
+    "order": 302,
     "radical": "畐",
     "name": "full jar",
     "meaning": "full; abundant vessel",
@@ -8130,8 +8165,8 @@
     "mnemonicHint": "Phonetic/semantic block in 福, 富, 副, 幅, 逼, 辐!"
   },
   {
-    "id": "rad-302",
-    "order": 302,
+    "id": "rad-303",
+    "order": 303,
     "radical": "麻",
     "name": "hemp",
     "meaning": "hemp; flax; numb; sesame",
@@ -8156,58 +8191,8 @@
     "mnemonicHint": "Hemp drying under a shelter 广 (磨, 魔, 摩, 嘛)."
   },
   {
-    "id": "rad-303",
-    "order": 303,
-    "radical": "世",
-    "name": "generation",
-    "meaning": "generation, era, age; world",
-    "pinyin": "shì",
-    "pinyinNumbered": "shi4",
-    "strokes": 5,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "世",
-    "variants": [],
-    "hskLevel": "3",
-    "hskLevelNum": 3,
-    "usedInCount": 5,
-    "exampleHanzi": [
-      "世",
-      "泄",
-      "屉",
-      "碟",
-      "谍"
-    ],
-    "mnemonicHint": ""
-  },
-  {
     "id": "rad-304",
     "order": 304,
-    "radical": "申",
-    "name": "to report",
-    "meaning": "to report; to extend; to explain; to declare",
-    "pinyin": "shēn",
-    "pinyinNumbered": "shen1",
-    "strokes": 5,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "申",
-    "variants": [],
-    "hskLevel": "3",
-    "hskLevelNum": 3,
-    "usedInCount": 5,
-    "exampleHanzi": [
-      "神",
-      "伸",
-      "审",
-      "畅",
-      "绅"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-305",
-    "order": 305,
     "radical": "兆",
     "name": "omen",
     "meaning": "omen; mega-, million",
@@ -8231,8 +8216,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-306",
-    "order": 306,
+    "id": "rad-305",
+    "order": 305,
     "radical": "䒑",
     "name": "horns / grass-bar",
     "meaning": "horns; double tuft on a bar",
@@ -8255,8 +8240,8 @@
     "mnemonicHint": "Top of 并, 关, 前, 首, 益, 善, 兰."
   },
   {
-    "id": "rad-307",
-    "order": 307,
+    "id": "rad-306",
+    "order": 306,
     "radical": "旡",
     "name": "choke / not",
     "meaning": "choke; breathe out",
@@ -8281,8 +8266,8 @@
     "mnemonicHint": "Right side of 既 (since/already), 概 (general), 慨."
   },
   {
-    "id": "rad-308",
-    "order": 308,
+    "id": "rad-307",
+    "order": 307,
     "radical": "肀",
     "name": "brush (variant)",
     "meaning": "writing brush",
@@ -8307,8 +8292,8 @@
     "mnemonicHint": "Variant of 聿 (肃, 律, 津)."
   },
   {
-    "id": "rad-309",
-    "order": 309,
+    "id": "rad-308",
+    "order": 308,
     "radical": "专",
     "name": "concentrated",
     "meaning": "concentrated, specialized; to monopolize",
@@ -8331,8 +8316,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-310",
-    "order": 310,
+    "id": "rad-309",
+    "order": 309,
     "radical": "齐",
     "name": "even",
     "meaning": "even; neat; together",
@@ -8355,6 +8340,29 @@
       "剂"
     ],
     "mnemonicHint": "Simplified form of 齊 (济, 挤, 剂, 斋)."
+  },
+  {
+    "id": "rad-310",
+    "order": 310,
+    "radical": "壬",
+    "name": "9th heavenly stem",
+    "meaning": "9th heavenly stem",
+    "pinyin": "rén",
+    "pinyinNumbered": "ren2",
+    "strokes": 4,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "壬",
+    "variants": [],
+    "hskLevel": "3",
+    "hskLevelNum": 3,
+    "usedInCount": 3,
+    "exampleHanzi": [
+      "任",
+      "廷",
+      "饪"
+    ],
+    "mnemonicHint": ""
   },
   {
     "id": "rad-311",
@@ -8498,28 +8506,6 @@
   {
     "id": "rad-317",
     "order": 317,
-    "radical": "壬",
-    "name": "9th heavenly stem",
-    "meaning": "9th heavenly stem",
-    "pinyin": "rén",
-    "pinyinNumbered": "ren2",
-    "strokes": 4,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "壬",
-    "variants": [],
-    "hskLevel": "3",
-    "hskLevelNum": 3,
-    "usedInCount": 2,
-    "exampleHanzi": [
-      "任",
-      "廷"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-318",
-    "order": 318,
     "radical": "舛",
     "name": "oppose",
     "meaning": "opposite; error; feet facing apart",
@@ -8540,8 +8526,8 @@
     "mnemonicHint": "Bottom of 舞 (dance) and 瞬."
   },
   {
-    "id": "rad-319",
-    "order": 319,
+    "id": "rad-318",
+    "order": 318,
     "radical": "亘",
     "name": "to extend across",
     "meaning": "to extend across, through; from",
@@ -8562,8 +8548,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-320",
-    "order": 320,
+    "id": "rad-319",
+    "order": 319,
     "radical": "攸",
     "name": "distant",
     "meaning": "distant, far; adverbial prefix",
@@ -8584,8 +8570,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-321",
-    "order": 321,
+    "id": "rad-320",
+    "order": 320,
     "radical": "金",
     "name": "metal / gold",
     "meaning": "gold; metal; money",
@@ -8608,8 +8594,8 @@
     "mnemonicHint": "Simplified left variant 钅 (钱, 银, 铁, 铜, 钢, 针, 钟, 错, 镜)."
   },
   {
-    "id": "rad-322",
-    "order": 322,
+    "id": "rad-321",
+    "order": 321,
     "radical": "罙",
     "name": "deep",
     "meaning": "deep",
@@ -8630,8 +8616,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-323",
-    "order": 323,
+    "id": "rad-322",
+    "order": 322,
     "radical": "龺",
     "name": "sunlight",
     "meaning": "sunlight; the rays of the sun",
@@ -8652,8 +8638,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-324",
-    "order": 324,
+    "id": "rad-323",
+    "order": 323,
     "radical": "香",
     "name": "fragrant",
     "meaning": "fragrant; incense; sweet-smelling",
@@ -8674,8 +8660,8 @@
     "mnemonicHint": "禾 (grain) + 日 (sun) (as in 馨)."
   },
   {
-    "id": "rad-325",
-    "order": 325,
+    "id": "rad-324",
+    "order": 324,
     "radical": "敕",
     "name": "an imperial order or decree",
     "meaning": "an imperial order or decree",
@@ -8696,8 +8682,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-326",
-    "order": 326,
+    "id": "rad-325",
+    "order": 325,
     "radical": "厃",
     "name": "to look upward",
     "meaning": "to look upward",
@@ -8717,8 +8703,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-327",
-    "order": 327,
+    "id": "rad-326",
+    "order": 326,
     "radical": "龰",
     "name": "foot base",
     "meaning": "foot; walk base",
@@ -8738,8 +8724,8 @@
     "mnemonicHint": "Bottom of 是, 定, 走, 足, 促, 提."
   },
   {
-    "id": "rad-328",
-    "order": 328,
+    "id": "rad-327",
+    "order": 327,
     "radical": "氾",
     "name": "to flood",
     "meaning": "to flood, to inundate, to overflow",
@@ -8759,8 +8745,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-329",
-    "order": 329,
+    "id": "rad-328",
+    "order": 328,
     "radical": "洛",
     "name": "a river in the Shanxi province",
     "meaning": "a river in the Shanxi province; a city",
@@ -8780,8 +8766,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-330",
-    "order": 330,
+    "id": "rad-329",
+    "order": 329,
     "radical": "寅",
     "name": "to respect",
     "meaning": "to respect, to revere; respectfully; 3rd terrestrial branch",
@@ -8801,8 +8787,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-331",
-    "order": 331,
+    "id": "rad-330",
+    "order": 330,
     "radical": "無",
     "name": "without (traditional)",
     "meaning": "without; nothing",
@@ -8822,8 +8808,8 @@
     "mnemonicHint": "Traditional form of 无; appears in 舞 (dance)."
   },
   {
-    "id": "rad-332",
-    "order": 332,
+    "id": "rad-331",
+    "order": 331,
     "radical": "羽",
     "name": "feather",
     "meaning": "feather; wing; plume",
@@ -8836,18 +8822,46 @@
     "variants": [],
     "hskLevel": "4",
     "hskLevelNum": 4,
-    "usedInCount": 15,
+    "usedInCount": 16,
     "exampleHanzi": [
       "翻",
       "扇",
       "羽",
       "耀",
+      "蹋",
       "塌",
       "翼",
-      "寥",
-      "戳"
+      "寥"
     ],
     "mnemonicHint": "Two wings side by side (习, 翅, 翻, 翼, 翠, 翁)."
+  },
+  {
+    "id": "rad-332",
+    "order": 332,
+    "radical": "匚",
+    "name": "right open box",
+    "meaning": "box; container; hide",
+    "pinyin": "fāng",
+    "pinyinNumbered": "fang1",
+    "strokes": 2,
+    "category": "kangxi",
+    "kangxiNumber": 22,
+    "canonicalRadical": "匚",
+    "variants": [],
+    "hskLevel": "4",
+    "hskLevelNum": 4,
+    "usedInCount": 8,
+    "exampleHanzi": [
+      "汇",
+      "巨",
+      "匠",
+      "框",
+      "匪",
+      "砸",
+      "筐",
+      "眶"
+    ],
+    "mnemonicHint": "Three-sided box open on the right (as in 区, 医, 匹)."
   },
   {
     "id": "rad-333",
@@ -8880,29 +8894,30 @@
   {
     "id": "rad-334",
     "order": 334,
-    "radical": "匚",
-    "name": "right open box",
-    "meaning": "box; container; hide",
-    "pinyin": "fāng",
-    "pinyinNumbered": "fang1",
-    "strokes": 2,
-    "category": "kangxi",
-    "kangxiNumber": 22,
-    "canonicalRadical": "匚",
+    "radical": "尧",
+    "name": "high / Emperor Yao",
+    "meaning": "high; lofty; legendary Emperor Yao",
+    "pinyin": "yáo",
+    "pinyinNumbered": "yao2",
+    "strokes": 6,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "尧",
     "variants": [],
     "hskLevel": "4",
     "hskLevelNum": 4,
-    "usedInCount": 7,
+    "usedInCount": 8,
     "exampleHanzi": [
-      "汇",
-      "巨",
-      "匠",
-      "框",
-      "匪",
-      "砸",
-      "筐"
+      "烧",
+      "绕",
+      "晓",
+      "侥",
+      "挠",
+      "饶",
+      "浇",
+      "翘"
     ],
-    "mnemonicHint": "Three-sided box open on the right (as in 区, 医, 匹)."
+    "mnemonicHint": "Simplified phonetic block in 烧, 晓, 绕, 浇, 挠, 饶, 翘!"
   },
   {
     "id": "rad-335",
@@ -8961,33 +8976,6 @@
   {
     "id": "rad-337",
     "order": 337,
-    "radical": "尧",
-    "name": "high / Emperor Yao",
-    "meaning": "high; lofty; legendary Emperor Yao",
-    "pinyin": "yáo",
-    "pinyinNumbered": "yao2",
-    "strokes": 6,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "尧",
-    "variants": [],
-    "hskLevel": "4",
-    "hskLevelNum": 4,
-    "usedInCount": 7,
-    "exampleHanzi": [
-      "烧",
-      "绕",
-      "晓",
-      "挠",
-      "饶",
-      "浇",
-      "翘"
-    ],
-    "mnemonicHint": "Simplified phonetic block in 烧, 晓, 绕, 浇, 挠, 饶, 翘!"
-  },
-  {
-    "id": "rad-338",
-    "order": 338,
     "radical": "之",
     "name": "marks preceding phrase as modifier",
     "meaning": "marks preceding phrase as modifier of following phrase; it, him her, them; to go to",
@@ -9012,8 +9000,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-339",
-    "order": 339,
+    "id": "rad-338",
+    "order": 338,
     "radical": "癶",
     "name": "footsteps",
     "meaning": "dotted tent; footsteps spread apart",
@@ -9038,8 +9026,8 @@
     "mnemonicHint": "Top of 登 (climb) and 癸 (used in 葵)."
   },
   {
-    "id": "rad-340",
-    "order": 340,
+    "id": "rad-339",
+    "order": 339,
     "radical": "龹",
     "name": "rolled hands",
     "meaning": "top of 卷/拳/券/圈/胜/腾",
@@ -9062,6 +9050,32 @@
       "藤"
     ],
     "mnemonicHint": "Top component of 卷, 拳, 券, 圈, 胜, 腾, 港!"
+  },
+  {
+    "id": "rad-340",
+    "order": 340,
+    "radical": "夋",
+    "name": "dawdle / move slowly",
+    "meaning": "walk slowly; recede",
+    "pinyin": "qūn",
+    "pinyinNumbered": "qun1",
+    "strokes": 7,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "夋",
+    "variants": [],
+    "hskLevel": "4",
+    "hskLevelNum": 4,
+    "usedInCount": 6,
+    "exampleHanzi": [
+      "酸",
+      "唆",
+      "俊",
+      "峻",
+      "竣",
+      "骏"
+    ],
+    "mnemonicHint": "Component in 酸, 俊, 峻, 骏, 梭!"
   },
   {
     "id": "rad-341",
@@ -9117,31 +9131,6 @@
   {
     "id": "rad-343",
     "order": 343,
-    "radical": "夋",
-    "name": "dawdle / move slowly",
-    "meaning": "walk slowly; recede",
-    "pinyin": "qūn",
-    "pinyinNumbered": "qun1",
-    "strokes": 7,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "夋",
-    "variants": [],
-    "hskLevel": "4",
-    "hskLevelNum": 4,
-    "usedInCount": 5,
-    "exampleHanzi": [
-      "酸",
-      "俊",
-      "峻",
-      "竣",
-      "骏"
-    ],
-    "mnemonicHint": "Component in 酸, 俊, 峻, 骏, 梭!"
-  },
-  {
-    "id": "rad-344",
-    "order": 344,
     "radical": "瓜",
     "name": "melon",
     "meaning": "melon; gourd; squash",
@@ -9164,8 +9153,8 @@
     "mnemonicHint": "Melon hanging on a vine (as in 孤, 弧, 瓣). Distinguish from 爪 (claw)."
   },
   {
-    "id": "rad-345",
-    "order": 345,
+    "id": "rad-344",
+    "order": 344,
     "radical": "朿",
     "name": "thorn",
     "meaning": "thorn; prick",
@@ -9188,8 +9177,8 @@
     "mnemonicHint": "Tree 木 with thorns — component in 刺, 策, 责, 枣, 棘! Distinguish from 束 (bundle, closed box)."
   },
   {
-    "id": "rad-346",
-    "order": 346,
+    "id": "rad-345",
+    "order": 345,
     "radical": "禺",
     "name": "monkey / region",
     "meaning": "district; monkey",
@@ -9212,8 +9201,8 @@
     "mnemonicHint": "Phonetic block in 遇, 偶, 寓, 愚, 隅!"
   },
   {
-    "id": "rad-347",
-    "order": 347,
+    "id": "rad-346",
+    "order": 346,
     "radical": "骨",
     "name": "bone",
     "meaning": "bone; skeleton; frame",
@@ -9236,8 +9225,8 @@
     "mnemonicHint": "Marks bones and bodily structure (滑, 髓, 骸)."
   },
   {
-    "id": "rad-348",
-    "order": 348,
+    "id": "rad-347",
+    "order": 347,
     "radical": "卂",
     "name": "swift flight",
     "meaning": "fly swiftly",
@@ -9259,8 +9248,8 @@
     "mnemonicHint": "Phonetic block in 迅, 讯, 汛!"
   },
   {
-    "id": "rad-349",
-    "order": 349,
+    "id": "rad-348",
+    "order": 348,
     "radical": "䍃",
     "name": "vase",
     "meaning": "vase, pitcher, earthenware",
@@ -9282,8 +9271,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-350",
-    "order": 350,
+    "id": "rad-349",
+    "order": 349,
     "radical": "敫",
     "name": "bright / white light",
     "meaning": "shine; bright",
@@ -9305,8 +9294,8 @@
     "mnemonicHint": "Phonetic block in 激, 邀, 缴, 傲!"
   },
   {
-    "id": "rad-351",
-    "order": 351,
+    "id": "rad-350",
+    "order": 350,
     "radical": "无",
     "name": "not / without",
     "meaning": "without; none; not",
@@ -9329,8 +9318,8 @@
     "mnemonicHint": "Distinguish from 天 (sky, bottom strokes spread like 人) — 无 ends in a curved hook 乚."
   },
   {
-    "id": "rad-352",
-    "order": 352,
+    "id": "rad-351",
+    "order": 351,
     "radical": "乎",
     "name": "interrogative or exclamatory final",
     "meaning": "interrogative or exclamatory final particle",
@@ -9351,8 +9340,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-353",
-    "order": 353,
+    "id": "rad-352",
+    "order": 352,
     "radical": "乑",
     "name": "crowd",
     "meaning": "three people standing together",
@@ -9373,8 +9362,8 @@
     "mnemonicHint": "Bottom of 聚 (gather) and 派/脉."
   },
   {
-    "id": "rad-354",
-    "order": 354,
+    "id": "rad-353",
+    "order": 353,
     "radical": "宓",
     "name": "quiet",
     "meaning": "quiet, silent, still; in good health",
@@ -9395,8 +9384,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-355",
-    "order": 355,
+    "id": "rad-354",
+    "order": 354,
     "radical": "鬲",
     "name": "cauldron",
     "meaning": "tripod cauldron",
@@ -9417,8 +9406,8 @@
     "mnemonicHint": "Three-legged pot (as in 隔, 融)."
   },
   {
-    "id": "rad-356",
-    "order": 356,
+    "id": "rad-355",
+    "order": 355,
     "radical": "朔",
     "name": "beginning",
     "meaning": "beginning; the first day of the lunar month",
@@ -9439,8 +9428,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-357",
-    "order": 357,
+    "id": "rad-356",
+    "order": 356,
     "radical": "異",
     "name": "different",
     "meaning": "different, strange, unusual; foreign; surprising",
@@ -9461,8 +9450,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-358",
-    "order": 358,
+    "id": "rad-357",
+    "order": 357,
     "radical": "㐄",
     "name": "opposed foot",
     "meaning": "stepping foot",
@@ -9482,8 +9471,8 @@
     "mnemonicHint": "Component in 舞, 韦, 违, 围."
   },
   {
-    "id": "rad-359",
-    "order": 359,
+    "id": "rad-358",
+    "order": 358,
     "radical": "㐌",
     "name": "a tribe of savages in South China",
     "meaning": "a tribe of savages in South China",
@@ -9503,8 +9492,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-360",
-    "order": 360,
+    "id": "rad-359",
+    "order": 359,
     "radical": "圤",
     "name": "clod of earth",
     "meaning": "clod of soil",
@@ -9524,8 +9513,8 @@
     "mnemonicHint": "土 + 卜 — component in 赴/扑."
   },
   {
-    "id": "rad-361",
-    "order": 361,
+    "id": "rad-360",
+    "order": 360,
     "radical": "㢟",
     "name": "to walk slowly",
     "meaning": "to walk slowly; to stroll; to ramble",
@@ -9545,8 +9534,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-362",
-    "order": 362,
+    "id": "rad-361",
+    "order": 361,
     "radical": "冎",
     "name": "cut meat from bone",
     "meaning": "carve bone",
@@ -9566,8 +9555,8 @@
     "mnemonicHint": "Component in 骨 (bone), 滑, 过."
   },
   {
-    "id": "rad-363",
-    "order": 363,
+    "id": "rad-362",
+    "order": 362,
     "radical": "匈",
     "name": "breast",
     "meaning": "breast, chest, thorax; to clamor; Hungary",
@@ -9587,8 +9576,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-364",
-    "order": 364,
+    "id": "rad-363",
+    "order": 363,
     "radical": "夅",
     "name": "to descend",
     "meaning": "to descend, to fall; to drop, to lower",
@@ -9608,8 +9597,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-365",
-    "order": 365,
+    "id": "rad-364",
+    "order": 364,
     "radical": "犾",
     "name": "two dogs",
     "meaning": "two dogs barking",
@@ -9629,8 +9618,8 @@
     "mnemonicHint": "犭 + 犬 — component in 狱 (prison)."
   },
   {
-    "id": "rad-366",
-    "order": 366,
+    "id": "rad-365",
+    "order": 365,
     "radical": "承",
     "name": "to undertake",
     "meaning": "to undertake, to bear, to accept a duty; inheritance",
@@ -9650,8 +9639,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-367",
-    "order": 367,
+    "id": "rad-366",
+    "order": 366,
     "radical": "苋",
     "name": "amaranth",
     "meaning": "amaranth",
@@ -9671,8 +9660,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-368",
-    "order": 368,
+    "id": "rad-367",
+    "order": 367,
     "radical": "哉",
     "name": "exclamation (classical)",
     "meaning": "exclamatory particle",
@@ -9692,8 +9681,8 @@
     "mnemonicHint": "Component in 载, 裁, 栽, 戴, 截."
   },
   {
-    "id": "rad-369",
-    "order": 369,
+    "id": "rad-368",
+    "order": 368,
     "radical": "兟",
     "name": "to advance",
     "meaning": "to advance",
@@ -9713,8 +9702,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-370",
-    "order": 370,
+    "id": "rad-369",
+    "order": 369,
     "radical": "溥",
     "name": "big",
     "meaning": "big, great, vast; extensive, pervading, widespread",
@@ -9734,8 +9723,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-371",
-    "order": 371,
+    "id": "rad-370",
+    "order": 370,
     "radical": "鬼",
     "name": "ghost",
     "meaning": "ghost; spirit; demon",
@@ -9762,8 +9751,8 @@
     "mnemonicHint": "Marks spirits and fear (魂, 魔, 魅, 愧, 块, 巍)."
   },
   {
-    "id": "rad-372",
-    "order": 372,
+    "id": "rad-371",
+    "order": 371,
     "radical": "甫",
     "name": "just / garden",
     "meaning": "just; begin; courtesy name",
@@ -9789,8 +9778,8 @@
     "mnemonicHint": "Phonetic block in 铺, 捕, 补, 辅, 浦, 葡, 博!"
   },
   {
-    "id": "rad-373",
-    "order": 373,
+    "id": "rad-372",
+    "order": 372,
     "radical": "矛",
     "name": "spear",
     "meaning": "spear; lance",
@@ -9814,8 +9803,8 @@
     "mnemonicHint": "Appears in 柔 (soft), 茅 (thatch), 雾/务."
   },
   {
-    "id": "rad-374",
-    "order": 374,
+    "id": "rad-373",
+    "order": 373,
     "radical": "臼",
     "name": "mortar",
     "meaning": "mortar (bowl for pounding)",
@@ -9838,8 +9827,8 @@
     "mnemonicHint": "Hollow pounding bowl (as in 旧, 舅, 鼠, 插, 陷, 稻)."
   },
   {
-    "id": "rad-375",
-    "order": 375,
+    "id": "rad-374",
+    "order": 374,
     "radical": "呙",
     "name": "wry mouth",
     "meaning": "twisted mouth",
@@ -9862,8 +9851,8 @@
     "mnemonicHint": "Simplified phonetic block in 锅, 过, 祸, 窝, 涡, 蜗!"
   },
   {
-    "id": "rad-376",
-    "order": 376,
+    "id": "rad-375",
+    "order": 375,
     "radical": "匋",
     "name": "pottery",
     "meaning": "earthenware; kiln",
@@ -9886,8 +9875,8 @@
     "mnemonicHint": "Component in 陶, 淘, 萄!"
   },
   {
-    "id": "rad-377",
-    "order": 377,
+    "id": "rad-376",
+    "order": 376,
     "radical": "肃",
     "name": "to pay respects",
     "meaning": "to pay respects; solemn, reverent",
@@ -9910,8 +9899,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-378",
-    "order": 378,
+    "id": "rad-377",
+    "order": 377,
     "radical": "叟",
     "name": "old man",
     "meaning": "elderly gentleman",
@@ -9932,6 +9921,29 @@
       "艘"
     ],
     "mnemonicHint": "Component in 搜, 瘦, 嫂, 艘!"
+  },
+  {
+    "id": "rad-378",
+    "order": 378,
+    "radical": "刃",
+    "name": "edged tool",
+    "meaning": "edged tool, cutlery, knife edge",
+    "pinyin": "rèn",
+    "pinyinNumbered": "ren4",
+    "strokes": 3,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "刃",
+    "variants": [],
+    "hskLevel": "5",
+    "hskLevelNum": 5,
+    "usedInCount": 3,
+    "exampleHanzi": [
+      "忍",
+      "涩",
+      "韧"
+    ],
+    "mnemonicHint": ""
   },
   {
     "id": "rad-379",
@@ -10005,28 +10017,75 @@
   {
     "id": "rad-382",
     "order": 382,
-    "radical": "刃",
-    "name": "edged tool",
-    "meaning": "edged tool, cutlery, knife edge",
-    "pinyin": "rèn",
-    "pinyinNumbered": "ren4",
-    "strokes": 3,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "刃",
+    "radical": "豸",
+    "name": "badger / beast",
+    "meaning": "legless insect; clawed beast",
+    "pinyin": "zhì",
+    "pinyinNumbered": "zhi4",
+    "strokes": 7,
+    "category": "kangxi",
+    "kangxiNumber": 153,
+    "canonicalRadical": "豸",
     "variants": [],
     "hskLevel": "5",
     "hskLevelNum": 5,
-    "usedInCount": 2,
+    "usedInCount": 3,
     "exampleHanzi": [
-      "忍",
-      "韧"
+      "貌",
+      "藐",
+      "豹"
     ],
-    "mnemonicHint": ""
+    "mnemonicHint": "Appears in 貌 (appearance), 豹 (leopard), 恳."
   },
   {
     "id": "rad-383",
     "order": 383,
+    "radical": "枼",
+    "name": "table",
+    "meaning": "table; flat pieces of wood; a slip, a leaf",
+    "pinyin": "yè",
+    "pinyinNumbered": "ye4",
+    "strokes": 9,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "枼",
+    "variants": [],
+    "hskLevel": "5",
+    "hskLevelNum": 5,
+    "usedInCount": 3,
+    "exampleHanzi": [
+      "蝶",
+      "碟",
+      "谍"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-384",
+    "order": 384,
+    "radical": "尉",
+    "name": "officer",
+    "meaning": "officer, military rank",
+    "pinyin": "wèi",
+    "pinyinNumbered": "wei4",
+    "strokes": 11,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "尉",
+    "variants": [],
+    "hskLevel": "5",
+    "hskLevelNum": 5,
+    "usedInCount": 3,
+    "exampleHanzi": [
+      "慰",
+      "熨",
+      "蔚"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-385",
+    "order": 385,
     "radical": "厷",
     "name": "forearm",
     "meaning": "upper arm",
@@ -10047,8 +10106,8 @@
     "mnemonicHint": "Component in 雄, 宏, 弘, 肱!"
   },
   {
-    "id": "rad-384",
-    "order": 384,
+    "id": "rad-386",
+    "order": 386,
     "radical": "㐱",
     "name": "bushy hair",
     "meaning": "bushy black hair; thick",
@@ -10069,8 +10128,8 @@
     "mnemonicHint": "Right side of 诊 (diagnose), 珍 (treasure), 趁 (take advantage of), 疹 (rash)."
   },
   {
-    "id": "rad-385",
-    "order": 385,
+    "id": "rad-387",
+    "order": 387,
     "radical": "戎",
     "name": "weapons / military",
     "meaning": "weapons; army",
@@ -10091,30 +10150,8 @@
     "mnemonicHint": "戈 + 十 — component in 绒, 贼!"
   },
   {
-    "id": "rad-386",
-    "order": 386,
-    "radical": "豸",
-    "name": "badger / beast",
-    "meaning": "legless insect; clawed beast",
-    "pinyin": "zhì",
-    "pinyinNumbered": "zhi4",
-    "strokes": 7,
-    "category": "kangxi",
-    "kangxiNumber": 153,
-    "canonicalRadical": "豸",
-    "variants": [],
-    "hskLevel": "5",
-    "hskLevelNum": 5,
-    "usedInCount": 2,
-    "exampleHanzi": [
-      "貌",
-      "豹"
-    ],
-    "mnemonicHint": "Appears in 貌 (appearance), 豹 (leopard), 恳."
-  },
-  {
-    "id": "rad-387",
-    "order": 387,
+    "id": "rad-388",
+    "order": 388,
     "radical": "齿",
     "name": "tooth",
     "meaning": "tooth; age",
@@ -10137,8 +10174,8 @@
     "mnemonicHint": "Simplified form of 齒 (龄)."
   },
   {
-    "id": "rad-388",
-    "order": 388,
+    "id": "rad-389",
+    "order": 389,
     "radical": "畀",
     "name": "to give",
     "meaning": "to give",
@@ -10159,8 +10196,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-389",
-    "order": 389,
+    "id": "rad-390",
+    "order": 390,
     "radical": "虎",
     "name": "tiger",
     "meaning": "tiger; brave, fierce; surname",
@@ -10181,8 +10218,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-390",
-    "order": 390,
+    "id": "rad-391",
+    "order": 391,
     "radical": "侯",
     "name": "marquis",
     "meaning": "marquis, lord; target in archery",
@@ -10203,8 +10240,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-391",
-    "order": 391,
+    "id": "rad-392",
+    "order": 392,
     "radical": "咠",
     "name": "to whisper",
     "meaning": "to whisper, to slander, to blame",
@@ -10225,8 +10262,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-392",
-    "order": 392,
+    "id": "rad-393",
+    "order": 393,
     "radical": "贲",
     "name": "to forge ahead",
     "meaning": "to forge ahead; energetic; surname",
@@ -10247,8 +10284,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-393",
-    "order": 393,
+    "id": "rad-394",
+    "order": 394,
     "radical": "酋",
     "name": "chief of tribe",
     "meaning": "chief of tribe, chieftain",
@@ -10269,8 +10306,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-394",
-    "order": 394,
+    "id": "rad-395",
+    "order": 395,
     "radical": "聂",
     "name": "to whisper",
     "meaning": "to whisper; surname",
@@ -10291,8 +10328,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-395",
-    "order": 395,
+    "id": "rad-396",
+    "order": 396,
     "radical": "啇",
     "name": "stalk",
     "meaning": "stalk, stem, root, foot, base",
@@ -10313,8 +10350,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-396",
-    "order": 396,
+    "id": "rad-397",
+    "order": 397,
     "radical": "堇",
     "name": "yellow loam",
     "meaning": "yellow loam; clay; season; few",
@@ -10335,8 +10372,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-397",
-    "order": 397,
+    "id": "rad-398",
+    "order": 398,
     "radical": "亇",
     "name": "(classifier used before a noun that",
     "meaning": "(classifier used before a noun that has no specific classifier); (bound form) individual",
@@ -10356,8 +10393,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-398",
-    "order": 398,
+    "id": "rad-399",
+    "order": 399,
     "radical": "亽",
     "name": "to gather",
     "meaning": "to gather; to collect; collected works",
@@ -10377,8 +10414,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-399",
-    "order": 399,
+    "id": "rad-400",
+    "order": 400,
     "radical": "攴",
     "name": "rap / tap",
     "meaning": "tap; strike lightly; action",
@@ -10400,8 +10437,8 @@
     "mnemonicHint": "Usually appears as 攵 on the right (放, 改, 教, 收, 故); distinguish from 文 (writing)."
   },
   {
-    "id": "rad-400",
-    "order": 400,
+    "id": "rad-401",
+    "order": 401,
     "radical": "史",
     "name": "history",
     "meaning": "history, chronicle, annals",
@@ -10421,8 +10458,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-401",
-    "order": 401,
+    "id": "rad-402",
+    "order": 402,
     "radical": "夗",
     "name": "to turn over when asleep",
     "meaning": "to turn over when asleep",
@@ -10442,8 +10479,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-402",
-    "order": 402,
+    "id": "rad-403",
+    "order": 403,
     "radical": "氿",
     "name": "spring",
     "meaning": "spring",
@@ -10463,8 +10500,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-403",
-    "order": 403,
+    "id": "rad-404",
+    "order": 404,
     "radical": "犮",
     "name": "to pull up",
     "meaning": "to pull up",
@@ -10484,8 +10521,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-404",
-    "order": 404,
+    "id": "rad-405",
+    "order": 405,
     "radical": "甶",
     "name": "ghost head",
     "meaning": "mask / ghost head",
@@ -10505,8 +10542,8 @@
     "mnemonicHint": "Top of 鬼 (ghost) and 畏 (fear)."
   },
   {
-    "id": "rad-405",
-    "order": 405,
+    "id": "rad-406",
+    "order": 406,
     "radical": "竹",
     "name": "bamboo",
     "meaning": "bamboo; flute; document",
@@ -10528,8 +10565,8 @@
     "mnemonicHint": "Compresses to ⺮ on top of characters (笑, 笔, 第, 等, 算, 篮, 管)."
   },
   {
-    "id": "rad-406",
-    "order": 406,
+    "id": "rad-407",
+    "order": 407,
     "radical": "囟",
     "name": "top of the head",
     "meaning": "top of the head; skull",
@@ -10549,8 +10586,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-407",
-    "order": 407,
+    "id": "rad-408",
+    "order": 408,
     "radical": "皃",
     "name": "countenance",
     "meaning": "countenance, appearance",
@@ -10570,8 +10607,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-408",
-    "order": 408,
+    "id": "rad-409",
+    "order": 409,
     "radical": "闰",
     "name": "intercalary",
     "meaning": "intercalary; extra, surplus",
@@ -10591,8 +10628,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-409",
-    "order": 409,
+    "id": "rad-410",
+    "order": 410,
     "radical": "㝵",
     "name": "to obtain",
     "meaning": "to obtain, to get, to acquire; ancient form of 得",
@@ -10612,8 +10649,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-410",
-    "order": 410,
+    "id": "rad-411",
+    "order": 411,
     "radical": "佰",
     "name": "hundred",
     "meaning": "hundred",
@@ -10633,8 +10670,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-411",
-    "order": 411,
+    "id": "rad-412",
+    "order": 412,
     "radical": "玨",
     "name": "twin jades",
     "meaning": "two pieces of jade joined together",
@@ -10654,8 +10691,8 @@
     "mnemonicHint": "Two 王/玉 (jade) side by side — appears in 班 (class/rank) and 斑 (spot/stripe)."
   },
   {
-    "id": "rad-412",
-    "order": 412,
+    "id": "rad-413",
+    "order": 413,
     "radical": "匍",
     "name": "to crawl",
     "meaning": "to crawl; to lie prostrate",
@@ -10675,8 +10712,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-413",
-    "order": 413,
+    "id": "rad-414",
+    "order": 414,
     "radical": "臿",
     "name": "to separate the grain from the husk",
     "meaning": "to separate the grain from the husk",
@@ -10692,27 +10729,6 @@
     "usedInCount": 1,
     "exampleHanzi": [
       "插"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-414",
-    "order": 414,
-    "radical": "苟",
-    "name": "careless",
-    "meaning": "careless, frivolous, illicit; but, if only",
-    "pinyin": "gǒu",
-    "pinyinNumbered": "gou3",
-    "strokes": 9,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "苟",
-    "variants": [],
-    "hskLevel": "5",
-    "hskLevelNum": 5,
-    "usedInCount": 1,
-    "exampleHanzi": [
-      "敬"
     ],
     "mnemonicHint": ""
   },
@@ -10761,27 +10777,6 @@
   {
     "id": "rad-417",
     "order": 417,
-    "radical": "尉",
-    "name": "officer",
-    "meaning": "officer, military rank",
-    "pinyin": "wèi",
-    "pinyinNumbered": "wei4",
-    "strokes": 11,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "尉",
-    "variants": [],
-    "hskLevel": "5",
-    "hskLevelNum": 5,
-    "usedInCount": 1,
-    "exampleHanzi": [
-      "慰"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-418",
-    "order": 418,
     "radical": "屚",
     "name": "leak",
     "meaning": "rain under a roof",
@@ -10801,8 +10796,8 @@
     "mnemonicHint": "尸 + 雨 — right side of 漏 (leak)."
   },
   {
-    "id": "rad-419",
-    "order": 419,
+    "id": "rad-418",
+    "order": 418,
     "radical": "鼓",
     "name": "drum",
     "meaning": "drum; beat; rouse",
@@ -10822,8 +10817,8 @@
     "mnemonicHint": "Drum on a stand struck by a hand."
   },
   {
-    "id": "rad-420",
-    "order": 420,
+    "id": "rad-419",
+    "order": 419,
     "radical": "鼠",
     "name": "rat",
     "meaning": "rat; mouse; rodent",
@@ -10843,8 +10838,8 @@
     "mnemonicHint": "Rodent with teeth and tail (as in 窜)."
   },
   {
-    "id": "rad-421",
-    "order": 421,
+    "id": "rad-420",
+    "order": 420,
     "radical": "鼻",
     "name": "nose",
     "meaning": "nose; snout",
@@ -10862,6 +10857,27 @@
       "鼻"
     ],
     "mnemonicHint": "自 (nose) + 畀."
+  },
+  {
+    "id": "rad-421",
+    "order": 421,
+    "radical": "疐",
+    "name": "to fall",
+    "meaning": "to fall, to stumble, to falter; hindered",
+    "pinyin": "zhì",
+    "pinyinNumbered": "zhi4",
+    "strokes": 14,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "疐",
+    "variants": [],
+    "hskLevel": "5",
+    "hskLevelNum": 5,
+    "usedInCount": 1,
+    "exampleHanzi": [
+      "嚏"
+    ],
+    "mnemonicHint": ""
   },
   {
     "id": "rad-422",
@@ -11084,6 +11100,29 @@
   {
     "id": "rad-431",
     "order": 431,
+    "radical": "荅",
+    "name": "to answer",
+    "meaning": "to answer; small bean; thick, heavy",
+    "pinyin": "dā",
+    "pinyinNumbered": "da1",
+    "strokes": 10,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "荅",
+    "variants": [],
+    "hskLevel": "6",
+    "hskLevelNum": 6,
+    "usedInCount": 3,
+    "exampleHanzi": [
+      "搭",
+      "塔",
+      "瘩"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-432",
+    "order": 432,
     "radical": "巿",
     "name": "to revolve",
     "meaning": "to revolve, to turn, to make a circuit",
@@ -11104,8 +11143,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-432",
-    "order": 432,
+    "id": "rad-433",
+    "order": 433,
     "radical": "忝",
     "name": "shame",
     "meaning": "shame, disgrace; self-depreciation",
@@ -11126,8 +11165,30 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-433",
-    "order": 433,
+    "id": "rad-434",
+    "order": 434,
+    "radical": "陏",
+    "name": "to accompany",
+    "meaning": "to accompany, to follow; to listen to; to submit to",
+    "pinyin": "duò",
+    "pinyinNumbered": "Sui2",
+    "strokes": 8,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "陏",
+    "variants": [],
+    "hskLevel": "6",
+    "hskLevelNum": 6,
+    "usedInCount": 2,
+    "exampleHanzi": [
+      "椭",
+      "堕"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-435",
+    "order": 435,
     "radical": "剌",
     "name": "to slash",
     "meaning": "to slash, to cut in two; to contradict",
@@ -11148,8 +11209,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-434",
-    "order": 434,
+    "id": "rad-436",
+    "order": 436,
     "radical": "敖",
     "name": "ramble / proud",
     "meaning": "roam; proud",
@@ -11170,30 +11231,8 @@
     "mnemonicHint": "Phonetic block in 傲, 熬, 邀, 遨!"
   },
   {
-    "id": "rad-435",
-    "order": 435,
-    "radical": "荅",
-    "name": "to answer",
-    "meaning": "to answer; small bean; thick, heavy",
-    "pinyin": "dā",
-    "pinyinNumbered": "da1",
-    "strokes": 10,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "荅",
-    "variants": [],
-    "hskLevel": "6",
-    "hskLevelNum": 6,
-    "usedInCount": 2,
-    "exampleHanzi": [
-      "搭",
-      "塔"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-436",
-    "order": 436,
+    "id": "rad-437",
+    "order": 437,
     "radical": "翟",
     "name": "long-tailed pheasant",
     "meaning": "long-tailed pheasant; plume; surname",
@@ -11214,8 +11253,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-437",
-    "order": 437,
+    "id": "rad-438",
+    "order": 438,
     "radical": "爿",
     "name": "split wood",
     "meaning": "half of a tree trunk; bed frame",
@@ -11237,8 +11276,8 @@
     "mnemonicHint": "Simplified left form is 丬 (as in 壮, 状, 装, 将, 墙). Mirror image of 片."
   },
   {
-    "id": "rad-438",
-    "order": 438,
+    "id": "rad-439",
+    "order": 439,
     "radical": "刅",
     "name": "to create",
     "meaning": "to create, to make, to invent",
@@ -11258,8 +11297,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-439",
-    "order": 439,
+    "id": "rad-440",
+    "order": 440,
     "radical": "戌",
     "name": "11th terrestrial branch",
     "meaning": "11th terrestrial branch",
@@ -11279,8 +11318,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-440",
-    "order": 440,
+    "id": "rad-441",
+    "order": 441,
     "radical": "穵",
     "name": "a deep hollow",
     "meaning": "a deep hollow; to dig out, to gouge",
@@ -11300,8 +11339,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-441",
-    "order": 441,
+    "id": "rad-442",
+    "order": 442,
     "radical": "麦",
     "name": "wheat",
     "meaning": "wheat; grain",
@@ -11323,8 +11362,8 @@
     "mnemonicHint": "Simplified form of 麥."
   },
   {
-    "id": "rad-442",
-    "order": 442,
+    "id": "rad-443",
+    "order": 443,
     "radical": "妟",
     "name": "banquet",
     "meaning": "banquet, feast; to entertain",
@@ -11344,8 +11383,29 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-443",
-    "order": 443,
+    "id": "rad-444",
+    "order": 444,
+    "radical": "歨",
+    "name": "step (archaic)",
+    "meaning": "step; pace",
+    "pinyin": "bù",
+    "pinyinNumbered": "bu4",
+    "strokes": 7,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "歨",
+    "variants": [],
+    "hskLevel": "6",
+    "hskLevelNum": 6,
+    "usedInCount": 1,
+    "exampleHanzi": [
+      "徙"
+    ],
+    "mnemonicHint": "Old variant of 步 (step), appearing in 徙 (migrate)."
+  },
+  {
+    "id": "rad-445",
+    "order": 445,
     "radical": "洰",
     "name": "ditch",
     "meaning": "ditch, gutter; canal, channel",
@@ -11365,8 +11425,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-444",
-    "order": 444,
+    "id": "rad-446",
+    "order": 446,
     "radical": "甹",
     "name": "chivalrous knight",
     "meaning": "chivalrous knight",
@@ -11386,8 +11446,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-445",
-    "order": 445,
+    "id": "rad-447",
+    "order": 447,
     "radical": "肙",
     "name": "a small worm",
     "meaning": "a small worm; to twist; to surround; empty",
@@ -11407,8 +11467,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-446",
-    "order": 446,
+    "id": "rad-448",
+    "order": 448,
     "radical": "囷",
     "name": "a round bin for storing grain",
     "meaning": "a round bin for storing grain",
@@ -11428,8 +11488,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-447",
-    "order": 447,
+    "id": "rad-449",
+    "order": 449,
     "radical": "沓",
     "name": "connected",
     "meaning": "connected, joined; repeated",
@@ -11449,8 +11509,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-448",
-    "order": 448,
+    "id": "rad-450",
+    "order": 450,
     "radical": "彖",
     "name": "hog",
     "meaning": "hog, hedgehog, porcupine",
@@ -11470,8 +11530,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-449",
-    "order": 449,
+    "id": "rad-451",
+    "order": 451,
     "radical": "冡",
     "name": "(literary) sincere",
     "meaning": "(literary) sincere; honest; genuine",
@@ -11491,8 +11551,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-450",
-    "order": 450,
+    "id": "rad-452",
+    "order": 452,
     "radical": "彗",
     "name": "comet",
     "meaning": "comet; broomstick",
@@ -11512,8 +11572,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-451",
-    "order": 451,
+    "id": "rad-453",
+    "order": 453,
     "radical": "臧",
     "name": "good",
     "meaning": "good, right; generous; to command",
@@ -11533,8 +11593,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-452",
-    "order": 452,
+    "id": "rad-454",
+    "order": 454,
     "radical": "襄",
     "name": "assist / lift",
     "meaning": "help; accomplish; lift",
@@ -11558,8 +11618,8 @@
     "mnemonicHint": "Phonetic block in 壤, 嚷, 镶, 酿, 囊, 让!"
   },
   {
-    "id": "rad-453",
-    "order": 453,
+    "id": "rad-455",
+    "order": 455,
     "radical": "敝",
     "name": "worn out / humble",
     "meaning": "ragged; worn; my humble",
@@ -11582,8 +11642,8 @@
     "mnemonicHint": "Phonetic block in 币, 蔽, 弊, 憋, 瞥, 撇!"
   },
   {
-    "id": "rad-454",
-    "order": 454,
+    "id": "rad-456",
+    "order": 456,
     "radical": "电",
     "name": "electricity",
     "meaning": "electricity; electric; lightning",
@@ -11605,8 +11665,31 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-455",
-    "order": 455,
+    "id": "rad-457",
+    "order": 457,
+    "radical": "匡",
+    "name": "to correct",
+    "meaning": "to correct, to revise; to restore",
+    "pinyin": "kuāng",
+    "pinyinNumbered": "kuang1",
+    "strokes": 6,
+    "category": "component",
+    "kangxiNumber": null,
+    "canonicalRadical": "匡",
+    "variants": [],
+    "hskLevel": "7-9",
+    "hskLevelNum": 7,
+    "usedInCount": 3,
+    "exampleHanzi": [
+      "框",
+      "筐",
+      "眶"
+    ],
+    "mnemonicHint": ""
+  },
+  {
+    "id": "rad-458",
+    "order": 458,
     "radical": "夌",
     "name": "linger / transcend",
     "meaning": "dawdle; transcend",
@@ -11628,8 +11711,8 @@
     "mnemonicHint": "Phonetic block in 凌, 陵, 菱, 棱!"
   },
   {
-    "id": "rad-456",
-    "order": 456,
+    "id": "rad-459",
+    "order": 459,
     "radical": "刁",
     "name": "tricky",
     "meaning": "tricky, sly, crafty, cunning",
@@ -11650,8 +11733,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-457",
-    "order": 457,
+    "id": "rad-460",
+    "order": 460,
     "radical": "巛",
     "name": "river (curved)",
     "meaning": "flowing river; waves",
@@ -11674,8 +11757,8 @@
     "mnemonicHint": "Curved variant of 川 (灾, 巢, 巡)."
   },
   {
-    "id": "rad-458",
-    "order": 458,
+    "id": "rad-461",
+    "order": 461,
     "radical": "丐",
     "name": "beggar",
     "meaning": "beggar; to beg; to give",
@@ -11696,8 +11779,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-459",
-    "order": 459,
+    "id": "rad-462",
+    "order": 462,
     "radical": "冘",
     "name": "to move on",
     "meaning": "to move on; doubtful",
@@ -11718,8 +11801,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-460",
-    "order": 460,
+    "id": "rad-463",
+    "order": 463,
     "radical": "尹",
     "name": "to govern",
     "meaning": "to govern, to oversee; director",
@@ -11740,30 +11823,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-461",
-    "order": 461,
-    "radical": "匡",
-    "name": "to correct",
-    "meaning": "to correct, to revise; to restore",
-    "pinyin": "kuāng",
-    "pinyinNumbered": "kuang1",
-    "strokes": 6,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "匡",
-    "variants": [],
-    "hskLevel": "7-9",
-    "hskLevelNum": 7,
-    "usedInCount": 2,
-    "exampleHanzi": [
-      "框",
-      "筐"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-462",
-    "order": 462,
+    "id": "rad-464",
+    "order": 464,
     "radical": "叒",
     "name": "obedient",
     "meaning": "obedient; united",
@@ -11784,8 +11845,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-463",
-    "order": 463,
+    "id": "rad-465",
+    "order": 465,
     "radical": "赤",
     "name": "red",
     "meaning": "crimson; red; bare",
@@ -11806,8 +11867,8 @@
     "mnemonicHint": "Appears in 赫 (prominent), 赦 (pardon)."
   },
   {
-    "id": "rad-464",
-    "order": 464,
+    "id": "rad-466",
+    "order": 466,
     "radical": "亨",
     "name": "prospering",
     "meaning": "prospering, going smoothly",
@@ -11828,8 +11889,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-465",
-    "order": 465,
+    "id": "rad-467",
+    "order": 467,
     "radical": "孛",
     "name": "comet",
     "meaning": "comet",
@@ -11850,8 +11911,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-466",
-    "order": 466,
+    "id": "rad-468",
+    "order": 468,
     "radical": "黾",
     "name": "frog",
     "meaning": "frog; strive",
@@ -11874,8 +11935,8 @@
     "mnemonicHint": "Simplified form of 黽 (绳, 蝇)."
   },
   {
-    "id": "rad-467",
-    "order": 467,
+    "id": "rad-469",
+    "order": 469,
     "radical": "匊",
     "name": "handful",
     "meaning": "handful",
@@ -11896,8 +11957,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-468",
-    "order": 468,
+    "id": "rad-470",
+    "order": 470,
     "radical": "厓",
     "name": "precipice",
     "meaning": "precipice; river bank, shore; surname",
@@ -11918,8 +11979,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-469",
-    "order": 469,
+    "id": "rad-471",
+    "order": 471,
     "radical": "奄",
     "name": "to remain",
     "meaning": "to remain, to tarry; feeble",
@@ -11940,8 +12001,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-470",
-    "order": 470,
+    "id": "rad-472",
+    "order": 472,
     "radical": "昚",
     "name": "cautious sun",
     "meaning": "top of 慎/镇",
@@ -11962,30 +12023,8 @@
     "mnemonicHint": "Historical component in 慎 (cautious)."
   },
   {
-    "id": "rad-471",
-    "order": 471,
-    "radical": "枼",
-    "name": "table",
-    "meaning": "table; flat pieces of wood; a slip, a leaf",
-    "pinyin": "yè",
-    "pinyinNumbered": "ye4",
-    "strokes": 9,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "枼",
-    "variants": [],
-    "hskLevel": "7-9",
-    "hskLevelNum": 7,
-    "usedInCount": 2,
-    "exampleHanzi": [
-      "碟",
-      "谍"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-472",
-    "order": 472,
+    "id": "rad-473",
+    "order": 473,
     "radical": "倠",
     "name": "urge / push",
     "meaning": "urge; person + bird",
@@ -12006,8 +12045,8 @@
     "mnemonicHint": "亻 + 隹 — component in 催, 摧!"
   },
   {
-    "id": "rad-473",
-    "order": 473,
+    "id": "rad-474",
+    "order": 474,
     "radical": "崔",
     "name": "high",
     "meaning": "high, lofty, towering; surname",
@@ -12028,8 +12067,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-474",
-    "order": 474,
+    "id": "rad-475",
+    "order": 475,
     "radical": "桼",
     "name": "the varnish tree",
     "meaning": "the varnish tree; varnish, lacquer; paint",
@@ -12050,8 +12089,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-475",
-    "order": 475,
+    "id": "rad-476",
+    "order": 476,
     "radical": "翏",
     "name": "the sound of the wind",
     "meaning": "the sound of the wind; to soar",
@@ -12072,8 +12111,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-476",
-    "order": 476,
+    "id": "rad-477",
+    "order": 477,
     "radical": "黍",
     "name": "millet",
     "meaning": "glutinous millet",
@@ -12094,8 +12133,8 @@
     "mnemonicHint": "Sticky grain (as in 黎, 黏)."
   },
   {
-    "id": "rad-477",
-    "order": 477,
+    "id": "rad-478",
+    "order": 478,
     "radical": "尞",
     "name": "fuel used for sacrifices",
     "meaning": "fuel used for sacrifices",
@@ -12116,8 +12155,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-478",
-    "order": 478,
+    "id": "rad-479",
+    "order": 479,
     "radical": "復",
     "name": "again",
     "meaning": "again, repeatedly; copy, duplicate; to restore, to return",
@@ -12138,8 +12177,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-479",
-    "order": 479,
+    "id": "rad-480",
+    "order": 480,
     "radical": "亶",
     "name": "real",
     "meaning": "real, sincere, true; truth",
@@ -12160,8 +12199,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-480",
-    "order": 480,
+    "id": "rad-481",
+    "order": 481,
     "radical": "畺",
     "name": "boundary",
     "meaning": "boundary, border",
@@ -12182,8 +12221,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-481",
-    "order": 481,
+    "id": "rad-482",
+    "order": 482,
     "radical": "詹",
     "name": "talkative",
     "meaning": "talkative, verbose; surname",
@@ -12204,8 +12243,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-482",
-    "order": 482,
+    "id": "rad-483",
+    "order": 483,
     "radical": "雚",
     "name": "heron / crane",
     "meaning": "heron; stork",
@@ -12226,8 +12265,8 @@
     "mnemonicHint": "Component in 灌, 罐, 鹤, 欢, 观, 劝, 权!"
   },
   {
-    "id": "rad-483",
-    "order": 483,
+    "id": "rad-484",
+    "order": 484,
     "radical": "卄",
     "name": "twenty",
     "meaning": "twenty, twentieth",
@@ -12247,8 +12286,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-484",
-    "order": 484,
+    "id": "rad-485",
+    "order": 485,
     "radical": "丕",
     "name": "great",
     "meaning": "great, grand, glorious, distinguished",
@@ -12268,8 +12307,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-485",
-    "order": 485,
+    "id": "rad-486",
+    "order": 486,
     "radical": "凸",
     "name": "to protrude",
     "meaning": "to protrude, to bulge out; convex",
@@ -12289,8 +12328,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-486",
-    "order": 486,
+    "id": "rad-487",
+    "order": 487,
     "radical": "凹",
     "name": "concave",
     "meaning": "concave, hollow; depressed; pass, valley",
@@ -12310,8 +12349,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-487",
-    "order": 487,
+    "id": "rad-488",
+    "order": 488,
     "radical": "匝",
     "name": "full circle",
     "meaning": "full circle; to encircle",
@@ -12331,8 +12370,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-488",
-    "order": 488,
+    "id": "rad-489",
+    "order": 489,
     "radical": "夃",
     "name": "step back",
     "meaning": "foot turning back",
@@ -12352,8 +12391,8 @@
     "mnemonicHint": "Component in 复, 腹, 覆."
   },
   {
-    "id": "rad-489",
-    "order": 489,
+    "id": "rad-490",
+    "order": 490,
     "radical": "㐆",
     "name": "turn back",
     "meaning": "body turning around",
@@ -12373,8 +12412,8 @@
     "mnemonicHint": "Left side of 殷 (rich/abundant)."
   },
   {
-    "id": "rad-490",
-    "order": 490,
+    "id": "rad-491",
+    "order": 491,
     "radical": "丞",
     "name": "to aid",
     "meaning": "to aid, to assist, to rescue",
@@ -12394,8 +12433,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-491",
-    "order": 491,
+    "id": "rad-492",
+    "order": 492,
     "radical": "厽",
     "name": "piled earth",
     "meaning": "piled wall of earth",
@@ -12415,8 +12454,8 @@
     "mnemonicHint": "Three 厶 stacked — component in 累, 垒."
   },
   {
-    "id": "rad-492",
-    "order": 492,
+    "id": "rad-493",
+    "order": 493,
     "radical": "尗",
     "name": "younger brother",
     "meaning": "younger brother; father's younger brother",
@@ -12436,8 +12475,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-493",
-    "order": 493,
+    "id": "rad-494",
+    "order": 494,
     "radical": "屰",
     "name": "disobedient",
     "meaning": "disobedient",
@@ -12457,8 +12496,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-494",
-    "order": 494,
+    "id": "rad-495",
+    "order": 495,
     "radical": "戍",
     "name": "to garrison",
     "meaning": "to garrison, to defend the border",
@@ -12478,8 +12517,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-495",
-    "order": 495,
+    "id": "rad-496",
+    "order": 496,
     "radical": "曳",
     "name": "drag / pull",
     "meaning": "drag; trail; pull",
@@ -12499,8 +12538,8 @@
     "mnemonicHint": "Component in 拽 (drag), 泄 (leak)."
   },
   {
-    "id": "rad-496",
-    "order": 496,
+    "id": "rad-497",
+    "order": 497,
     "radical": "汒",
     "name": "vast water",
     "meaning": "氵 + 亡",
@@ -12520,8 +12559,8 @@
     "mnemonicHint": "Component in 茫 (vast/boundless)."
   },
   {
-    "id": "rad-497",
-    "order": 497,
+    "id": "rad-498",
+    "order": 498,
     "radical": "肋",
     "name": "ribs",
     "meaning": "ribs; chest",
@@ -12541,8 +12580,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-498",
-    "order": 498,
+    "id": "rad-499",
+    "order": 499,
     "radical": "卤",
     "name": "salt",
     "meaning": "salt; brine",
@@ -12564,8 +12603,8 @@
     "mnemonicHint": "Simplified form of 鹵 (咸, 碱)."
   },
   {
-    "id": "rad-499",
-    "order": 499,
+    "id": "rad-500",
+    "order": 500,
     "radical": "龟",
     "name": "turtle",
     "meaning": "turtle; tortoise",
@@ -12587,8 +12626,8 @@
     "mnemonicHint": "Simplified form of 龜."
   },
   {
-    "id": "rad-500",
-    "order": 500,
+    "id": "rad-501",
+    "order": 501,
     "radical": "冝",
     "name": "suitable",
     "meaning": "suitable, right, proper",
@@ -12608,8 +12647,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-501",
-    "order": 501,
+    "id": "rad-502",
+    "order": 502,
     "radical": "圼",
     "name": "slime",
     "meaning": "slime, black mud",
@@ -12629,8 +12668,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-502",
-    "order": 502,
+    "id": "rad-503",
+    "order": 503,
     "radical": "巸",
     "name": "chin / nourish",
     "meaning": "chin; cheek; nourish",
@@ -12650,8 +12689,8 @@
     "mnemonicHint": "Left side of 熙, 颐."
   },
   {
-    "id": "rad-503",
-    "order": 503,
+    "id": "rad-504",
+    "order": 504,
     "radical": "旲",
     "name": "daylight",
     "meaning": "daylight, sunlight",
@@ -12671,8 +12710,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-504",
-    "order": 504,
+    "id": "rad-505",
+    "order": 505,
     "radical": "叕",
     "name": "to connect",
     "meaning": "to connect",
@@ -12692,8 +12731,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-505",
-    "order": 505,
+    "id": "rad-506",
+    "order": 506,
     "radical": "坴",
     "name": "a clod of earth",
     "meaning": "a clod of earth; land",
@@ -12713,8 +12752,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-506",
-    "order": 506,
+    "id": "rad-507",
+    "order": 507,
     "radical": "泙",
     "name": "to roar",
     "meaning": "to roar",
@@ -12734,8 +12773,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-507",
-    "order": 507,
+    "id": "rad-508",
+    "order": 508,
     "radical": "疌",
     "name": "nimble",
     "meaning": "nimble, quick",
@@ -12751,27 +12790,6 @@
     "usedInCount": 1,
     "exampleHanzi": [
       "捷"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-508",
-    "order": 508,
-    "radical": "肴",
-    "name": "cooked or prepared meat",
-    "meaning": "cooked or prepared meat",
-    "pinyin": "yáo",
-    "pinyinNumbered": "yao2",
-    "strokes": 8,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "肴",
-    "variants": [],
-    "hskLevel": "7-9",
-    "hskLevelNum": 7,
-    "usedInCount": 1,
-    "exampleHanzi": [
-      "淆"
     ],
     "mnemonicHint": ""
   },
@@ -12799,27 +12817,6 @@
   {
     "id": "rad-510",
     "order": 510,
-    "radical": "陏",
-    "name": "to accompany",
-    "meaning": "to accompany, to follow; to listen to; to submit to",
-    "pinyin": "duò",
-    "pinyinNumbered": "Sui2",
-    "strokes": 8,
-    "category": "component",
-    "kangxiNumber": null,
-    "canonicalRadical": "陏",
-    "variants": [],
-    "hskLevel": "7-9",
-    "hskLevelNum": 7,
-    "usedInCount": 1,
-    "exampleHanzi": [
-      "堕"
-    ],
-    "mnemonicHint": ""
-  },
-  {
-    "id": "rad-511",
-    "order": 511,
     "radical": "頁",
     "name": "page / head",
     "meaning": "head; leaf; page",
@@ -12841,8 +12838,8 @@
     "mnemonicHint": "Simplified 页 — historically a human head (题, 颜, 顾, 顺, 领, 顶, 颗, 顿, 预, 烦)."
   },
   {
-    "id": "rad-512",
-    "order": 512,
+    "id": "rad-511",
+    "order": 511,
     "radical": "咢",
     "name": "onomatopoetic",
     "meaning": "onomatopoetic, a drumming sound",
@@ -12862,8 +12859,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-513",
-    "order": 513,
+    "id": "rad-512",
+    "order": 512,
     "radical": "怱",
     "name": "hastily",
     "meaning": "hastily, hurriedly, in a rush",
@@ -12883,8 +12880,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-514",
-    "order": 514,
+    "id": "rad-513",
+    "order": 513,
     "radical": "珀",
     "name": "amber",
     "meaning": "amber",
@@ -12904,8 +12901,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-515",
-    "order": 515,
+    "id": "rad-514",
+    "order": 514,
     "radical": "眇",
     "name": "blind in one eye",
     "meaning": "blind in one eye; subtle, minute, minuscule",
@@ -12925,8 +12922,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-516",
-    "order": 516,
+    "id": "rad-515",
+    "order": 515,
     "radical": "耶",
     "name": "used in transliterations",
     "meaning": "used in transliterations",
@@ -12946,8 +12943,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-517",
-    "order": 517,
+    "id": "rad-516",
+    "order": 516,
     "radical": "胥",
     "name": "all",
     "meaning": "all, together, mutually",
@@ -12967,8 +12964,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-518",
-    "order": 518,
+    "id": "rad-517",
+    "order": 517,
     "radical": "贰",
     "name": "two (bankers' anti-fraud numeral)",
     "meaning": "two (bankers' anti-fraud numeral)",
@@ -12988,8 +12985,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-519",
-    "order": 519,
+    "id": "rad-518",
+    "order": 518,
     "radical": "髟",
     "name": "long hair",
     "meaning": "long hair; mane",
@@ -13009,8 +13006,8 @@
     "mnemonicHint": "Top of hair/beard characters (胡/髦/松/鬓)."
   },
   {
-    "id": "rad-520",
-    "order": 520,
+    "id": "rad-519",
+    "order": 519,
     "radical": "㢆",
     "name": "store",
     "meaning": "store, shop, living space",
@@ -13030,8 +13027,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-521",
-    "order": 521,
+    "id": "rad-520",
+    "order": 520,
     "radical": "丵",
     "name": "thick (grass)",
     "meaning": "thick (grass)",
@@ -13051,8 +13048,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-522",
-    "order": 522,
+    "id": "rad-521",
+    "order": 521,
     "radical": "奚",
     "name": "where",
     "meaning": "where, what, why, how",
@@ -13072,8 +13069,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-523",
-    "order": 523,
+    "id": "rad-522",
+    "order": 522,
     "radical": "朕",
     "name": "the royal \"we\"",
     "meaning": "the royal \"we\", for imperial use",
@@ -13093,8 +13090,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-524",
-    "order": 524,
+    "id": "rad-523",
+    "order": 523,
     "radical": "烝",
     "name": "to rise",
     "meaning": "to rise; steam; many, numerous",
@@ -13114,8 +13111,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-525",
-    "order": 525,
+    "id": "rad-524",
+    "order": 524,
     "radical": "盍",
     "name": "what? why not?",
     "meaning": "what? why not?",
@@ -13135,8 +13132,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-526",
-    "order": 526,
+    "id": "rad-525",
+    "order": 525,
     "radical": "祘",
     "name": "to calculate",
     "meaning": "to calculate",
@@ -13156,8 +13153,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-527",
-    "order": 527,
+    "id": "rad-526",
+    "order": 526,
     "radical": "耆",
     "name": "man of sixty",
     "meaning": "man of sixty; aged, old",
@@ -13177,8 +13174,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-528",
-    "order": 528,
+    "id": "rad-527",
+    "order": 527,
     "radical": "舁",
     "name": "to lift",
     "meaning": "to lift, to raise, to carry on one's shoulder",
@@ -13198,8 +13195,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-529",
-    "order": 529,
+    "id": "rad-528",
+    "order": 528,
     "radical": "蚤",
     "name": "flea",
     "meaning": "flea; louse",
@@ -13219,8 +13216,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-530",
-    "order": 530,
+    "id": "rad-529",
+    "order": 529,
     "radical": "隺",
     "name": "flying high",
     "meaning": "flying high; ambition",
@@ -13240,8 +13237,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-531",
-    "order": 531,
+    "id": "rad-530",
+    "order": 530,
     "radical": "隽",
     "name": "superior",
     "meaning": "superior, outstanding, talented",
@@ -13261,8 +13258,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-532",
-    "order": 532,
+    "id": "rad-531",
+    "order": 531,
     "radical": "鹿",
     "name": "deer",
     "meaning": "deer; stag",
@@ -13282,8 +13279,8 @@
     "mnemonicHint": "Marks deer and grace (丽, 麓, 麟, 尘)."
   },
   {
-    "id": "rad-533",
-    "order": 533,
+    "id": "rad-532",
+    "order": 532,
     "radical": "㣎",
     "name": "fine",
     "meaning": "fine, delicate",
@@ -13303,8 +13300,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-534",
-    "order": 534,
+    "id": "rad-533",
+    "order": 533,
     "radical": "啚",
     "name": "mean",
     "meaning": "mean, low",
@@ -13324,8 +13321,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-535",
-    "order": 535,
+    "id": "rad-534",
+    "order": 534,
     "radical": "庶",
     "name": "numerous",
     "meaning": "numerous, various; multitude",
@@ -13345,8 +13342,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-536",
-    "order": 536,
+    "id": "rad-535",
+    "order": 535,
     "radical": "旉",
     "name": "to announce",
     "meaning": "to announce, to state",
@@ -13366,8 +13363,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-537",
-    "order": 537,
+    "id": "rad-536",
+    "order": 536,
     "radical": "欶",
     "name": "to suck",
     "meaning": "to suck, to drink",
@@ -13387,8 +13384,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-538",
-    "order": 538,
+    "id": "rad-537",
+    "order": 537,
     "radical": "殸",
     "name": "stone chimes",
     "meaning": "stone chimes",
@@ -13408,8 +13405,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-539",
-    "order": 539,
+    "id": "rad-538",
+    "order": 538,
     "radical": "羕",
     "name": "river",
     "meaning": "river, flowing water",
@@ -13429,8 +13426,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-540",
-    "order": 540,
+    "id": "rad-539",
+    "order": 539,
     "radical": "谒",
     "name": "to visit",
     "meaning": "to visit, to pay respects",
@@ -13450,8 +13447,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-541",
-    "order": 541,
+    "id": "rad-540",
+    "order": 540,
     "radical": "豙",
     "name": "fierce boar",
     "meaning": "bristling boar; resolute",
@@ -13471,8 +13468,8 @@
     "mnemonicHint": "Left side of 毅 (perseverance)."
   },
   {
-    "id": "rad-542",
-    "order": 542,
+    "id": "rad-541",
+    "order": 541,
     "radical": "嵒",
     "name": "cliff",
     "meaning": "cliff, rocks, mountain",
@@ -13492,8 +13489,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-543",
-    "order": 543,
+    "id": "rad-542",
+    "order": 542,
     "radical": "巽",
     "name": "mild",
     "meaning": "mild, modest, obedient; southeast; 5th of the 8 trigrams",
@@ -13513,8 +13510,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-544",
-    "order": 544,
+    "id": "rad-543",
+    "order": 543,
     "radical": "彭",
     "name": "name of an ancient country",
     "meaning": "name of an ancient country; surname",
@@ -13534,8 +13531,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-545",
-    "order": 545,
+    "id": "rad-544",
+    "order": 544,
     "radical": "毳",
     "name": "fine hair or fur on animals",
     "meaning": "fine hair or fur on animals",
@@ -13555,8 +13552,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-546",
-    "order": 546,
+    "id": "rad-545",
+    "order": 545,
     "radical": "猋",
     "name": "wind",
     "meaning": "wind, storm, gale; a dog running",
@@ -13576,8 +13573,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-547",
-    "order": 547,
+    "id": "rad-546",
+    "order": 546,
     "radical": "矞",
     "name": "to bore with an awl",
     "meaning": "to bore with an awl; bright, charming",
@@ -13597,8 +13594,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-548",
-    "order": 548,
+    "id": "rad-547",
+    "order": 547,
     "radical": "缊",
     "name": "tangled hemp",
     "meaning": "tangled hemp, raveled silk; vague, confused",
@@ -13618,8 +13615,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-549",
-    "order": 549,
+    "id": "rad-548",
+    "order": 548,
     "radical": "舜",
     "name": "legendary ruler",
     "meaning": "legendary ruler",
@@ -13639,8 +13636,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-550",
-    "order": 550,
+    "id": "rad-549",
+    "order": 549,
     "radical": "覃",
     "name": "to reach",
     "meaning": "to reach, to spread to; deep, extensive",
@@ -13660,8 +13657,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-551",
-    "order": 551,
+    "id": "rad-550",
+    "order": 550,
     "radical": "阑",
     "name": "screen door",
     "meaning": "screen door, railing, fence",
@@ -13681,8 +13678,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-552",
-    "order": 552,
+    "id": "rad-551",
+    "order": 551,
     "radical": "鼎",
     "name": "tripod",
     "meaning": "bronze tripod cauldron",
@@ -13702,8 +13699,8 @@
     "mnemonicHint": "Ancient ceremonial three-legged bronze vessel."
   },
   {
-    "id": "rad-553",
-    "order": 553,
+    "id": "rad-552",
+    "order": 552,
     "radical": "遀",
     "name": "to walk",
     "meaning": "to walk",
@@ -13723,8 +13720,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-554",
-    "order": 554,
+    "id": "rad-553",
+    "order": 553,
     "radical": "樊",
     "name": "railing",
     "meaning": "railing, fence, enclosed place",
@@ -13744,8 +13741,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-555",
-    "order": 555,
+    "id": "rad-554",
+    "order": 554,
     "radical": "滕",
     "name": "an ancient state in Shandong",
     "meaning": "an ancient state in Shandong province",
@@ -13765,8 +13762,8 @@
     "mnemonicHint": ""
   },
   {
-    "id": "rad-556",
-    "order": 556,
+    "id": "rad-555",
+    "order": 555,
     "radical": "醮",
     "name": "to anoint",
     "meaning": "to anoint, to perform a rite; Daoist or Buddhist ceremony",

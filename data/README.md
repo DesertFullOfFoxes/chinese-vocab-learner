@@ -1,27 +1,28 @@
-# Chinese Vocabulary Dataset (HSK 3.0 Levels 1–9)
+# Chinese Vocabulary Dataset (HSK 3.0 + HSK 2.0 Supplement)
 
-This directory contains the progressive, dependency-ordered three-tier Mandarin Chinese curriculum dataset (`Radicals → Hanzi → Vocab`) built from the official **HSK 3.0 (GF0025-2021)** standard across **Levels 1–6 and 7–9**, using Simplified Chinese as the primary script with Traditional Chinese variants included throughout.
+This directory contains the progressive, dependency-ordered three-tier Mandarin Chinese curriculum dataset (`Radicals → Hanzi → Vocab`) built from the official **HSK 3.0 (GF0025-2021)** standard across **Levels 1–6 and 7–9** plus **483 distinct HSK 2.0 vocabulary words** (and their 62 additional constituent characters), using Simplified Chinese as the primary script with Traditional Chinese variants included throughout.
 
 ## Summary Statistics
 
 | File | Entries | Size | Description |
 | :--- | ---: | ---: | :--- |
-| `radicals.json` | 556 | ~0.3 MB | Kangxi radicals, positional/simplified variants, and recurring visual components |
-| `hanzi.json` | 3,000 | ~10.8 MB | All 3,000 official HSK 3.0 characters with decompositions, etymology, and lookalikes |
-| `vocab.json` | 11,092 | ~17.2 MB | All 11,092 official HSK 3.0 vocabulary items with 26,318 example sentences (100% coverage) |
+| `radicals.json` | 555 | ~0.3 MB | Kangxi radicals, positional/simplified variants, and recurring visual components |
+| `hanzi.json` | 3,062 | ~11.2 MB | 3,000 official HSK 3.0 characters + 62 HSK 2.0 constituent characters with decompositions, etymology, and lookalikes |
+| `vocab.json` | 11,575 | ~18.2 MB | 11,092 official HSK 3.0 entries (`L1-`..`L7-`) + 483 distinct HSK 2.0 entries (`H2-`) with 27,112 example sentences (100% coverage) |
+| `anki_progress.json` | 1,493 | ~0.3 MB | Translated Anki SRS progress (`769` matched vocab + `724` derived hanzi; `49` leech-suspended cards excluded as unlearned) |
 
-### Distribution by HSK 3.0 Level
+### Distribution by Level
 
 | HSK Level | Radicals (first introduced) | Hanzi | Vocab |
 | :--- | ---: | ---: | ---: |
 | Level 1 | 203 | 300 | 500 |
-| Level 2 | 83 | 300 | 772 |
-| Level 3 | 45 | 300 | 973 |
-| Level 4 | 39 | 300 | 1,000 |
-| Level 5 | 52 | 300 | 1,071 |
-| Level 6 | 29 | 300 | 1,140 |
-| Levels 7–9 | 105 | 1,200 | 5,636 |
-| **Total** | **556** | **3,000** | **11,092** |
+| Level 2 | 82 | 300 | 775 |
+| Level 3 | 45 | 300 | 983 |
+| Level 4 | 39 | 300 | 1,005 |
+| Level 5 | 53 | 305 | 1,110 |
+| Level 6 | 31 | 346 | 1,408 |
+| Levels 7–9 | 102 | 1,211 | 5,794 |
+| **Total** | **555** | **3,062** | **11,575** |
 
 ## Dependency Ordering Guarantees
 

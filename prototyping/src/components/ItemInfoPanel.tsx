@@ -1,5 +1,6 @@
 import type { CurriculumData } from "../lib/curriculum";
 import type { StudyItem, UserSettings } from "../lib/types";
+import { AudioButton } from "./AudioButton";
 
 export type InfoSection =
   | "all"
@@ -76,8 +77,11 @@ export function ItemInfoPanel({
         {showReading && (
           <div className="info-block">
             <div className="info-heading">Reading (Pinyin)</div>
-            <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 600 }}>
-              {h.pinyin.join(" · ")}
+            <div className="reading-audio-row">
+              <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 600 }}>
+                {h.pinyin.join(" · ")}
+              </div>
+              <AudioButton text={h.hanzi} />
             </div>
             {h.etymology?.phonetic && (
               <div className="info-sub-text">
@@ -107,9 +111,7 @@ export function ItemInfoPanel({
 
         {showComponents && (
           <div className="info-block">
-            <div className="info-heading">
-              Components · {h.decomposition.structure}
-            </div>
+            <div className="info-heading">Components</div>
             <div className="clean-list">
               {h.decomposition.components.map((comp, idx) => {
                 const radInfo = radLookup.get(comp.symbol);
@@ -240,8 +242,11 @@ export function ItemInfoPanel({
       {showReading && (
         <div className="info-block">
           <div className="info-heading">Reading (Pinyin)</div>
-          <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 600 }}>
-            {v.pinyin.join(" · ")}
+          <div className="reading-audio-row">
+            <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 600 }}>
+              {v.pinyin.join(" · ")}
+            </div>
+            <AudioButton text={v.term} />
           </div>
         </div>
       )}
@@ -252,7 +257,10 @@ export function ItemInfoPanel({
           <div>
             {v.examples.slice(0, section === "all" ? 2 : 3).map((ex, i) => (
               <div className="example-block" key={i}>
-                <div className="example-zh">{ex.zh}</div>
+                <div className="example-zh-row">
+                  <div className="example-zh">{ex.zh}</div>
+                  <AudioButton text={ex.zh} title="Listen to example sentence" rate={0.95} />
+                </div>
                 {settings.showExamplePinyin && (
                   <div className="example-py">{ex.pinyin}</div>
                 )}

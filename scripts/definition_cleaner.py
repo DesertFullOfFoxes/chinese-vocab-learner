@@ -811,6 +811,14 @@ CURATED_VOCAB_TUTOR: dict[str, tuple[list[str], str | None]] = {
         ["Confucianism", "Confucian school"],
         "The philosophical tradition founded by Confucius (孔子) and developed by Mencius (孟子).",
     ),
+    "H2-0068": (  # 甭
+        ["need not", "don't have to"],
+        "Colloquial northern Mandarin contraction of 不用 ('no need to / don't').",
+    ),
+    "H2-0195": (  # 气功
+        ["qigong"],
+        "Traditional Chinese practice of cultivating vital energy (气) through breathing, gentle movement, and meditation.",
+    ),
     "L7-5102": (  # 与其 yǔqí Conj
         ["rather than"],
         "Paired with 不如: 与其 A，不如 B ('rather than doing A, it's better to do B').",

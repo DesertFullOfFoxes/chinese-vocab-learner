@@ -407,6 +407,7 @@ COMPONENT_OVERRIDES = {
     "冎": ("cut meat from bone", "carve bone", "guǎ", "gua3", 6, "component", None, None, "Component in 骨 (bone), 滑, 过."),
     "曳": ("drag / pull", "drag; trail; pull", "yè", "ye4", 6, "component", None, None, "Component in 拽 (drag), 泄 (leak)."),
     "斿": ("swim / flutter", "banner fluttering; swim", "yóu", "you2", 9, "component", None, None, "Right side of 游 (swim/travel)."),
+    "歨": ("step (archaic)", "step; pace", "bù", "bu4", 7, "component", None, None, "Old variant of 步 (step), appearing in 徙 (migrate)."),
 }
 
 # Clean BMP decompositions for compound HSK 3.0 characters where Make Me a Hanzi had '？'

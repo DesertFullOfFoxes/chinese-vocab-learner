@@ -1,9 +1,11 @@
-import type { UserSettings } from "../lib/types";
+import type { AnkiProgressData, UserSettings } from "../lib/types";
 
 interface SettingsModalProps {
   settings: UserSettings;
   learnedCount: number;
+  ankiProgress: AnkiProgressData | null;
   onUpdateSettings: (next: UserSettings) => void;
+  onImportAnki: (includeHanzi: boolean) => void;
   onMakeAllDue: () => void;
   onFastForwardQueue: (count: number) => void;
   onResetProgress: () => void;
@@ -13,7 +15,9 @@ interface SettingsModalProps {
 export function SettingsModal({
   settings,
   learnedCount,
+  ankiProgress,
   onUpdateSettings,
+  onImportAnki,
   onMakeAllDue,
   onFastForwardQueue,
   onResetProgress,
@@ -111,6 +115,23 @@ export function SettingsModal({
 
             <div className="setting-row">
               <div>
+                <div className="setting-title">Auto-play pronunciation</div>
+                <div className="setting-desc">Play audio after a correct reading review</div>
+              </div>
+              <input
+                type="checkbox"
+                checked={settings.autoPlayAudio}
+                onChange={(e) =>
+                  onUpdateSettings({
+                    ...settings,
+                    autoPlayAudio: e.target.checked,
+                  })
+                }
+              />
+            </div>
+
+            <div className="setting-row">
+              <div>
                 <div className="setting-title">Show Pinyin on examples</div>
                 <div className="setting-desc">Display Pinyin under example sentences</div>
               </div>
@@ -131,6 +152,41 @@ export function SettingsModal({
             <div className="info-heading" style={{ marginBottom: 6 }}>
               Prototype Controls
             </div>
+
+            {ankiProgress && (
+              <div className="setting-row">
+                <div>
+                  <div className="setting-title">Load Anki progress</div>
+                  <div className="setting-desc">
+                    {ankiProgress.stats.matchedVocabCount} vocab ·{" "}
+                    {ankiProgress.stats.derivedHanziCount} hanzi (
+                    {ankiProgress.stats.excludedLeechCount} leeches unlearned)
+                  </div>
+                </div>
+                <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-vocab"
+                    onClick={() => {
+                      onImportAnki(true);
+                      onClose();
+                    }}
+                  >
+                    Vocab + Hanzi
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => {
+                      onImportAnki(false);
+                      onClose();
+                    }}
+                  >
+                    Vocab Only
+                  </button>
+                </div>
+              </div>
+            )}
 
             <div className="setting-row">
               <div>

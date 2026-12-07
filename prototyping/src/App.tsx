@@ -7,7 +7,10 @@ import { QuizEngine } from "./components/QuizEngine";
 import { SettingsModal } from "./components/SettingsModal";
 import { loadCurriculum, type CurriculumData } from "./lib/curriculum";
 import {
+  buildSrsMapFromAnki,
   graduateLessonItem,
+  hasSavedSrsMap,
+  loadAnkiProgress,
   loadSettings,
   loadSrsMap,
   makeAllLearnedDueNow,
@@ -16,7 +19,7 @@ import {
   saveSrsMap,
   SRS_STAGES,
 } from "./lib/srs";
-import type { SrsRecord, StudyItem, UserSettings } from "./lib/types";
+import type { AnkiProgressData, SrsRecord, StudyItem, UserSettings } from "./lib/types";
 
 type ViewMode = "dashboard" | "lessons" | "reviews" | "browse" | "picker";
 
@@ -25,6 +28,7 @@ export function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [srsMap, setSrsMap] = useState<Record<string, SrsRecord>>(() => loadSrsMap());
+  const [ankiProgress, setAnkiProgress] = useState<AnkiProgressData | null>(null);
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
 
   const [view, setView] = useState<ViewMode>("dashboard");
@@ -55,6 +59,17 @@ export function App() {
     loadCurriculum()
       .then(setCurriculum)
       .catch((err) => setLoadError(err instanceof Error ? err.message : String(err)));
+
+    loadAnkiProgress().then((anki) => {
+      if (!anki) return;
+      setAnkiProgress(anki);
+      // Automatically seed progress on a fresh browser session with no saved localStorage yet
+      if (!hasSavedSrsMap()) {
+        const seeded = buildSrsMapFromAnki(anki, true);
+        saveSrsMap(seeded);
+        setSrsMap(seeded);
+      }
+    });
   }, []);
 
   useEffect(() => {
@@ -156,6 +171,14 @@ export function App() {
     [updateSrsMap]
   );
 
+  const previewReviewOutcome = useCallback(
+    (item: StudyItem, wrongCount: number) => {
+      const preview = recordReviewOutcome(srsMap, item.key, wrongCount);
+      return { prevStage: preview.prevStage, nextStage: preview.nextStage };
+    },
+    [srsMap]
+  );
+
   const handleReviewOutcome = useCallback(
     (item: StudyItem, wrongCount: number) => {
       const preview = recordReviewOutcome(srsMap, item.key, wrongCount);
@@ -196,6 +219,18 @@ export function App() {
       });
     },
     [curriculum, updateSrsMap]
+  );
+
+  const handleImportAnki = useCallback(
+    (includeHanzi: boolean) => {
+      if (!ankiProgress) return;
+      const imported = buildSrsMapFromAnki(ankiProgress, includeHanzi);
+      saveSrsMap(imported);
+      setSrsMap(imported);
+      setNowTick(Date.now());
+      setView("dashboard");
+    },
+    [ankiProgress]
   );
 
   const handleResetProgress = useCallback(() => {
@@ -328,6 +363,7 @@ export function App() {
           items={activeReviewBatch}
           curriculum={curriculum}
           settings={settings}
+          previewItemOutcome={previewReviewOutcome}
           onItemComplete={handleReviewOutcome}
           onExit={() => {
             setNowTick(Date.now());
@@ -368,7 +404,9 @@ export function App() {
         <SettingsModal
           settings={settings}
           learnedCount={learnedCount}
+          ankiProgress={ankiProgress}
           onUpdateSettings={handleUpdateSettings}
+          onImportAnki={handleImportAnki}
           onMakeAllDue={handleMakeAllDue}
           onFastForwardQueue={handleFastForwardQueue}
           onResetProgress={handleResetProgress}

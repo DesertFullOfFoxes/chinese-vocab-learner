@@ -5,6 +5,7 @@ import {
   type CurriculumData,
 } from "../lib/curriculum";
 import type { StudyItem, UserSettings } from "../lib/types";
+import { AudioButton } from "./AudioButton";
 import { ItemInfoPanel, type InfoSection } from "./ItemInfoPanel";
 
 interface ItemDetailModalProps {
@@ -71,8 +72,11 @@ export function ItemDetailModal({
               {getItemDisplayTerm(item)}
             </span>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontWeight: 600, fontSize: "1rem" }}>
-                {primaryPinyin}
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <span style={{ fontWeight: 600, fontSize: "1rem" }}>
+                  {primaryPinyin}
+                </span>
+                <AudioButton text={getItemDisplayTerm(item)} />
               </div>
               <div className="info-sub-text" style={{ fontSize: "0.78rem" }}>
                 {item.kind === "hanzi" ? "Hanzi" : "Vocab"} · HSK {item.hskLevel}

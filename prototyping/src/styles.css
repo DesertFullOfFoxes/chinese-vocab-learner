@@ -77,7 +77,9 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.5;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
 button,
@@ -90,6 +92,8 @@ select {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .cjk {
@@ -103,6 +107,7 @@ button {
 /* ---------- Shell & Topbar ---------- */
 .app-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -110,6 +115,7 @@ button {
 .topbar {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
 }
 
 .topbar-inner {
@@ -177,6 +183,8 @@ button {
   color: var(--text);
   font-size: 0.88rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.12s ease, opacity 0.12s ease;
 }
 
@@ -573,6 +581,7 @@ button {
 /* ---------- Full-bleed WaniKani Session Stage ---------- */
 .stage-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -581,7 +590,7 @@ button {
 .stage-banner {
   position: relative;
   color: #fff;
-  padding: 18px 24px 52px;
+  padding: calc(18px + env(safe-area-inset-top)) 24px 52px;
   transition: background 0.15s ease;
 }
 
@@ -639,12 +648,67 @@ button {
 .stage-term.vocab { font-size: 4.4rem; letter-spacing: 0.04em; }
 .stage-term.vocab.long { font-size: 3.2rem; }
 
+.stage-subline-row {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.stage-subline-row .stage-subline {
+  margin-top: 0;
+}
+
 .stage-subline {
   margin-top: 16px;
   font-size: 1.4rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   opacity: 0.95;
+}
+
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.audio-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.audio-btn.on-banner {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.audio-btn.on-banner:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.reading-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.example-zh-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .srs-toast {
@@ -779,6 +843,48 @@ button {
 .answer-note.correct { color: var(--correct); font-weight: 500; }
 .answer-note.incorrect { color: var(--incorrect); font-weight: 500; }
 
+/* Quick Pinyin tone bar (huge win on iPhone — avoids switching to the 123 keyboard) */
+.tone-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tone-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+
+.tone-key:hover,
+.tone-key:active {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.tone-mark {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Keep desktop super minimal; show tone bar only on touch devices or narrow screens */
+  .tone-bar {
+    display: none;
+  }
+}
+
 .stage-controls {
   max-width: 720px;
   width: 100%;
@@ -789,6 +895,13 @@ button {
   justify-content: space-between;
   font-size: 0.84rem;
   color: var(--text-muted);
+}
+
+.stage-controls-left,
+.stage-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 /* ---------- Lesson Tabs (Calm, Focused) ---------- */
@@ -841,8 +954,12 @@ button {
 }
 
 .lesson-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
   background: var(--surface);
   border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .lesson-footer-inner {
@@ -855,10 +972,24 @@ button {
   gap: 16px;
 }
 
+.lesson-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .batch-dots {
   display: flex;
   align-items: center;
   gap: 6px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.batch-dots::-webkit-scrollbar {
+  display: none;
 }
 
 .batch-dot {
@@ -870,6 +1001,7 @@ button {
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--text);
+  flex-shrink: 0;
 }
 
 .batch-dot.hanzi { background: var(--hanzi-soft); }
@@ -1015,6 +1147,15 @@ button {
 }
 
 /* ---------- Browse ---------- */
+.picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
 .browse-bar {
   display: flex;
   gap: 10px;
@@ -1098,6 +1239,7 @@ button {
   bottom: 0;
   background: var(--surface);
   border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
   z-index: 30;
 }
 
@@ -1109,6 +1251,26 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.browse-meaning {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.browse-level {
+  text-align: right;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.browse-pinyin {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .browse-term {
@@ -1156,6 +1318,8 @@ button {
   max-width: 560px;
   max-height: 84vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-header {
@@ -1196,6 +1360,19 @@ button {
 
 .setting-row:last-child {
   border-bottom: none;
+}
+
+.setting-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--vocab);
+  flex-shrink: 0;
+}
+
+.browse-check-cell input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--hanzi);
 }
 
 .setting-title {
@@ -1264,9 +1441,408 @@ button {
 
 .loading-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+/* ---------- Mobile / Vertical Phone (iPhone portrait) ---------- */
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 0 14px;
+    height: 48px;
+  }
+
+  .brand {
+    font-size: 0.9rem;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-link {
+    min-height: 44px;
+    padding: 0 4px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.86rem;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+
+  .btn-sm {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  .btn-link {
+    min-height: 40px;
+    padding: 6px 4px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .main-container {
+    padding: 16px 14px calc(48px + env(safe-area-inset-bottom));
+  }
+
+  /* Prevent iOS Safari auto-zoom on inputs/selects (<16px triggers zoom) */
+  .input-field {
+    font-size: 16px;
+    padding: 9px 11px;
+  }
+
+  .dash {
+    gap: 20px;
+  }
+
+  .hero-card {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .hero-count {
+    font-size: 2rem;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .batch-opt {
+    padding: 6px 9px;
+    min-width: 32px;
+  }
+
+  /* SRS summary bar: 5 compact columns without clipping */
+  .srs-bar-item {
+    padding: 10px 4px;
+  }
+
+  .srs-bar-num {
+    font-size: 1.05rem;
+  }
+
+  .srs-bar-lbl {
+    font-size: 0.64rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* 7-day forecast fits cleanly inside 375px with zero horizontal scroll */
+  .forecast-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+
+  .forecast-col {
+    padding: 10px 2px 9px;
+  }
+
+  .forecast-col-num {
+    font-size: 0.74rem;
+    margin-bottom: 6px;
+  }
+
+  .forecast-col-bar-wrap {
+    width: 14px;
+    height: 42px;
+    margin-bottom: 6px;
+  }
+
+  .forecast-col-day {
+    font-size: 0.68rem;
+  }
+
+  .forecast-col-date {
+    font-size: 0.62rem;
+  }
+
+  .hsk-row {
+    grid-template-columns: 62px 1fr 78px;
+    gap: 10px;
+    padding: 12px 14px;
+    font-size: 0.84rem;
+  }
+
+  /* Compact session stage so banner + prompt + input stay above iPhone keyboard */
+  .stage-banner {
+    padding: calc(12px + env(safe-area-inset-top)) 16px 26px;
+  }
+
+  .stage-top {
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+  }
+
+  .stage-exit {
+    min-height: 44px;
+    padding: 0 10px 0 0;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .stage-term.hanzi {
+    font-size: 3.6rem;
+  }
+
+  .stage-term.vocab {
+    font-size: 2.9rem;
+  }
+
+  .stage-term.vocab.long {
+    font-size: 2.1rem;
+  }
+
+  .stage-subline-row {
+    margin-top: 10px;
+  }
+
+  .stage-subline {
+    margin-top: 10px;
+    font-size: 1.15rem;
+  }
+
+  .audio-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .srs-toast {
+    bottom: 6px;
+    font-size: 0.72rem;
+    padding: 2px 10px;
+  }
+
+  .prompt-strip {
+    padding: 9px 16px;
+    font-size: 0.84rem;
+  }
+
+  .answer-section {
+    padding: 14px 14px 12px;
+  }
+
+  .answer-input {
+    padding: 12px 48px;
+    font-size: 1.12rem;
+    min-height: 48px;
+  }
+
+  .answer-go {
+    width: 44px;
+    height: 44px;
+    right: 4px;
+  }
+
+  .tone-bar {
+    display: grid;
+  }
+
+  .tone-key {
+    min-height: 42px;
+    font-size: 0.92rem;
+  }
+
+  .answer-note {
+    margin-top: 8px;
+    font-size: 0.82rem;
+  }
+
+  .stage-controls {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .stage-controls-right {
+    gap: 14px;
+  }
+
+  .stage-ctrl-btn {
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 0.88rem;
+  }
+
+  .stage-ctrl-next {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .kbd-hint {
+    display: none;
+  }
+
+  /* Lesson tabs: horizontal scroll, never wrap */
+  .lesson-tabbar-inner {
+    padding: 0 14px;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .lesson-tabbar-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    min-height: 44px;
+    padding: 10px 0;
+    flex-shrink: 0;
+  }
+
+  .batch-dot {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+
+  .lesson-content {
+    padding: 18px 14px 28px;
+  }
+
+  .lesson-footer-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .lesson-footer-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lesson-next-btn {
+    margin-left: auto;
+  }
+
+  .info-wrap {
+    padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+    gap: 18px;
+  }
+
+  /* Browse & Pick Words: crisp 2-line mobile rows (zero horizontal overflow!) */
+  .browse-bar {
+    gap: 8px;
+  }
+
+  .browse-bar .input-field.grow {
+    flex: 1 1 100%;
+  }
+
+  .browse-bar select.input-field {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .browse-idx {
+    display: none;
+  }
+
+  .browse-row-plain {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "term pinyin level"
+      "meaning meaning meaning";
+    gap: 4px 10px;
+    padding: 11px 14px;
+  }
+
+  .browse-row-btn {
+    grid-template-columns: 22px auto 1fr auto;
+    grid-template-areas:
+      "check term pinyin level"
+      "check meaning meaning meaning";
+    gap: 4px 10px;
+    padding: 11px 14px;
+  }
+
+  .browse-check-cell {
+    grid-area: check;
+  }
+
+  .browse-term {
+    grid-area: term;
+    font-size: 1rem;
+  }
+
+  .browse-pinyin {
+    grid-area: pinyin;
+    font-size: 0.84rem;
+  }
+
+  .browse-level {
+    grid-area: level;
+    font-size: 0.74rem;
+  }
+
+  .browse-meaning {
+    grid-area: meaning;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .picker-bar-inner {
+    padding: 10px 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Bottom-sheet modals on vertical phones */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-box {
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: 14px 14px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .modal-tabs {
+    padding: 0 16px;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .modal-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .modal-body {
+    padding: 14px 16px 20px;
+  }
+
+  .setting-row {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .summary-wrap {
+    margin: 16px 14px;
+    padding: 20px 16px;
+  }
 }

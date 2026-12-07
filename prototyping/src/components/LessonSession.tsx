@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   getItemDisplayTerm,
   getItemPrimaryMeaning,
@@ -6,6 +6,7 @@ import {
   type CurriculumData,
 } from "../lib/curriculum";
 import type { StudyItem, UserSettings } from "../lib/types";
+import { AudioButton } from "./AudioButton";
 import { ItemInfoPanel, type InfoSection } from "./ItemInfoPanel";
 import { QuizEngine } from "./QuizEngine";
 
@@ -62,6 +63,7 @@ export function LessonSession({
   const [phase, setPhase] = useState<"study" | "quiz">("study");
   const [idx, setIdx] = useState(0);
   const [tabIdx, setTabIdx] = useState(0);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     setPhase("study");
@@ -172,9 +174,12 @@ export function LessonSession({
             {term}
           </div>
 
-          <div className="stage-subline">
-            {getItemPrimaryMeaning(item).split(/[;,]/)[0].trim()}
-            {settings.showTraditional && trad !== term ? ` · ${trad}` : ""}
+          <div className="stage-subline-row">
+            <div className="stage-subline">
+              {getItemPrimaryMeaning(item).split(/[;,]/)[0].trim()}
+              {settings.showTraditional && trad !== term ? ` · ${trad}` : ""}
+            </div>
+            <AudioButton text={term} variant="banner" />
           </div>
         </div>
       </div>
@@ -195,8 +200,26 @@ export function LessonSession({
         </div>
       </div>
 
-      {/* Focused Tab Body */}
-      <div className="lesson-content">
+      {/* Focused Tab Body (supports horizontal swipe on touch phones) */}
+      <div
+        className="lesson-content"
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          if (t) swipeStartRef.current = { x: t.clientX, y: t.clientY };
+        }}
+        onTouchEnd={(e) => {
+          const start = swipeStartRef.current;
+          swipeStartRef.current = null;
+          const t = e.changedTouches[0];
+          if (!start || !t) return;
+          const dx = t.clientX - start.x;
+          const dy = t.clientY - start.y;
+          if (Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+            if (dx < 0) stepForward();
+            else stepBack();
+          }
+        }}
+      >
         <ItemInfoPanel
           item={item}
           curriculum={curriculum}
@@ -226,16 +249,16 @@ export function LessonSession({
             ))}
           </div>
 
-          <div style={{ display: "flex", gap: 8 }}>
+          <div className="lesson-footer-actions">
             {!isAtVeryStart && (
               <button type="button" className="btn btn-sm" onClick={stepBack}>
-                Back
+                ← Back
               </button>
             )}
             {isAtVeryEnd ? (
               <button
                 type="button"
-                className="btn btn-dark btn-sm"
+                className="btn btn-dark btn-sm lesson-next-btn"
                 onClick={() => setPhase("quiz")}
               >
                 Start Quiz →
@@ -243,7 +266,7 @@ export function LessonSession({
             ) : (
               <button
                 type="button"
-                className={`btn btn-sm ${item.kind === "hanzi" ? "btn-hanzi" : "btn-vocab"}`}
+                className={`btn btn-sm lesson-next-btn ${item.kind === "hanzi" ? "btn-hanzi" : "btn-vocab"}`}
                 onClick={stepForward}
               >
                 Next →

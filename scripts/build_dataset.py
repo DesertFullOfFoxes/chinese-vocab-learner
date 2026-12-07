@@ -545,6 +545,46 @@ def build_datasets():
     with open(CACHE / "hsk30.csv", encoding="utf-8") as f:
         vocab_rows = list(csv.DictReader(f))
 
+    # Merge supplemental distinct HSK 2.0 vocab & constituent Hanzi (from Anki deck)
+    supplement_path = ROOT / "scripts" / "hsk2_supplement.json"
+    supplement_fallback_meaning: dict[str, str] = {}
+    supplement_anki_example: dict[str, dict[str, str]] = {}
+    if supplement_path.exists():
+        supp = json.loads(supplement_path.read_text(encoding="utf-8"))
+        existing_hz = {r["Hanzi"] for r in char_rows}
+        for sh in supp.get("extraHanzi", []):
+            ch = sh["hanzi"]
+            if ch not in existing_hz:
+                existing_hz.add(ch)
+                trad_ch = S2TW.convert(ch)
+                if len(trad_ch) != 1:
+                    trad_ch = ch
+                char_rows.append(
+                    {
+                        "Hanzi": ch,
+                        "Traditional": trad_ch,
+                        "Level": sh["level"],
+                        "WritingLevel": "",
+                        "Freq": "0",
+                    }
+                )
+        for sv in supp.get("extraVocab", []):
+            vocab_rows.append(
+                {
+                    "ID": sv["id"],
+                    "Simplified": sv["term"],
+                    "Traditional": sv["traditional"],
+                    "Pinyin": sv["pinyin"],
+                    "POS": sv.get("pos", ""),
+                    "Level": sv["level"],
+                    "CEDICT": "",
+                }
+            )
+            if sv.get("fallbackMeaning"):
+                supplement_fallback_meaning[sv["id"]] = sv["fallbackMeaning"]
+            if sv.get("ankiExample"):
+                supplement_anki_example[sv["id"]] = sv["ankiExample"]
+
     hsk_chars = [r["Hanzi"] for r in char_rows]
     hsk_char_set = set(hsk_chars)
     hsk_char_meta = {r["Hanzi"]: r for r in char_rows}
@@ -1659,10 +1699,14 @@ def build_datasets():
         if pv["id"] in CURATED_VOCAB_DEFS:
             defs = list(CURATED_VOCAB_DEFS[pv["id"]])
 
-        # Clean up any leftover empty defs from complete-hsk fallback
+        # Clean up any leftover empty defs from complete-hsk or HSK 2.0 supplement fallback
         if not defs and term in complete_hsk:
             for form in complete_hsk[term].get("forms", []):
                 defs.extend(form.get("meanings", []))
+        if not defs and pv["id"] in supplement_fallback_meaning:
+            defs.extend(
+                [p.strip() for p in supplement_fallback_meaning[pv["id"]].split(";") if p.strip()]
+            )
 
         defs = list(dict.fromkeys(d.strip() for d in defs if d and d.strip()))
         pos_list = parse_pos(pv["pos_raw"])
@@ -2037,6 +2081,21 @@ def build_datasets():
                     tat_usage_count[idx] += 1
                     if len(chosen) >= 2:
                         break
+
+        # Fallback to Anki HSK 2.0 sentence for supplemental vocab if neither corpus matched
+        if not chosen and pv["id"] in supplement_anki_example:
+            ae = supplement_anki_example[pv["id"]]
+            py_mk, py_num = format_sentence_pinyin(ae["zh"])
+            chosen.append(
+                {
+                    "zh": ae["zh"],
+                    "traditional": ae.get("traditional") or S2TW.convert(ae["zh"]),
+                    "pinyin": py_mk,
+                    "pinyinNumbered": py_num,
+                    "en": ae["en"],
+                    "source": "anki-hsk2",
+                }
+            )
 
         return chosen
 

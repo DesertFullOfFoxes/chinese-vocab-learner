@@ -108,14 +108,7 @@ export function BrowseView({
   return (
     <div style={{ paddingBottom: customBatch.items.length > 0 ? 72 : 0 }}>
       {isPicker && (
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginBottom: 16,
-          }}
-        >
+        <div className="picker-header">
           <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
             <button type="button" className="btn-link" onClick={onBack}>
               ← Dashboard
@@ -123,7 +116,7 @@ export function BrowseView({
             <strong style={{ fontSize: "1rem" }}>Pick Words to Learn</strong>
           </div>
           <span className="info-sub-text" style={{ fontSize: "0.82rem" }}>
-            Click rows to select · missing hanzi added automatically
+            Tap rows to select · missing hanzi added automatically
           </span>
         </div>
       )}
@@ -204,20 +197,13 @@ export function BrowseView({
               <span className={`browse-term ${item.kind}`}>
                 {getItemDisplayTerm(item)}
               </span>
-              <span className="info-sub-text">{getItemPrimaryPinyin(item)}</span>
-              <span
-                style={{
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
-              >
+              <span className="info-sub-text browse-pinyin">
+                {getItemPrimaryPinyin(item)}
+              </span>
+              <span className="browse-meaning">
                 {getItemPrimaryMeaning(item)}
               </span>
-              <span
-                className="info-sub-text"
-                style={{ textAlign: "right", fontSize: "0.78rem" }}
-              >
+              <span className="info-sub-text browse-level">
                 {!isPicker && learned ? "✓ " : ""}HSK {item.hskLevel}
               </span>
             </button>

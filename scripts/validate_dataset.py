@@ -27,8 +27,8 @@ def main() -> int:
 
     # 1. Counts, unique IDs, contiguous ordering
     check(len(radicals) >= 400, f"Expected >=400 radicals, got {len(radicals)}")
-    check(len(hanzi) == 3000, f"Expected 3000 hanzi, got {len(hanzi)}")
-    check(len(vocab) == 11092, f"Expected 11092 vocab, got {len(vocab)}")
+    check(len(hanzi) >= 3000, f"Expected >=3000 hanzi, got {len(hanzi)}")
+    check(len(vocab) >= 11092, f"Expected >=11092 vocab, got {len(vocab)}")
 
     check(len({r["id"] for r in radicals}) == len(radicals), "Duplicate radical IDs")
     check(len({r["radical"] for r in radicals}) == len(radicals), "Duplicate radical symbols")
