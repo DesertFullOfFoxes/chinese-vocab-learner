@@ -1,0 +1,495 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  getItemDisplayTerm,
+  getItemTraditional,
+  type CurriculumData,
+} from "../lib/curriculum";
+import { gradeMeaning } from "../lib/grading";
+import { convertInlinePinyin, gradePinyin } from "../lib/pinyin";
+import { getSrsStageInfo } from "../lib/srs";
+import type { GradeResult, QuestionKind, StudyItem, UserSettings } from "../lib/types";
+import { ItemInfoPanel } from "./ItemInfoPanel";
+
+interface ActiveQuestion {
+  item: StudyItem;
+  qKind: QuestionKind;
+}
+
+interface ItemSessionProgress {
+  item: StudyItem;
+  meaningDone: boolean;
+  readingDone: boolean;
+  wrongCount: number;
+}
+
+export interface CompletedSessionItem {
+  item: StudyItem;
+  wrongCount: number;
+  prevStage?: number;
+  nextStage?: number;
+}
+
+interface QuizEngineProps {
+  mode: "lesson" | "review";
+  items: StudyItem[];
+  curriculum: CurriculumData;
+  settings: UserSettings;
+  onItemComplete: (
+    item: StudyItem,
+    wrongCount: number
+  ) => { prevStage?: number; nextStage?: number };
+  onExit: () => void;
+  onStartNextLessons?: () => void;
+  onInspectChar?: (hanziChar: string) => void;
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const ACTIVE_WINDOW = 10;
+
+export function QuizEngine({
+  mode,
+  items,
+  curriculum,
+  settings,
+  onItemComplete,
+  onExit,
+  onStartNextLessons,
+  onInspectChar,
+}: QuizEngineProps) {
+  const [pool, setPool] = useState<ActiveQuestion[]>([]);
+  const [waitingItems, setWaitingItems] = useState<StudyItem[]>([]);
+  const [progressMap, setProgressMap] = useState<Map<string, ItemSessionProgress>>(
+    () => new Map()
+  );
+  const [current, setCurrent] = useState<ActiveQuestion | null>(null);
+
+  const [answer, setAnswer] = useState("");
+  const [grade, setGrade] = useState<GradeResult | null>(null);
+  const [shaking, setShaking] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
+
+  const [completed, setCompleted] = useState<CompletedSessionItem[]>([]);
+  const [answeredCorrect, setAnsweredCorrect] = useState(0);
+  const [answeredTotal, setAnsweredTotal] = useState(0);
+  const [srsBanner, setSrsBanner] = useState<{ label: string; dir: "up" | "down" } | null>(
+    null
+  );
+
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const ordered = mode === "review" ? shuffle(items) : [...items];
+    const initialActive = ordered.slice(0, ACTIVE_WINDOW);
+    const rest = ordered.slice(ACTIVE_WINDOW);
+
+    const pMap = new Map<string, ItemSessionProgress>();
+    const initialQuestions: ActiveQuestion[] = [];
+
+    for (const item of initialActive) {
+      pMap.set(item.key, {
+        item,
+        meaningDone: false,
+        readingDone: false,
+        wrongCount: 0,
+      });
+      initialQuestions.push({ item, qKind: "meaning" });
+      initialQuestions.push({ item, qKind: "reading" });
+    }
+
+    const shuffledQs = shuffle(initialQuestions);
+    setProgressMap(pMap);
+    setWaitingItems(rest);
+    setCurrent(shuffledQs[0] ?? null);
+    setPool(shuffledQs.slice(1));
+    setCompleted([]);
+    setAnsweredCorrect(0);
+    setAnsweredTotal(0);
+    setAnswer("");
+    setGrade(null);
+    setShowInfo(false);
+    setSrsBanner(null);
+  }, [items, mode]);
+
+  useEffect(() => {
+    if (!grade && current) {
+      inputRef.current?.focus();
+    }
+  }, [current, grade]);
+
+  const triggerShake = useCallback(() => {
+    setShaking(false);
+    requestAnimationFrame(() => {
+      setShaking(true);
+      setTimeout(() => setShaking(false), 300);
+    });
+  }, []);
+
+  const advanceToNext = useCallback(() => {
+    if (!current || !grade || grade.status === "shake") return;
+
+    const nextPool = [...pool];
+    const nextWaiting = [...waitingItems];
+    const nextProgress = new Map(progressMap);
+    const entry = nextProgress.get(current.item.key);
+
+    if (grade.status === "incorrect") {
+      const insertAt = Math.min(nextPool.length, 2 + Math.floor(Math.random() * 4));
+      nextPool.splice(insertAt, 0, current);
+    } else if (entry) {
+      const updated: ItemSessionProgress = {
+        ...entry,
+        meaningDone: entry.meaningDone || current.qKind === "meaning",
+        readingDone: entry.readingDone || current.qKind === "reading",
+      };
+      nextProgress.set(current.item.key, updated);
+
+      if (updated.meaningDone && updated.readingDone) {
+        nextProgress.delete(current.item.key);
+        if (nextWaiting.length > 0) {
+          const incoming = nextWaiting.shift()!;
+          nextProgress.set(incoming.key, {
+            item: incoming,
+            meaningDone: false,
+            readingDone: false,
+            wrongCount: 0,
+          });
+          nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+            item: incoming,
+            qKind: "meaning",
+          });
+          nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+            item: incoming,
+            qKind: "reading",
+          });
+        }
+      }
+    }
+
+    if (nextPool.length > 1 && nextPool[0].item.key === current.item.key) {
+      const swapIdx = nextPool.findIndex((q) => q.item.key !== current.item.key);
+      if (swapIdx > 0) {
+        [nextPool[0], nextPool[swapIdx]] = [nextPool[swapIdx], nextPool[0]];
+      }
+    }
+
+    setProgressMap(nextProgress);
+    setWaitingItems(nextWaiting);
+    setCurrent(nextPool[0] ?? null);
+    setPool(nextPool.slice(1));
+    setAnswer("");
+    setGrade(null);
+    setShowInfo(false);
+    setSrsBanner(null);
+  }, [current, grade, pool, waitingItems, progressMap]);
+
+  const handleSubmit = useCallback(
+    (e?: React.FormEvent) => {
+      e?.preventDefault();
+      if (!current) return;
+
+      if (grade && grade.status !== "shake") {
+        advanceToNext();
+        return;
+      }
+
+      const result =
+        current.qKind === "meaning"
+          ? gradeMeaning(answer, current.item)
+          : gradePinyin(answer, current.item);
+
+      if (result.status === "shake") {
+        setGrade(result);
+        triggerShake();
+        return;
+      }
+
+      setGrade(result);
+      setAnsweredTotal((n) => n + 1);
+
+      const entry = progressMap.get(current.item.key);
+      if (result.status === "correct") {
+        setAnsweredCorrect((n) => n + 1);
+        if (entry) {
+          const willFinish =
+            (current.qKind === "meaning" && entry.readingDone) ||
+            (current.qKind === "reading" && entry.meaningDone);
+          if (willFinish) {
+            const outcome = onItemComplete(current.item, entry.wrongCount);
+            setCompleted((prev) => [
+              ...prev,
+              {
+                item: current.item,
+                wrongCount: entry.wrongCount,
+                prevStage: outcome.prevStage,
+                nextStage: outcome.nextStage,
+              },
+            ]);
+            if (outcome.nextStage !== undefined) {
+              const stageInfo = getSrsStageInfo(outcome.nextStage);
+              const dir =
+                outcome.prevStage !== undefined && outcome.nextStage < outcome.prevStage
+                  ? "down"
+                  : "up";
+              setSrsBanner({
+                label: `${dir === "up" ? "↑" : "↓"} ${stageInfo.label}`,
+                dir,
+              });
+            }
+          }
+        }
+      } else {
+        setShowInfo(true);
+        if (entry) {
+          const nextMap = new Map(progressMap);
+          nextMap.set(current.item.key, {
+            ...entry,
+            wrongCount: entry.wrongCount + 1,
+          });
+          setProgressMap(nextMap);
+        }
+      }
+    },
+    [current, grade, answer, advanceToNext, triggerShake, progressMap, onItemComplete]
+  );
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!current) return;
+      if (grade && grade.status !== "shake") {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          advanceToNext();
+        } else if (e.key.toLowerCase() === "f" && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault();
+          setShowInfo((s) => !s);
+        }
+      } else if (e.key === "Escape") {
+        onExit();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [current, grade, advanceToNext, onExit]);
+
+  const handleInputChange = (val: string) => {
+    if (grade?.status === "shake") setGrade(null);
+    if (current?.qKind === "reading" && settings.livePinyinConvert) {
+      setAnswer(convertInlinePinyin(val));
+    } else {
+      setAnswer(val);
+    }
+  };
+
+  if (!current) {
+    const accuracy =
+      answeredTotal > 0 ? Math.round((answeredCorrect / answeredTotal) * 100) : 100;
+    const passed = completed.filter((c) => c.wrongCount === 0);
+    const missed = completed.filter((c) => c.wrongCount > 0);
+
+    return (
+      <div className="stage-page">
+        <div className="summary-wrap">
+          <div>
+            <h2 style={{ margin: 0, fontSize: "1.2rem" }}>
+              {mode === "lesson" ? "Lesson Complete" : "Reviews Complete"}
+            </h2>
+            <p className="info-sub-text" style={{ margin: "4px 0 0" }}>
+              {completed.length} item{completed.length === 1 ? "" : "s"} finished
+            </p>
+          </div>
+
+          <div className="summary-nums">
+            <div>
+              <div style={{ fontSize: "1.5rem", fontWeight: 700 }}>{accuracy}%</div>
+              <div className="info-sub-text">Accuracy</div>
+            </div>
+            <div>
+              <div style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--correct)" }}>
+                {passed.length}
+              </div>
+              <div className="info-sub-text">Passed</div>
+            </div>
+            <div>
+              <div style={{ fontSize: "1.5rem", fontWeight: 700, color: missed.length ? "var(--incorrect)" : "var(--text-faint)" }}>
+                {missed.length}
+              </div>
+              <div className="info-sub-text">Missed</div>
+            </div>
+          </div>
+
+          {missed.length > 0 && (
+            <div className="info-block">
+              <div className="info-heading">Missed</div>
+              <div className="summary-term-list">
+                {missed.map((m) => (
+                  <span className={m.item.kind} key={m.item.key}>
+                    {getItemDisplayTerm(m.item)}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {passed.length > 0 && (
+            <div className="info-block">
+              <div className="info-heading">Passed</div>
+              <div className="summary-term-list">
+                {passed.map((p) => (
+                  <span className={p.item.kind} key={p.item.key}>
+                    {getItemDisplayTerm(p.item)}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
+            <button type="button" className="btn" onClick={onExit}>
+              Dashboard
+            </button>
+            {mode === "lesson" && onStartNextLessons && (
+              <button type="button" className="btn btn-hanzi" onClick={onStartNextLessons}>
+                Next Lessons
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const term = getItemDisplayTerm(current.item);
+  const trad = getItemTraditional(current.item);
+  const isLocked = grade !== null && grade.status !== "shake";
+
+  return (
+    <div className="stage-page">
+      {/* Full-bleed Hanzi (cinnabar) or Vocab (qinghua blue) Banner */}
+      <div className={`stage-banner ${current.item.kind}`}>
+        <div className="stage-top">
+          <button type="button" className="stage-exit" onClick={onExit}>
+            ← Home
+          </button>
+          <span style={{ fontSize: "0.8rem" }}>
+            HSK {current.item.hskLevel} ·{" "}
+            <span className="mono">
+              {completed.length}/{items.length}
+            </span>
+          </span>
+        </div>
+
+        <div className="stage-center">
+          <div
+            className={`stage-term ${current.item.kind} ${
+              current.item.kind === "vocab" && term.length >= 4 ? "long" : ""
+            }`}
+          >
+            {term}
+          </div>
+
+          {settings.showTraditional && trad !== term && (
+            <div className="stage-subline cjk">{trad}</div>
+          )}
+        </div>
+
+        {srsBanner && (
+          <div className={`srs-toast ${srsBanner.dir}`}>{srsBanner.label}</div>
+        )}
+      </div>
+
+      {/* Light (Meaning) vs Dark (Reading) Prompt Strip */}
+      <div className={`prompt-strip ${current.qKind}`}>
+        {current.item.kind === "hanzi" ? "Hanzi" : "Vocab"}{" "}
+        {current.qKind === "meaning" ? "Meaning" : "Reading (Pinyin)"}
+      </div>
+
+      {/* Answer Input */}
+      <div className="answer-section">
+        <div className="answer-inner">
+          <form
+            onSubmit={handleSubmit}
+            className={`answer-form ${shaking ? "shake" : ""}`}
+          >
+            <input
+              ref={inputRef}
+              type="text"
+              className={`answer-input ${
+                grade?.status === "correct"
+                  ? "correct"
+                  : grade?.status === "incorrect"
+                  ? "incorrect"
+                  : ""
+              }`}
+              value={answer}
+              onChange={(e) => handleInputChange(e.target.value)}
+              readOnly={isLocked}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              placeholder={
+                current.qKind === "meaning" ? "Your response" : "ni3 hao3"
+              }
+            />
+            <button type="submit" className="answer-go" aria-label="Submit">
+              →
+            </button>
+          </form>
+
+          <div
+            className={`answer-note ${
+              grade?.status === "shake"
+                ? "warn"
+                : grade?.status === "correct"
+                ? "correct"
+                : grade?.status === "incorrect"
+                ? "incorrect"
+                : ""
+            }`}
+          >
+            {grade?.status === "shake" && grade.message}
+            {grade?.status === "correct" &&
+              (grade.note ??
+                (current.qKind === "reading"
+                  ? current.item.data.pinyin.join(" / ")
+                  : ""))}
+            {grade?.status === "incorrect" && grade.message}
+          </div>
+        </div>
+      </div>
+
+      {/* Minimal post-answer controls */}
+      {isLocked && (
+        <div className="stage-controls">
+          <button
+            type="button"
+            className="btn-link"
+            onClick={() => setShowInfo((s) => !s)}
+          >
+            {showInfo ? "Hide info (F)" : "Item info (F)"}
+          </button>
+          <button type="button" className="btn-link" onClick={advanceToNext}>
+            Next (Enter) →
+          </button>
+        </div>
+      )}
+
+      {isLocked && showInfo && (
+        <ItemInfoPanel
+          item={current.item}
+          curriculum={curriculum}
+          settings={settings}
+          onInspectChar={onInspectChar}
+        />
+      )}
+    </div>
+  );
+}

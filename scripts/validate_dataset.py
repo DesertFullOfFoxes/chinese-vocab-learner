@@ -78,6 +78,8 @@ def main() -> int:
 
         check(h["strokes"] > 0, f"Hanzi {h['hanzi']} has 0 strokes")
         check(bool(h["meaning"]), f"Hanzi {h['hanzi']} missing meaning")
+        check(bool(h.get("meanings")), f"Hanzi {h['hanzi']} missing meanings array")
+        check("explanation" in h, f"Hanzi {h['hanzi']} missing explanation field")
         check(bool(h["pronunciations"]), f"Hanzi {h['hanzi']} missing pronunciations")
         check(bool(h["traditional"]) and len(h["traditional"]) == 1, f"Hanzi {h['hanzi']} invalid traditional: {h['traditional']}")
         check(
@@ -156,8 +158,9 @@ def main() -> int:
 
         if not v["definitions"]:
             zero_def.append(v["id"])
+        check("explanation" in v, f"Vocab {v['id']} missing explanation field")
         for d in v["definitions"]:
-            if "CL:" in d or "\xa0" in d or re.search(r"\[[a-z]+\d\]", d):
+            if "CL:" in d or "\xa0" in d or re.search(r"\[[a-z]+\d\]", d) or re.search(r"\b(?:sth|sb)\b|\(bound form\)|\(slang\)|Shadowsocks", d):
                 bad_v_defs.append((v["id"], v["term"], d))
 
         if not v["pinyin"] or any(re.search(r"[0-9]|u:", py) for py in v["pinyin"]):

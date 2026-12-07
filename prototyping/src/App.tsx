@@ -1,0 +1,380 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { BrowseView } from "./components/BrowseView";
+import { Dashboard } from "./components/Dashboard";
+import { ItemDetailModal } from "./components/ItemDetailModal";
+import { LessonSession } from "./components/LessonSession";
+import { QuizEngine } from "./components/QuizEngine";
+import { SettingsModal } from "./components/SettingsModal";
+import { loadCurriculum, type CurriculumData } from "./lib/curriculum";
+import {
+  graduateLessonItem,
+  loadSettings,
+  loadSrsMap,
+  makeAllLearnedDueNow,
+  recordReviewOutcome,
+  saveSettings,
+  saveSrsMap,
+  SRS_STAGES,
+} from "./lib/srs";
+import type { SrsRecord, StudyItem, UserSettings } from "./lib/types";
+
+type ViewMode = "dashboard" | "lessons" | "reviews" | "browse" | "picker";
+
+export function App() {
+  const [curriculum, setCurriculum] = useState<CurriculumData | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const [srsMap, setSrsMap] = useState<Record<string, SrsRecord>>(() => loadSrsMap());
+  const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
+
+  const [view, setView] = useState<ViewMode>("dashboard");
+  const [browseHsk, setBrowseHsk] = useState<string>("all");
+  const [browseKey, setBrowseKey] = useState(0);
+  const [showSettings, setShowSettings] = useState(false);
+  const [inspectedItem, setInspectedItem] = useState<StudyItem | null>(null);
+
+  const [activeLessonBatch, setActiveLessonBatch] = useState<StudyItem[]>([]);
+  const [activeReviewBatch, setActiveReviewBatch] = useState<StudyItem[]>([]);
+  const [nowTick, setNowTick] = useState(() => Date.now());
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      const resolved =
+        settings.theme === "system" ? (mq.matches ? "dark" : "light") : settings.theme;
+      document.documentElement.dataset.theme = resolved;
+    };
+    apply();
+    if (settings.theme === "system") {
+      mq.addEventListener("change", apply);
+      return () => mq.removeEventListener("change", apply);
+    }
+  }, [settings.theme]);
+
+  useEffect(() => {
+    loadCurriculum()
+      .then(setCurriculum)
+      .catch((err) => setLoadError(err instanceof Error ? err.message : String(err)));
+  }, []);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowTick(Date.now()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const updateSrsMap = useCallback(
+    (updater: (prev: Record<string, SrsRecord>) => Record<string, SrsRecord>) => {
+      setSrsMap((prev) => {
+        const next = updater(prev);
+        saveSrsMap(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const handleUpdateSettings = useCallback((next: UserSettings) => {
+    setSettings(next);
+    saveSettings(next);
+  }, []);
+
+  const nextLessonBatch = useMemo(() => {
+    if (!curriculum) return [];
+    const batch: StudyItem[] = [];
+    for (const item of curriculum.queue) {
+      if ((srsMap[item.key]?.stage ?? 0) === 0) {
+        batch.push(item);
+        if (batch.length >= settings.lessonBatchSize) break;
+      }
+    }
+    return batch;
+  }, [curriculum, srsMap, settings.lessonBatchSize]);
+
+  const dueReviews = useMemo(() => {
+    if (!curriculum) return [];
+    const due: StudyItem[] = [];
+    for (const rec of Object.values(srsMap)) {
+      if (rec.stage >= 1 && rec.stage < 9 && rec.nextReviewAt <= nowTick) {
+        const item = curriculum.itemsByKey.get(rec.key);
+        if (item) due.push(item);
+      }
+    }
+    due.sort((a, b) => a.queueIndex - b.queueIndex);
+    return due;
+  }, [curriculum, srsMap, nowTick]);
+
+  const startLessons = useCallback(() => {
+    if (!curriculum) return;
+    const batch: StudyItem[] = [];
+    for (const item of curriculum.queue) {
+      if ((srsMap[item.key]?.stage ?? 0) === 0) {
+        batch.push(item);
+        if (batch.length >= settings.lessonBatchSize) break;
+      }
+    }
+    setActiveLessonBatch(batch);
+    setView("lessons");
+  }, [curriculum, srsMap, settings.lessonBatchSize]);
+
+  const startCustomLessons = useCallback((batch: StudyItem[]) => {
+    if (batch.length === 0) return;
+    setActiveLessonBatch(batch);
+    setView("lessons");
+  }, []);
+
+  const startReviews = useCallback(() => {
+    setNowTick(Date.now());
+    setActiveReviewBatch(dueReviews);
+    setView("reviews");
+  }, [dueReviews]);
+
+  const handleReviewEarly = useCallback(() => {
+    if (!curriculum) return;
+    const now = Date.now();
+    const next = makeAllLearnedDueNow(srsMap, now);
+    saveSrsMap(next);
+    setSrsMap(next);
+    setNowTick(now);
+
+    const due: StudyItem[] = [];
+    for (const rec of Object.values(next)) {
+      if (rec.stage >= 1 && rec.stage < 9 && rec.nextReviewAt <= now) {
+        const item = curriculum.itemsByKey.get(rec.key);
+        if (item) due.push(item);
+      }
+    }
+    due.sort((a, b) => a.queueIndex - b.queueIndex);
+    setActiveReviewBatch(due);
+    setView("reviews");
+  }, [curriculum, srsMap]);
+
+  const handleGraduateItem = useCallback(
+    (item: StudyItem) => {
+      updateSrsMap((prev) => graduateLessonItem(prev, item.key));
+      return { prevStage: 0, nextStage: 1 };
+    },
+    [updateSrsMap]
+  );
+
+  const handleReviewOutcome = useCallback(
+    (item: StudyItem, wrongCount: number) => {
+      const preview = recordReviewOutcome(srsMap, item.key, wrongCount);
+      updateSrsMap((prev) => recordReviewOutcome(prev, item.key, wrongCount).nextMap);
+      return { prevStage: preview.prevStage, nextStage: preview.nextStage };
+    },
+    [srsMap, updateSrsMap]
+  );
+
+  const handleMakeAllDue = useCallback(() => {
+    const now = Date.now();
+    updateSrsMap((prev) => makeAllLearnedDueNow(prev, now));
+    setNowTick(now);
+  }, [updateSrsMap]);
+
+  const handleFastForwardQueue = useCallback(
+    (count: number) => {
+      if (!curriculum) return;
+      const now = Date.now();
+      updateSrsMap((prev) => {
+        const next = { ...prev };
+        let added = 0;
+        for (const item of curriculum.queue) {
+          if ((next[item.key]?.stage ?? 0) === 0) {
+            next[item.key] = {
+              key: item.key,
+              stage: 1,
+              nextReviewAt: now + SRS_STAGES[1].intervalMs,
+              correctCount: 1,
+              incorrectCount: 0,
+              learnedAt: now,
+            };
+            added++;
+            if (added >= count) break;
+          }
+        }
+        return next;
+      });
+    },
+    [curriculum, updateSrsMap]
+  );
+
+  const handleResetProgress = useCallback(() => {
+    saveSrsMap({});
+    setSrsMap({});
+    setView("dashboard");
+  }, []);
+
+  const handleInspectChar = useCallback(
+    (hanziChar: string) => {
+      if (!curriculum) return;
+      const item = curriculum.itemsByKey.get(`hanzi:${hanziChar}`);
+      if (item) setInspectedItem(item);
+    },
+    [curriculum]
+  );
+
+  if (loadError) {
+    return <div className="loading-screen">{loadError}</div>;
+  }
+
+  if (!curriculum) {
+    return <div className="loading-screen">Loading curriculum...</div>;
+  }
+
+  const learnedCount = Object.values(srsMap).filter((r) => r.stage >= 1).length;
+  const inSession = view === "lessons" || view === "reviews";
+
+  return (
+    <div className="app-shell">
+      {/* Hide top chrome during full-bleed Lessons & Reviews for zero distraction */}
+      {!inSession && (
+        <header className="topbar">
+          <div className="topbar-inner">
+            <button type="button" className="brand" onClick={() => setView("dashboard")}>
+              Chinese Vocab
+            </button>
+            <nav className="nav-links">
+              <button
+                type="button"
+                className={`nav-link ${view === "dashboard" ? "active" : ""}`}
+                onClick={() => setView("dashboard")}
+              >
+                Dashboard
+              </button>
+              <button
+                type="button"
+                className={`nav-link ${view === "browse" ? "active" : ""}`}
+                onClick={() => {
+                  setBrowseHsk("all");
+                  setBrowseKey((k) => k + 1);
+                  setView("browse");
+                }}
+              >
+                Browse
+              </button>
+              <button
+                type="button"
+                className="nav-link"
+                onClick={() => setShowSettings(true)}
+              >
+                Settings
+              </button>
+            </nav>
+          </div>
+        </header>
+      )}
+
+      {view === "dashboard" && (
+        <main className="main-container">
+          <Dashboard
+            curriculum={curriculum}
+            srsMap={srsMap}
+            batchSize={settings.lessonBatchSize}
+            nextLessonBatch={nextLessonBatch}
+            dueReviews={dueReviews}
+            onChangeBatchSize={(lessonBatchSize) =>
+              handleUpdateSettings({ ...settings, lessonBatchSize })
+            }
+            onStartLessons={startLessons}
+            onPickLessons={() => {
+              setBrowseHsk("all");
+              setBrowseKey((k) => k + 1);
+              setView("picker");
+            }}
+            onStartReviews={startReviews}
+            onReviewEarly={handleReviewEarly}
+            onBrowseLevel={(lvl) => {
+              setBrowseHsk(lvl);
+              setBrowseKey((k) => k + 1);
+              setView("browse");
+            }}
+          />
+        </main>
+      )}
+
+      {(view === "browse" || view === "picker") && (
+        <main className="main-container">
+          <BrowseView
+            key={`${view}-${browseKey}`}
+            mode={view}
+            curriculum={curriculum}
+            srsMap={srsMap}
+            initialHsk={browseHsk}
+            onSelectItem={setInspectedItem}
+            onStartCustomLesson={startCustomLessons}
+            onBack={() => setView("dashboard")}
+          />
+        </main>
+      )}
+
+      {view === "lessons" && (
+        <LessonSession
+          batch={activeLessonBatch}
+          curriculum={curriculum}
+          settings={settings}
+          onGraduateItem={handleGraduateItem}
+          onExit={() => {
+            setNowTick(Date.now());
+            setView("dashboard");
+          }}
+          onStartNextBatch={startLessons}
+          onInspectChar={handleInspectChar}
+        />
+      )}
+
+      {view === "reviews" && (
+        <QuizEngine
+          mode="review"
+          items={activeReviewBatch}
+          curriculum={curriculum}
+          settings={settings}
+          onItemComplete={handleReviewOutcome}
+          onExit={() => {
+            setNowTick(Date.now());
+            setView("dashboard");
+          }}
+          onInspectChar={handleInspectChar}
+        />
+      )}
+
+      {inspectedItem && (
+        <ItemDetailModal
+          item={inspectedItem}
+          curriculum={curriculum}
+          settings={settings}
+          isLearned={(srsMap[inspectedItem.key]?.stage ?? 0) >= 1}
+          onLearn={() => {
+            const batch: StudyItem[] = [];
+            const added = new Set<string>();
+            if (inspectedItem.kind === "vocab") {
+              for (const ch of inspectedItem.data.hanzi) {
+                const hz = curriculum.itemsByKey.get(`hanzi:${ch}`);
+                if (hz && (srsMap[hz.key]?.stage ?? 0) === 0 && !added.has(hz.key)) {
+                  added.add(hz.key);
+                  batch.push(hz);
+                }
+              }
+            }
+            batch.push(inspectedItem);
+            setInspectedItem(null);
+            startCustomLessons(batch);
+          }}
+          onInspectChar={handleInspectChar}
+          onClose={() => setInspectedItem(null)}
+        />
+      )}
+
+      {showSettings && (
+        <SettingsModal
+          settings={settings}
+          learnedCount={learnedCount}
+          onUpdateSettings={handleUpdateSettings}
+          onMakeAllDue={handleMakeAllDue}
+          onFastForwardQueue={handleFastForwardQueue}
+          onResetProgress={handleResetProgress}
+          onClose={() => setShowSettings(false)}
+        />
+      )}
+    </div>
+  );
+}

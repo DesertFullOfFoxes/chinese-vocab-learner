@@ -25,6 +25,7 @@ import jieba
 from opencc import OpenCC
 from pypinyin import Style, pinyin as pypinyin_fn
 
+from definition_cleaner import clean_hanzi_meaning, clean_vocab_definitions
 from radical_data import (
     COMPONENT_OVERRIDES,
     CURATED_BMP_DECOMP,
@@ -213,26 +214,37 @@ def clean_cedict_defs(
     cedict_exact: dict,
     cedict_by_simp: dict,
     depth: int = 0,
+    visited: set[tuple[str, str, str]] | None = None,
 ) -> tuple[list[str], list[str]]:
     """
     Clean CC-CEDICT definitions:
     - Extract CL:... and inline (CL:...) classifiers into a dedicated simplified list.
-    - Resolve pure 'variant of ...' / 'old variant of ...' redirects when needed.
+    - Resolve pure 'variant of ...' / 'erhua variant of ...' / 'see ...' redirects cleanly
+      (tracking visited entries and preferring matching Traditional forms to avoid self-loops).
     - Clean inline 'Trad|Simp[py]' and '[py]' notation to readable 'Simp (pinyin)' / '(pinyin)'.
     """
+    if visited is None:
+        visited = set()
+
     classifiers: list[str] = []
     cleaned: list[str] = []
-    variant_refs: list[tuple[str, str]] = []
+    variant_refs: list[tuple[str | None, str, str]] = []
+    see_refs: list[tuple[str | None, str, str]] = []
 
     cl_re = re.compile(r"^CL:(.+)$")
     inline_cl_re = re.compile(r"\s*\(CL:([^)]+)\)")
     var_re = re.compile(
-        r"^(?:(?:old|archaic|ancient|Japanese|Taiwan|erhua|colloquial)\s+)?(?:variant|abbr\.|also written|same as)\s+(?:of|for)\s+([^\[\s]+)(?:\[([^\]]+)\])?",
+        r"^(?:(?:old|archaic|ancient|Japanese|Taiwan|erhua|colloquial)\s+)?(?:(?:variant|form|abbr\.)\s+(?:of|for)|also written|same as)\s+([^\[\s,;]+)(?:\[([^\]]+)\])?",
         re.IGNORECASE,
     )
+    see_re = re.compile(r"^see\s+(?:also\s+)?([^\[\s,;]+)(?:\[([^\]]+)\])?", re.IGNORECASE)
+    note_re = re.compile(r"^\(?Note:", re.IGNORECASE)
     inline_ref_re = re.compile(r"([\u4e00-\u9fff]+)\|([\u4e00-\u9fff]+)\[([^\]]+)\]")
     inline_single_re = re.compile(r"([\u4e00-\u9fff]+)\[([^\]]+)\]")
     inline_py_only_re = re.compile(r"\[([A-Za-z0-9:\s]+)\]")
+
+    def norm_ref_py(py_str: str) -> str:
+        return re.sub(r"\s*:\s*", ":", py_str).strip().lower()
 
     def extract_cls(cl_body: str) -> None:
         for item in cl_body.split(","):
@@ -245,6 +257,8 @@ def clean_cedict_defs(
 
     def prettify_inline(text: str) -> str:
         text = text.replace("\xa0", " ")
+        # Normalize occasional CC-CEDICT typos like "[nu : 3 hai2]"
+        text = re.sub(r"\[([^\]]*)\]", lambda m: "[" + re.sub(r"\s*:\s*", ":", m.group(1)) + "]", text)
         # Extract any inline parenthetical (CL:...) first
         for m_icl in inline_cl_re.finditer(text):
             extract_cls(m_icl.group(1))
@@ -261,27 +275,73 @@ def clean_cedict_defs(
             extract_cls(m_cl.group(1))
             continue
 
-        m_var = var_re.match(d)
-        if m_var:
-            ref_tok = m_var.group(1)
-            ref_py = m_var.group(2) or ""
-            ref_simp = ref_tok.split("|")[1] if "|" in ref_tok else ref_tok
-            variant_refs.append((ref_simp, ref_py))
+        if note_re.match(d):
             continue
 
-        if d.lower().startswith("see also ") or d.lower().startswith("see "):
+        m_var = var_re.match(d)
+        if m_var:
+            ref_tok = m_var.group(1).strip()
+            ref_py = norm_ref_py(m_var.group(2) or "")
+            if "|" in ref_tok:
+                ref_trad, ref_simp = ref_tok.split("|", 1)
+            else:
+                ref_trad, ref_simp = None, ref_tok
+            variant_refs.append((ref_trad, ref_simp, ref_py))
+            continue
+
+        m_see = see_re.match(d)
+        if m_see:
+            ref_tok = m_see.group(1).strip()
+            ref_py = norm_ref_py(m_see.group(2) or "")
+            if "|" in ref_tok:
+                ref_trad, ref_simp = ref_tok.split("|", 1)
+            else:
+                ref_trad, ref_simp = None, ref_tok
+            see_refs.append((ref_trad, ref_simp, ref_py))
             continue
 
         p = prettify_inline(d)
         if p:
             cleaned.append(p)
 
-    # If no real definitions survived, resolve variant redirects!
-    if not cleaned and variant_refs and depth < 2:
-        for ref_simp, ref_py in variant_refs:
-            for trad, simp, py, rdefs in cedict_by_simp.get(ref_simp, []):
-                if not ref_py or py.lower() == ref_py.lower():
-                    sub_defs, sub_cls = clean_cedict_defs(rdefs, cedict_exact, cedict_by_simp, depth + 1)
+    # If no real definitions survived, resolve variant / erhua / see redirects cleanly!
+    def _resolve_refs(refs: list[tuple[str | None, str, str]]) -> None:
+        for ref_trad, ref_simp, ref_py in refs:
+            cands = list(cedict_by_simp.get(ref_simp, []))
+            if not cands:
+                continue
+            # Prefer exact Traditional match (e.g. 夥伴 over 伙伴, 記錄 over 紀錄) first!
+            if ref_trad:
+                cands.sort(key=lambda r: (0 if r[0] == ref_trad else 1))
+            for trad, simp, py, rdefs in cands:
+                rec_key = (trad, simp, py)
+                if rec_key in visited:
+                    continue
+                if ref_py and norm_ref_py(py) != ref_py:
+                    continue
+                sub_defs, sub_cls = clean_cedict_defs(
+                    rdefs, cedict_exact, cedict_by_simp, depth + 1, visited | {rec_key}
+                )
+                for sd in sub_defs:
+                    if sd not in cleaned:
+                        cleaned.append(sd)
+                for sc in sub_cls:
+                    if sc not in classifiers:
+                        classifiers.append(sc)
+                if cleaned:
+                    return
+            # Retry without strict pinyin tone match if tone differed (e.g. neutral tone / erhua)
+            if not cleaned and ref_py:
+                ref_bare = re.sub(r"[\s1-5]", "", ref_py)
+                for trad, simp, py, rdefs in cands:
+                    rec_key = (trad, simp, py)
+                    if rec_key in visited:
+                        continue
+                    if re.sub(r"[\s1-5]", "", norm_ref_py(py)) != ref_bare:
+                        continue
+                    sub_defs, sub_cls = clean_cedict_defs(
+                        rdefs, cedict_exact, cedict_by_simp, depth + 1, visited | {rec_key}
+                    )
                     for sd in sub_defs:
                         if sd not in cleaned:
                             cleaned.append(sd)
@@ -289,14 +349,18 @@ def clean_cedict_defs(
                         if sc not in classifiers:
                             classifiers.append(sc)
                     if cleaned:
-                        break
-            if cleaned:
-                break
+                        return
 
-    # Final fallback: keep prettified raw non-CL defs
-    if not cleaned:
+    if not cleaned and depth < 3:
+        if variant_refs:
+            _resolve_refs(variant_refs)
+        if not cleaned and see_refs:
+            _resolve_refs(see_refs)
+
+    # Final fallback: keep prettified raw non-CL defs (only at top level so recursion knows it failed)
+    if not cleaned and depth == 0:
         for d in defs:
-            if not d.startswith("CL:"):
+            if not d.startswith("CL:") and not note_re.match(d):
                 p = prettify_inline(d)
                 if p:
                     cleaned.append(p)
@@ -892,11 +956,18 @@ def build_datasets():
     # Precompute pronunciations & meanings for all 3,000 hanzi (needed for component annotations & similar chars)
     hanzi_prons_map: dict[str, list[dict[str, Any]]] = {}
     hanzi_meaning_map: dict[str, str] = {}
+    hanzi_meanings_list_map: dict[str, list[str]] = {}
+    hanzi_explanation_map: dict[str, str | None] = {}
     hanzi_trad_map: dict[str, tuple[str, list[str]]] = {}
     for ch in ordered_hanzi_chars:
-        prons, summary, trads = get_hanzi_pronunciations(ch)
-        hanzi_prons_map[ch] = prons
-        hanzi_meaning_map[ch] = summary
+        raw_prons, raw_summary, trads = get_hanzi_pronunciations(ch)
+        clean_summary, clean_meanings, clean_expl, clean_prons = clean_hanzi_meaning(
+            ch, raw_summary, raw_prons
+        )
+        hanzi_prons_map[ch] = clean_prons
+        hanzi_meaning_map[ch] = clean_summary
+        hanzi_meanings_list_map[ch] = clean_meanings
+        hanzi_explanation_map[ch] = clean_expl
         primary_trad = trads[0] if trads else ch
         hanzi_trad_map[ch] = (primary_trad, trads if trads else [primary_trad])
 
@@ -1075,6 +1146,8 @@ def build_datasets():
             "pinyin": [p["pinyin"] for p in prons],
             "pinyinNumbered": [p["numbered"] for p in prons],
             "meaning": hanzi_meaning_map[ch],
+            "meanings": hanzi_meanings_list_map[ch],
+            "explanation": hanzi_explanation_map[ch],
             "pronunciations": prons,
             "radical": {
                 "symbol": rad_sym,
@@ -1490,8 +1563,8 @@ def build_datasets():
         "L7-2774": ["yard (unit of length)", "size (clothing/shoes)", "classifier for separate matters (一码事)"],  # 码 M
     }
 
-    def resolve_vocab_defs_and_py(pv: dict[str, Any]) -> tuple[list[dict[str, str]], list[str], list[str], int]:
-        """Resolve accurate pronunciations, cleaned definitions, classifiers, and frequency."""
+    def resolve_vocab_defs_and_py(pv: dict[str, Any]) -> tuple[list[dict[str, str]], list[str], str | None, list[str], int]:
+        """Resolve accurate pronunciations, cleaned learner definitions, explanation, classifiers, and frequency."""
         term = pv["term"]
         trad = pv["traditional"]
         ck = pv["cedict_key"]
@@ -1529,13 +1602,15 @@ def build_datasets():
 
         # Primary pronunciation from matched CEDICT (best syllable spacing + exact numbers) or syllabus
         if matched_recs:
-            for _, _, py_raw, raw_defs in matched_recs:
+            for m_trad, m_simp, py_raw, raw_defs in matched_recs:
                 py_num = normalize_numbered_pinyin(py_raw)
                 py_marked = numbered_to_marked(py_num)
                 if py_num.lower() not in seen_py_num:
                     seen_py_num.add(py_num.lower())
                     prons.append({"pinyin": py_marked, "numbered": py_num})
-                c_defs, c_cls = clean_cedict_defs(raw_defs, cedict_exact, cedict_by_simp)
+                c_defs, c_cls = clean_cedict_defs(
+                    raw_defs, cedict_exact, cedict_by_simp, visited={(m_trad, m_simp, py_raw)}
+                )
                 for d in c_defs:
                     if d not in defs:
                         defs.append(d)
@@ -1589,13 +1664,15 @@ def build_datasets():
             for form in complete_hsk[term].get("forms", []):
                 defs.extend(form.get("meanings", []))
 
-        defs = list(dict.fromkeys(d.strip() for d in defs if d and d.strip()))[:8]
+        defs = list(dict.fromkeys(d.strip() for d in defs if d and d.strip()))
+        pos_list = parse_pos(pv["pos_raw"])
+        clean_defs, explanation = clean_vocab_definitions(pv["id"], term, defs, pos_list)
 
         freq = 99999
         if term in complete_hsk and complete_hsk[term].get("frequency"):
             freq = int(complete_hsk[term]["frequency"])
 
-        return prons, defs, classifiers, freq
+        return prons, clean_defs, explanation, classifiers, freq
 
     # -----------------------------------------------------------------------
     # Helper: Pinyin generation for Tatoeba sentences
@@ -1972,7 +2049,7 @@ def build_datasets():
     zero_def_ids: list[tuple[str, str, str]] = []
 
     for pv in parsed_vocab:
-        prons, defs, classifiers, freq = resolve_vocab_defs_and_py(pv)
+        prons, defs, explanation, classifiers, freq = resolve_vocab_defs_and_py(pv)
         hanzi_list = [ch for ch in CJK_CHAR_RE.findall(pv["term"]) if ch in hsk_char_set]
         max_hz_order = max((hanzi_order_map[ch] for ch in hanzi_list), default=0)
         examples = select_examples_for_vocab(pv, prons, max_examples=3)
@@ -1994,6 +2071,7 @@ def build_datasets():
             "pinyinNumbered": [p["numbered"] for p in prons],
             "pronunciations": prons,
             "definitions": defs,
+            "explanation": explanation,
             "classifiers": classifiers,
             "hanzi": hanzi_list,
             "maxHanziOrder": max_hz_order,

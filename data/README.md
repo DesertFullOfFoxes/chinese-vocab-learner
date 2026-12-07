@@ -79,7 +79,9 @@ All three datasets are verified by `scripts/validate_dataset.py` to uphold stric
   "frequency": 14,
   "pinyin": ["qǐng"],
   "pinyinNumbered": ["qing3"],
-  "meaning": "to ask, to request; to invite; please",
+  "meaning": "to ask; to request; to invite",
+  "meanings": ["to ask", "to request", "to invite", "please"],
+  "explanation": null,
   "pronunciations": [
     {
       "pinyin": "qǐng",
@@ -146,6 +148,7 @@ All three datasets are verified by `scripts/validate_dataset.py` to uphold stric
     { "pinyin": "ér zi", "numbered": "er2 zi5" }
   ],
   "definitions": ["son"],
+  "explanation": null,
   "classifiers": ["个"],
   "hanzi": ["儿", "子"],
   "frequency": 1356,
@@ -162,6 +165,8 @@ All three datasets are verified by `scripts/validate_dataset.py` to uphold stric
 }
 ```
 
+- `definitions`: 1–4 concise, easy-to-type primary English meanings (cleaned of dictionary shorthand, slang, archaic trivia, and parenthetical clutter).
+- `explanation`: Optional tutor note (`string | null`) capturing grammar usage, register (formal/colloquial/idiom), measure-word scope, or broader/secondary meanings that cannot be distilled into a few words.
 - Optional fields when applicable: `display` (syllabus notation such as `第（第二）` or `…极了`), `variants` (e.g., `["爸"]`, `["有一点儿"]`), `affixExample` (e.g., `"第二"`).
 - `examples`: **100% coverage** across all 11,092 entries (26,318 total sentences: 6,678 entries with 3 examples, 1,870 with 2, and 2,544 with 1).
 - Homographs with distinct readings, Traditional forms, or parts of speech introduced at different HSK levels (e.g., `地` `de` vs `dì`, `面` face vs `麵` noodles, `毛` jiao vs hair, `打` hit vs dozen vs from) are cleanly disambiguated with distinct definitions and matching examples.

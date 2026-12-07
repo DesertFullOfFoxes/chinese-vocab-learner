@@ -1,0 +1,291 @@
+import type { CurriculumData } from "../lib/curriculum";
+import type { StudyItem, UserSettings } from "../lib/types";
+
+export type InfoSection =
+  | "all"
+  | "components"
+  | "meaning"
+  | "reading"
+  | "vocab"
+  | "similar"
+  | "examples"
+  | "hanzi";
+
+interface ItemInfoPanelProps {
+  item: StudyItem;
+  curriculum: CurriculumData;
+  settings: UserSettings;
+  section?: InfoSection;
+  compact?: boolean;
+  onInspectChar?: (hanziChar: string) => void;
+}
+
+export function ItemInfoPanel({
+  item,
+  curriculum,
+  settings,
+  section = "all",
+  compact = false,
+  onInspectChar,
+}: ItemInfoPanelProps) {
+  if (item.kind === "hanzi") {
+    const h = item.data;
+    const radLookup = curriculum.radicalsBySymbol;
+
+    const showComponents = section === "all" || section === "components";
+    const showMeaning = section === "all" || section === "meaning";
+    const showReading = section === "reading";
+    const showVocab = section === "vocab";
+    const showSimilar = section === "similar";
+
+    return (
+      <div className={`info-wrap ${compact ? "compact" : ""}`}>
+        {showMeaning && (
+          <div className="info-block">
+            <div className="info-heading">
+              {section === "all" ? "Meaning & Reading" : "Meaning"}
+            </div>
+            <div className="info-main-text" style={{ fontWeight: 600 }}>
+              {section === "all" ? `${h.pinyin.join(" · ")} — ${h.meaning}` : h.meaning}
+            </div>
+            {h.pronunciations.length > 1 && (
+              <div className="clean-list" style={{ marginTop: 4 }}>
+                {h.pronunciations.map((pr) => (
+                  <div className="clean-row" key={pr.numbered}>
+                    <span style={{ minWidth: 52, color: "var(--text-muted)", fontWeight: 600 }}>
+                      {pr.pinyin}
+                    </span>
+                    <span>{pr.definitions.join("; ")}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {h.explanation && (
+              <div className="info-sub-text" style={{ marginTop: 6, lineHeight: 1.55 }}>
+                {h.explanation}
+              </div>
+            )}
+            {h.etymology?.hint && (
+              <div className="info-sub-text" style={{ marginTop: 4 }}>
+                Etymology: {h.etymology.hint}
+              </div>
+            )}
+          </div>
+        )}
+
+        {showReading && (
+          <div className="info-block">
+            <div className="info-heading">Reading (Pinyin)</div>
+            <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 600 }}>
+              {h.pinyin.join(" · ")}
+            </div>
+            {h.etymology?.phonetic && (
+              <div className="info-sub-text">
+                Phonetic component: <strong className="cjk">{h.etymology.phonetic}</strong>
+              </div>
+            )}
+            {h.exampleVocab.length > 0 && (
+              <div style={{ marginTop: 12 }}>
+                <div className="info-heading" style={{ marginBottom: 6 }}>
+                  Used in Vocab
+                </div>
+                <div className="clean-list">
+                  {h.exampleVocab.slice(0, 4).map((ev) => (
+                    <div className="clean-row" key={ev.id}>
+                      <span className="browse-term vocab">{ev.term}</span>
+                      <div>
+                        <strong>{ev.pinyin}</strong>{" "}
+                        <span className="info-sub-text">{ev.meaning}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {showComponents && (
+          <div className="info-block">
+            <div className="info-heading">
+              Components · {h.decomposition.structure}
+            </div>
+            <div className="clean-list">
+              {h.decomposition.components.map((comp, idx) => {
+                const radInfo = radLookup.get(comp.symbol);
+                return (
+                  <div className="clean-row" key={`${comp.symbol}-${idx}`}>
+                    <span className="clean-glyph neutral">{comp.symbol}</span>
+                    <div>
+                      <div>
+                        <strong>{comp.meaning}</strong>
+                        {comp.pinyin && (
+                          <span className="info-sub-text" style={{ marginLeft: 8 }}>
+                            {comp.pinyin}
+                          </span>
+                        )}
+                        {comp.role !== "component" && (
+                          <span className="role-label">{comp.role}</span>
+                        )}
+                      </div>
+                      {radInfo?.mnemonicHint && (
+                        <div className="info-sub-text" style={{ marginTop: 2 }}>
+                          {radInfo.mnemonicHint}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {showVocab && h.exampleVocab.length > 0 && (
+          <div className="info-block">
+            <div className="clean-list">
+              {h.exampleVocab.map((ev) => (
+                <div className="clean-row" key={ev.id}>
+                  <span className="browse-term vocab">{ev.term}</span>
+                  <div>
+                    <strong>{ev.pinyin}</strong>{" "}
+                    <span className="info-sub-text">{ev.meaning}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {showSimilar && h.similar.length > 0 && (
+          <div className="info-block">
+            <div className="clean-list">
+              {h.similar.map((sim) => {
+                const a = sim.differentiator.thisHas.join(" ");
+                const b = sim.differentiator.otherHas.join(" ");
+                return (
+                  <button
+                    type="button"
+                    key={sim.hanzi}
+                    className="clean-row-btn"
+                    onClick={() => onInspectChar?.(sim.hanzi)}
+                  >
+                    <span className="clean-glyph neutral">{sim.hanzi}</span>
+                    <div>
+                      <div>
+                        <strong>{sim.pinyin}</strong>{" "}
+                        <span className="info-sub-text">{sim.meaning}</span>
+                      </div>
+                      {(a || b) && (
+                        <div className="info-sub-text cjk" style={{ fontSize: "0.8rem" }}>
+                          {h.hanzi} has {a || "—"} · {sim.hanzi} has {b || "—"}
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Vocab
+  const v = item.data;
+  const showMeaning = section === "all" || section === "meaning";
+  const showReading = section === "reading";
+  const showExamples = section === "all" || section === "examples";
+  const showHanzi = section === "hanzi";
+
+  return (
+    <div className={`info-wrap ${compact ? "compact" : ""}`}>
+      {showMeaning && (
+        <div className="info-block">
+          <div className="info-heading">
+            {section === "all" ? "Meaning & Reading" : "Meaning"}
+            {v.pos.length > 0 ? ` · ${v.pos.join(", ")}` : ""}
+          </div>
+          <div className="info-main-text" style={{ fontWeight: 600 }}>
+            {section === "all"
+              ? `${v.pinyin.join(" · ")} — ${v.definitions.join("; ")}`
+              : v.definitions.join("; ")}
+          </div>
+          {v.explanation && (
+            <div className="info-sub-text" style={{ marginTop: 6, lineHeight: 1.55 }}>
+              {v.explanation}
+            </div>
+          )}
+          {(v.classifiers.length > 0 ||
+            (settings.showTraditional && v.traditional !== v.term) ||
+            (v.variants && v.variants.length > 0)) && (
+            <div className="info-sub-text">
+              {[
+                v.classifiers.length > 0 ? `CL: ${v.classifiers.join(", ")}` : "",
+                settings.showTraditional && v.traditional !== v.term
+                  ? `Trad: ${v.traditional}`
+                  : "",
+                v.variants && v.variants.length > 0
+                  ? `Variants: ${v.variants.join(", ")}`
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </div>
+          )}
+        </div>
+      )}
+
+      {showReading && (
+        <div className="info-block">
+          <div className="info-heading">Reading (Pinyin)</div>
+          <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 600 }}>
+            {v.pinyin.join(" · ")}
+          </div>
+        </div>
+      )}
+
+      {showExamples && v.examples.length > 0 && (
+        <div className="info-block">
+          {section === "all" && <div className="info-heading">Examples</div>}
+          <div>
+            {v.examples.slice(0, section === "all" ? 2 : 3).map((ex, i) => (
+              <div className="example-block" key={i}>
+                <div className="example-zh">{ex.zh}</div>
+                {settings.showExamplePinyin && (
+                  <div className="example-py">{ex.pinyin}</div>
+                )}
+                <div className="example-en">{ex.en}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {showHanzi && v.hanzi.length > 0 && (
+        <div className="info-block">
+          <div className="clean-list">
+            {v.hanzi.map((ch, idx) => {
+              const hz = curriculum.hanziByChar.get(ch);
+              return (
+                <button
+                  type="button"
+                  key={`${ch}-${idx}`}
+                  className="clean-row-btn"
+                  onClick={() => onInspectChar?.(ch)}
+                >
+                  <span className="clean-glyph">{ch}</span>
+                  <div>
+                    <strong>{hz?.pinyin[0] ?? ""}</strong>{" "}
+                    <span className="info-sub-text">{hz?.meaning ?? ""}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
