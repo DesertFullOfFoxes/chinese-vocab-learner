@@ -151,9 +151,11 @@ export function VocabApp() {
     [user],
   )
 
-  // Initial load: curriculum + local cache + Payload Cloud state + Anki progress file
+  // Initial load: curriculum & local cache immediately; Payload Cloud state in background (never blocks UI)
   useEffect(() => {
     let cancelled = false
+    let cloudHydrated = false
+
     // Hydrate local browser cache immediately for instant render
     const localSrs = loadLocalSrs()
     const localSettings = loadLocalSettings()
@@ -164,99 +166,117 @@ export function VocabApp() {
     setNotesMap(localNotes)
     setStats(localStats)
 
-    Promise.all([
-      loadCurriculum(),
-      loadAnkiProgress(),
-      fetch('/study-api/state')
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-    ])
-      .then(([curr, anki, cloud]) => {
-        if (cancelled) return
+    const curriculumReady = Promise.all([loadCurriculum(), loadAnkiProgress()])
+      .then(([curr, anki]) => {
+        if (cancelled) return null
         setCurriculum(curr)
-        if (anki) setAnkiProgress(anki)
-
-        if (cloud?.authenticated && cloud.user) {
-          setUser(cloud.user)
-          const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
-          const hasCloudData = Object.keys(cloudSrs).length > 0 || cloud.hasCloudProfile
-
-          if (hasCloudData) {
-            setSrsMap(cloudSrs)
-            saveLocalSrs(cloudSrs)
-            if (cloud.settings) {
-              setSettings(cloud.settings)
-              saveLocalSettings(cloud.settings)
-            }
-            if (cloud.stats) {
-              setStats(cloud.stats)
-              saveLocalStats(cloud.stats)
-            }
-            if (cloud.notes) {
-              setNotesMap(cloud.notes)
-              saveLocalNotes(cloud.notes)
-            }
-            setSyncStatus('saved')
-          } else if (Object.keys(localSrs).length > 0) {
-            // Migrate existing local guest progress & custom definitions into freshly authenticated cloud profile
-            const buckets = groupRecordsByBucket(localSrs, curr)
-            fetch('/study-api/sync', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                settings: localSettings,
-                stats: localStats,
-                learnedCount: Object.keys(localSrs).length,
-                buckets,
-              }),
-            })
-              .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
-              .catch(() => setSyncStatus('error'))
-            for (const localNote of Object.values(localNotes)) {
-              if (localNote.customSynonyms?.trim() || localNote.mnemonic?.trim()) {
-                void fetch('/study-api/note', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    itemKey: localNote.itemKey,
-                    term: localNote.term,
-                    customSynonyms: localNote.customSynonyms ?? '',
-                    mnemonic: localNote.mnemonic ?? '',
-                  }),
-                }).catch(() => undefined)
-              }
-            }
-          } else if (anki) {
-            // Fresh account with no saved progress yet: seed lossless Anki FSRS progress
+        if (anki) {
+          setAnkiProgress(anki)
+          // Fresh local guest browser session: seed from anki_progress.json immediately unless cloud already hydrated
+          if (!cloudHydrated && !hasLocalSrs()) {
             const seeded = buildFsrsMapFromAnki(anki, true)
             setSrsMap(seeded)
             saveLocalSrs(seeded)
-            const buckets = groupRecordsByBucket(seeded, curr)
-            fetch('/study-api/sync', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                settings: localSettings,
-                stats: localStats,
-                learnedCount: Object.keys(seeded).length,
-                buckets,
-              }),
-            })
-              .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
-              .catch(() => setSyncStatus('error'))
           }
-        } else if (!hasLocalSrs() && anki) {
-          // Fresh local guest browser session: seed from anki_progress.json
-          const seeded = buildFsrsMapFromAnki(anki, true)
-          setSrsMap(seeded)
-          saveLocalSrs(seeded)
         }
+        return { curr, anki }
       })
       .catch((err) => {
         if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err))
+        return null
       })
+
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 12_000)
+
+    fetch('/study-api/state', { signal: controller.signal, cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .finally(() => window.clearTimeout(timeoutId))
+      .then(async (cloud) => {
+        if (cancelled || !cloud?.authenticated || !cloud.user) return
+        cloudHydrated = true
+        setUser(cloud.user)
+        const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
+        const hasCloudData = Object.keys(cloudSrs).length > 0 || cloud.hasCloudProfile
+
+        if (hasCloudData) {
+          setSrsMap(cloudSrs)
+          saveLocalSrs(cloudSrs)
+          if (cloud.settings) {
+            setSettings(cloud.settings)
+            saveLocalSettings(cloud.settings)
+          }
+          if (cloud.stats) {
+            setStats(cloud.stats)
+            saveLocalStats(cloud.stats)
+          }
+          if (cloud.notes) {
+            setNotesMap(cloud.notes)
+            saveLocalNotes(cloud.notes)
+          }
+          setSyncStatus('saved')
+          return
+        }
+
+        const ready = await curriculumReady
+        if (cancelled || !ready) return
+        const { curr, anki } = ready
+
+        if (Object.keys(localSrs).length > 0) {
+          // Migrate existing local guest progress & custom definitions into freshly authenticated cloud profile
+          const buckets = groupRecordsByBucket(localSrs, curr)
+          fetch('/study-api/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              settings: localSettings,
+              stats: localStats,
+              learnedCount: Object.keys(localSrs).length,
+              buckets,
+            }),
+          })
+            .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
+            .catch(() => setSyncStatus('error'))
+          for (const localNote of Object.values(localNotes)) {
+            if (localNote.customSynonyms?.trim() || localNote.mnemonic?.trim()) {
+              void fetch('/study-api/note', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  itemKey: localNote.itemKey,
+                  term: localNote.term,
+                  customSynonyms: localNote.customSynonyms ?? '',
+                  mnemonic: localNote.mnemonic ?? '',
+                }),
+              }).catch(() => undefined)
+            }
+          }
+        } else if (anki) {
+          // Fresh account with no saved progress yet: seed lossless Anki FSRS progress
+          const seeded = buildFsrsMapFromAnki(anki, true)
+          setSrsMap(seeded)
+          saveLocalSrs(seeded)
+          const buckets = groupRecordsByBucket(seeded, curr)
+          fetch('/study-api/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              settings: localSettings,
+              stats: localStats,
+              learnedCount: Object.keys(seeded).length,
+              buckets,
+            }),
+          })
+            .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
+            .catch(() => setSyncStatus('error'))
+        }
+      })
+
     return () => {
       cancelled = true
+      controller.abort()
+      window.clearTimeout(timeoutId)
     }
   }, [])
 
