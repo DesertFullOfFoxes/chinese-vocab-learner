@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { CurriculumData } from "../lib/curriculum";
 import type { StudyItem, UserSettings } from "../lib/types";
 import { AudioButton } from "./AudioButton";
@@ -18,7 +19,129 @@ interface ItemInfoPanelProps {
   settings: UserSettings;
   section?: InfoSection;
   compact?: boolean;
+  userDefinitions?: string[];
+  onAddUserDefinition?: (itemKey: string, rawInput: string) => void;
+  onRemoveUserDefinition?: (itemKey: string, definition: string) => void;
   onInspectChar?: (hanziChar: string) => void;
+}
+
+function UserDefinitionsRow({
+  itemKey,
+  definitions,
+  onAdd,
+  onRemove,
+}: {
+  itemKey: string;
+  definitions: string[];
+  onAdd: (itemKey: string, rawInput: string) => void;
+  onRemove: (itemKey: string, definition: string) => void;
+}) {
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setAdding(false);
+    setDraft("");
+  }, [itemKey]);
+
+  useEffect(() => {
+    if (adding) {
+      inputRef.current?.focus();
+    }
+  }, [adding]);
+
+  const commit = () => {
+    const trimmed = draft.trim();
+    if (trimmed) {
+      onAdd(itemKey, trimmed);
+    }
+    setDraft("");
+    setAdding(false);
+  };
+
+  return (
+    <div className="user-defs-section">
+      {(definitions.length > 0 || !adding) && (
+        <div className="user-defs-chips">
+          {definitions.length > 0 && (
+            <span className="user-defs-label">Your definitions</span>
+          )}
+          {definitions.map((def) => (
+            <span key={def} className="user-def-chip">
+              <span>{def}</span>
+              <button
+                type="button"
+                className="user-def-chip-remove"
+                aria-label={`Remove "${def}"`}
+                title={`Remove "${def}"`}
+                onClick={() => onRemove(itemKey, def)}
+              >
+                ×
+              </button>
+            </span>
+          ))}
+          {!adding && (
+            <button
+              type="button"
+              className="user-def-add-trigger"
+              onClick={() => setAdding(true)}
+            >
+              {definitions.length > 0 ? "+ Add" : "+ Add your own definition"}
+            </button>
+          )}
+        </div>
+      )}
+
+      {adding && (
+        <form
+          className="user-def-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            commit();
+          }}
+        >
+          <input
+            ref={inputRef}
+            type="text"
+            className="user-def-input"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                setDraft("");
+                setAdding(false);
+              }
+            }}
+            placeholder="e.g. door (comma-separated)"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+          />
+          <button
+            type="submit"
+            className="btn btn-dark btn-sm user-def-save"
+            disabled={!draft.trim()}
+          >
+            Add
+          </button>
+          <button
+            type="button"
+            className="btn-link user-def-cancel"
+            onClick={() => {
+              setDraft("");
+              setAdding(false);
+            }}
+          >
+            Cancel
+          </button>
+        </form>
+      )}
+    </div>
+  );
 }
 
 export function ItemInfoPanel({
@@ -27,6 +150,9 @@ export function ItemInfoPanel({
   settings,
   section = "all",
   compact = false,
+  userDefinitions = [],
+  onAddUserDefinition,
+  onRemoveUserDefinition,
   onInspectChar,
 }: ItemInfoPanelProps) {
   if (item.kind === "hanzi") {
@@ -49,6 +175,14 @@ export function ItemInfoPanel({
             <div className="info-main-text" style={{ fontWeight: 600 }}>
               {section === "all" ? `${h.pinyin.join(" · ")} — ${h.meaning}` : h.meaning}
             </div>
+            {onAddUserDefinition && onRemoveUserDefinition && (
+              <UserDefinitionsRow
+                itemKey={item.key}
+                definitions={userDefinitions}
+                onAdd={onAddUserDefinition}
+                onRemove={onRemoveUserDefinition}
+              />
+            )}
             {h.pronunciations.length > 1 && (
               <div className="clean-list" style={{ marginTop: 4 }}>
                 {h.pronunciations.map((pr) => (
@@ -214,6 +348,14 @@ export function ItemInfoPanel({
               ? `${v.pinyin.join(" · ")} — ${v.definitions.join("; ")}`
               : v.definitions.join("; ")}
           </div>
+          {onAddUserDefinition && onRemoveUserDefinition && (
+            <UserDefinitionsRow
+              itemKey={item.key}
+              definitions={userDefinitions}
+              onAdd={onAddUserDefinition}
+              onRemove={onRemoveUserDefinition}
+            />
+          )}
           {v.explanation && (
             <div className="info-sub-text" style={{ marginTop: 6, lineHeight: 1.55 }}>
               {v.explanation}

@@ -76,7 +76,7 @@ function hydrateAnkiRecords(records: Record<string, SrsRecord>): Record<string, 
 
 export async function loadAnkiProgress(): Promise<AnkiProgressData | null> {
   try {
-    const res = await fetch("/data/anki_progress.json");
+    const res = await fetch("/data/anki_progress.json", { cache: "no-cache" });
     if (!res.ok) return null;
     const raw = (await res.json()) as AnkiProgressData;
     return {

@@ -5,6 +5,11 @@ import { ItemDetailModal } from "./components/ItemDetailModal";
 import { LessonSession } from "./components/LessonSession";
 import { QuizEngine } from "./components/QuizEngine";
 import { SettingsModal } from "./components/SettingsModal";
+import {
+  buildPrototypeBackup,
+  downloadJsonFile,
+  parsePrototypeBackupJson,
+} from "./lib/backup";
 import { loadCurriculum, type CurriculumData } from "./lib/curriculum";
 import {
   buildSrsMapFromAnki,
@@ -20,6 +25,13 @@ import {
   SRS_STAGES,
 } from "./lib/srs";
 import type { AnkiProgressData, SrsRecord, StudyItem, UserSettings } from "./lib/types";
+import {
+  addUserDefinitions,
+  loadUserDefinitions,
+  removeUserDefinition,
+  saveUserDefinitions,
+  type UserDefinitionsMap,
+} from "./lib/userDefinitions";
 
 type ViewMode = "dashboard" | "lessons" | "reviews" | "browse" | "picker";
 
@@ -30,6 +42,9 @@ export function App() {
   const [srsMap, setSrsMap] = useState<Record<string, SrsRecord>>(() => loadSrsMap());
   const [ankiProgress, setAnkiProgress] = useState<AnkiProgressData | null>(null);
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
+  const [userDefinitions, setUserDefinitions] = useState<UserDefinitionsMap>(() =>
+    loadUserDefinitions()
+  );
 
   const [view, setView] = useState<ViewMode>("dashboard");
   const [browseHsk, setBrowseHsk] = useState<string>("all");
@@ -91,6 +106,22 @@ export function App() {
   const handleUpdateSettings = useCallback((next: UserSettings) => {
     setSettings(next);
     saveSettings(next);
+  }, []);
+
+  const handleAddUserDefinition = useCallback((itemKey: string, rawInput: string) => {
+    setUserDefinitions((prev) => {
+      const { nextMap, added } = addUserDefinitions(prev, itemKey, rawInput);
+      if (added.length > 0) saveUserDefinitions(nextMap);
+      return nextMap;
+    });
+  }, []);
+
+  const handleRemoveUserDefinition = useCallback((itemKey: string, definition: string) => {
+    setUserDefinitions((prev) => {
+      const next = removeUserDefinition(prev, itemKey, definition);
+      if (next !== prev) saveUserDefinitions(next);
+      return next;
+    });
   }, []);
 
   const nextLessonBatch = useMemo(() => {
@@ -233,6 +264,39 @@ export function App() {
     [ankiProgress]
   );
 
+  const handleExportProgress = useCallback(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    const backup = buildPrototypeBackup(srsMap, userDefinitions, settings);
+    downloadJsonFile(backup, `chinese-vocab-progress-${today}.json`);
+  }, [srsMap, userDefinitions, settings]);
+
+  const handleImportProgress = useCallback((rawText: string): string => {
+    const imported = parsePrototypeBackupJson(rawText);
+    saveSrsMap(imported.srsMap);
+    setSrsMap(imported.srsMap);
+
+    if (imported.userDefinitions) {
+      saveUserDefinitions(imported.userDefinitions);
+      setUserDefinitions(imported.userDefinitions);
+    }
+
+    if (imported.settings) {
+      saveSettings(imported.settings);
+      setSettings(imported.settings);
+    }
+
+    setNowTick(Date.now());
+    setView("dashboard");
+
+    const defSuffix =
+      imported.defItemCount > 0
+        ? ` and ${imported.defItemCount} custom definition ${
+            imported.defItemCount === 1 ? "entry" : "entries"
+          }`
+        : "";
+    return `Imported ${imported.itemCount.toLocaleString()} items${defSuffix}.`;
+  }, []);
+
   const handleResetProgress = useCallback(() => {
     saveSrsMap({});
     setSrsMap({});
@@ -334,6 +398,7 @@ export function App() {
             mode={view}
             curriculum={curriculum}
             srsMap={srsMap}
+            userDefinitions={userDefinitions}
             initialHsk={browseHsk}
             onSelectItem={setInspectedItem}
             onStartCustomLesson={startCustomLessons}
@@ -347,6 +412,9 @@ export function App() {
           batch={activeLessonBatch}
           curriculum={curriculum}
           settings={settings}
+          userDefinitions={userDefinitions}
+          onAddUserDefinition={handleAddUserDefinition}
+          onRemoveUserDefinition={handleRemoveUserDefinition}
           onGraduateItem={handleGraduateItem}
           onExit={() => {
             setNowTick(Date.now());
@@ -363,6 +431,9 @@ export function App() {
           items={activeReviewBatch}
           curriculum={curriculum}
           settings={settings}
+          userDefinitions={userDefinitions}
+          onAddUserDefinition={handleAddUserDefinition}
+          onRemoveUserDefinition={handleRemoveUserDefinition}
           previewItemOutcome={previewReviewOutcome}
           onItemComplete={handleReviewOutcome}
           onExit={() => {
@@ -379,6 +450,9 @@ export function App() {
           curriculum={curriculum}
           settings={settings}
           isLearned={(srsMap[inspectedItem.key]?.stage ?? 0) >= 1}
+          userDefinitions={userDefinitions[inspectedItem.key] ?? []}
+          onAddUserDefinition={handleAddUserDefinition}
+          onRemoveUserDefinition={handleRemoveUserDefinition}
           onLearn={() => {
             const batch: StudyItem[] = [];
             const added = new Set<string>();
@@ -407,6 +481,8 @@ export function App() {
           ankiProgress={ankiProgress}
           onUpdateSettings={handleUpdateSettings}
           onImportAnki={handleImportAnki}
+          onExportProgress={handleExportProgress}
+          onImportProgress={handleImportProgress}
           onMakeAllDue={handleMakeAllDue}
           onFastForwardQueue={handleFastForwardQueue}
           onResetProgress={handleResetProgress}

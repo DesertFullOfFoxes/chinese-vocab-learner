@@ -843,6 +843,32 @@ button {
 .answer-note.correct { color: var(--correct); font-weight: 500; }
 .answer-note.incorrect { color: var(--incorrect); font-weight: 500; }
 
+/* One-click "Add <answer> & accept" pill on missed Meaning reviews */
+.quick-add-def-wrap {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.quick-add-def-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.quick-add-def-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--text-muted);
+}
+
 /* Quick Pinyin tone bar (huge win on iPhone — avoids switching to the 123 keyboard) */
 .tone-bar {
   display: grid;
@@ -1054,6 +1080,109 @@ button {
 .info-sub-text {
   font-size: 0.88rem;
   color: var(--text-muted);
+}
+
+/* Inline custom user definitions inside Meaning sections */
+.user-defs-section {
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-defs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.user-defs-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-faint);
+  margin-right: 2px;
+}
+
+.user-def-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.user-def-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.user-def-chip-remove:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.user-def-add-trigger {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.user-def-add-trigger:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+  background: var(--surface-subtle);
+}
+
+.user-def-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.user-def-input {
+  flex: 1 1 200px;
+  max-width: 300px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.user-def-input:focus {
+  border-color: var(--text);
+}
+
+.browse-user-defs {
+  color: var(--text-muted);
+  font-style: italic;
 }
 
 .clean-list {
@@ -1654,6 +1783,36 @@ button {
   .answer-note {
     margin-top: 8px;
     font-size: 0.82rem;
+  }
+
+  .quick-add-def-btn {
+    min-height: 38px;
+    padding: 6px 14px;
+    font-size: 0.84rem;
+  }
+
+  .user-def-chip {
+    padding: 4px 6px 4px 11px;
+    font-size: 0.86rem;
+  }
+
+  .user-def-chip-remove {
+    width: 24px;
+    height: 24px;
+    font-size: 1rem;
+  }
+
+  .user-def-add-trigger {
+    min-height: 36px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+  }
+
+  .user-def-input {
+    max-width: none;
+    font-size: 16px;
+    min-height: 40px;
+    padding: 8px 11px;
   }
 
   .stage-controls {

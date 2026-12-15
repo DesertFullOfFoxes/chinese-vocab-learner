@@ -13,6 +13,9 @@ interface ItemDetailModalProps {
   curriculum: CurriculumData;
   settings: UserSettings;
   isLearned: boolean;
+  userDefinitions: string[];
+  onAddUserDefinition: (itemKey: string, rawInput: string) => void;
+  onRemoveUserDefinition: (itemKey: string, definition: string) => void;
   onLearn: () => void;
   onInspectChar: (hanziChar: string) => void;
   onClose: () => void;
@@ -23,6 +26,9 @@ export function ItemDetailModal({
   curriculum,
   settings,
   isLearned,
+  userDefinitions,
+  onAddUserDefinition,
+  onRemoveUserDefinition,
   onLearn,
   onInspectChar,
   onClose,
@@ -55,6 +61,15 @@ export function ItemDetailModal({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
@@ -119,6 +134,9 @@ export function ItemDetailModal({
             settings={settings}
             section={activeTab}
             compact
+            userDefinitions={userDefinitions}
+            onAddUserDefinition={onAddUserDefinition}
+            onRemoveUserDefinition={onRemoveUserDefinition}
             onInspectChar={onInspectChar}
           />
         </div>

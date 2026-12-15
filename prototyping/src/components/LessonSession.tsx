@@ -6,6 +6,7 @@ import {
   type CurriculumData,
 } from "../lib/curriculum";
 import type { StudyItem, UserSettings } from "../lib/types";
+import type { UserDefinitionsMap } from "../lib/userDefinitions";
 import { AudioButton } from "./AudioButton";
 import { ItemInfoPanel, type InfoSection } from "./ItemInfoPanel";
 import { QuizEngine } from "./QuizEngine";
@@ -14,6 +15,9 @@ interface LessonSessionProps {
   batch: StudyItem[];
   curriculum: CurriculumData;
   settings: UserSettings;
+  userDefinitions: UserDefinitionsMap;
+  onAddUserDefinition: (itemKey: string, rawInput: string) => void;
+  onRemoveUserDefinition: (itemKey: string, definition: string) => void;
   onGraduateItem: (item: StudyItem) => { prevStage?: number; nextStage?: number };
   onExit: () => void;
   onStartNextBatch: () => void;
@@ -55,6 +59,9 @@ export function LessonSession({
   batch,
   curriculum,
   settings,
+  userDefinitions,
+  onAddUserDefinition,
+  onRemoveUserDefinition,
   onGraduateItem,
   onExit,
   onStartNextBatch,
@@ -100,6 +107,15 @@ export function LessonSession({
   useEffect(() => {
     if (phase !== "study" || batch.length === 0) return;
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
         stepForward();
@@ -136,6 +152,9 @@ export function LessonSession({
         items={batch}
         curriculum={curriculum}
         settings={settings}
+        userDefinitions={userDefinitions}
+        onAddUserDefinition={onAddUserDefinition}
+        onRemoveUserDefinition={onRemoveUserDefinition}
         onItemComplete={(doneItem) => onGraduateItem(doneItem)}
         onExit={onExit}
         onStartNextLessons={onStartNextBatch}
@@ -226,6 +245,9 @@ export function LessonSession({
           settings={settings}
           section={activeTab?.id ?? "meaning"}
           compact
+          userDefinitions={userDefinitions[item.key] ?? []}
+          onAddUserDefinition={onAddUserDefinition}
+          onRemoveUserDefinition={onRemoveUserDefinition}
           onInspectChar={onInspectChar}
         />
       </div>

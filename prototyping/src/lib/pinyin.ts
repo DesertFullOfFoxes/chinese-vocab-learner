@@ -114,10 +114,14 @@ export function convertInlinePinyin(raw: string): string {
   return text;
 }
 
+const MAX_SEGMENTATIONS = 48;
+const STANDALONE_NASALS = new Set(["m", "n", "ng", "hm", "hng"]);
+
 /**
- * Parse a Pinyin string (tone-marked, numbered, spaced, or concatenated) into syllables.
+ * Parse a Pinyin string (tone-marked, numbered, spaced, or concatenated) into
+ * all valid syllable segmentations, ranked by natural Mandarin onset preference.
  */
-export function parsePinyin(input: string): ParsedSyllable[] | null {
+export function parsePinyinAll(input: string): ParsedSyllable[][] {
   const cleaned = input
     .trim()
     .toLowerCase()
@@ -126,87 +130,132 @@ export function parsePinyin(input: string): ParsedSyllable[] | null {
     .replace(/[’']/g, " ")
     .replace(/[-·.,!?;:()（）…]/g, " ");
 
-  if (!cleaned) return null;
+  if (!cleaned) return [];
 
   const chunks = cleaned.split(/\s+/).filter(Boolean);
-  const result: ParsedSyllable[] = [];
+  let combinations: ParsedSyllable[][] = [[]];
 
   for (const chunk of chunks) {
-    const parsedChunk = parseChunk(chunk);
-    if (!parsedChunk) return null;
-    result.push(...parsedChunk);
+    const chunkOptions = parseChunkAll(chunk);
+    if (chunkOptions.length === 0) return [];
+    const next: ParsedSyllable[][] = [];
+    for (const prefix of combinations) {
+      for (const opt of chunkOptions) {
+        next.push([...prefix, ...opt]);
+        if (next.length >= MAX_SEGMENTATIONS) break;
+      }
+      if (next.length >= MAX_SEGMENTATIONS) break;
+    }
+    combinations = next;
   }
 
-  return result.length > 0 ? result : null;
+  combinations.sort((a, b) => scoreSegmentation(a) - scoreSegmentation(b));
+  return combinations;
 }
 
-function stripToneMarks(s: string): { plain: string; tone: number | null } {
+/**
+ * Parse a Pinyin string into its most natural syllable segmentation.
+ */
+export function parsePinyin(input: string): ParsedSyllable[] | null {
+  const all = parsePinyinAll(input);
+  return all.length > 0 ? all[0] : null;
+}
+
+function scoreSegmentation(syls: ParsedSyllable[]): number {
+  let score = syls.length * 10;
+  for (let i = 0; i < syls.length; i++) {
+    const b = syls[i].base;
+    if (b === "r") {
+      score += i === syls.length - 1 ? 4 : 25;
+    } else if (syls.length > 1 && STANDALONE_NASALS.has(b)) {
+      score += 25;
+    } else if (i > 0 && /^[aeo]/.test(b)) {
+      // Maximal Onset Principle: prefer kě+néng over kěn+éng, xī+nán over xīn+án
+      score += 2;
+    }
+  }
+  return score;
+}
+
+function stripToneMarks(s: string): { plain: string; tone: number | null; markCount: number } {
   let tone: number | null = null;
+  let markCount = 0;
   let plain = "";
   for (const ch of s) {
     if (MARK_TO_BASE[ch]) {
       plain += MARK_TO_BASE[ch][0];
       tone = MARK_TO_BASE[ch][1];
+      markCount++;
     } else {
       plain += ch;
     }
   }
-  return { plain, tone };
+  return { plain, tone, markCount };
 }
 
-function parseChunk(chunk: string): ParsedSyllable[] | null {
+function parseChunkAll(chunk: string): ParsedSyllable[][] {
   // First split by explicit digits (e.g. "ni3hao3" -> ["ni3", "hao3"], "dian3r5" -> ["dian3", "r5"])
   const pieces = chunk.match(/[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+[1-5]?/g);
-  if (!pieces || pieces.join("") !== chunk) return null;
+  if (!pieces || pieces.join("") !== chunk) return [];
 
-  const out: ParsedSyllable[] = [];
+  let combinations: ParsedSyllable[][] = [[]];
   for (const piece of pieces) {
     const digitMatch = piece.match(/^(.+?)([1-5])$/);
     const body = digitMatch ? digitMatch[1] : piece;
     const explicitDigit = digitMatch ? Number(digitMatch[2]) : null;
 
-    // Segment `body` into valid syllables (handles unspaced tone-marked like "nǐhǎo" or bare "nihao")
-    const segs = segmentSyllables(body, explicitDigit);
-    if (!segs) return null;
-    out.push(...segs);
+    // Find all valid syllable segmentations of `body` (handles unspaced "gōngrén", "kěnéng", "ménkǒu", etc.)
+    const segOptions = segmentSyllablesAll(body, explicitDigit);
+    if (segOptions.length === 0) return [];
+
+    const next: ParsedSyllable[][] = [];
+    for (const prefix of combinations) {
+      for (const opt of segOptions) {
+        next.push([...prefix, ...opt]);
+        if (next.length >= MAX_SEGMENTATIONS) break;
+      }
+      if (next.length >= MAX_SEGMENTATIONS) break;
+    }
+    combinations = next;
   }
 
-  return out;
+  return combinations;
 }
 
-function segmentSyllables(
+function segmentSyllablesAll(
   body: string,
   trailingDigit: number | null
-): ParsedSyllable[] | null {
+): ParsedSyllable[][] {
   const n = body.length;
-  const memo = new Map<number, ParsedSyllable[] | null>();
+  const memo = new Map<number, ParsedSyllable[][]>();
 
-  function dfs(pos: number): ParsedSyllable[] | null {
-    if (pos === n) return [];
-    if (memo.has(pos)) return memo.get(pos)!;
+  function dfs(pos: number): ParsedSyllable[][] {
+    if (pos === n) return [[]];
+    const cached = memo.get(pos);
+    if (cached) return cached;
 
-    // Try longest valid syllable first (max Mandarin syllable length = 6, e.g. zhuang, or 7 with erhua r)
+    const results: ParsedSyllable[][] = [];
+    // Max Mandarin syllable length = 6 (e.g. zhuang), or 7 with erhua r
     const maxLen = Math.min(7, n - pos);
+
     for (let len = maxLen; len >= 1; len--) {
+      if (results.length >= MAX_SEGMENTATIONS) break;
       const sub = body.slice(pos, pos + len);
-      const { plain, tone: markTone } = stripToneMarks(sub);
+      const { plain, tone: markTone, markCount } = stripToneMarks(sub);
+      if (markCount > 1) continue;
       const isAtEnd = pos + len === n;
 
       // Exact syllable match
       if (VALID_SYLLABLES.has(plain)) {
-        // Guard: don't accept two tone marks inside one syllable
-        let markCount = 0;
-        for (const ch of sub) if (MARK_TO_BASE[ch]) markCount++;
-        if (markCount <= 1) {
-          const rest = dfs(pos + len);
-          if (rest !== null) {
-            const finalTone = markTone ?? (isAtEnd ? trailingDigit : null);
-            const ans = [{ base: plain, tone: finalTone }, ...rest];
-            memo.set(pos, ans);
-            return ans;
-          }
+        const restList = dfs(pos + len);
+        for (const rest of restList) {
+          const finalTone = markTone ?? (isAtEnd ? trailingDigit : null);
+          results.push([{ base: plain, tone: finalTone }, ...rest]);
+          if (results.length >= MAX_SEGMENTATIONS) break;
         }
       }
+
+      if (results.length >= MAX_SEGMENTATIONS) break;
 
       // Erhua combined inside syllable (e.g. "diǎnr" -> "diǎn" + "r")
       if (
@@ -214,26 +263,21 @@ function segmentSyllables(
         plain.length > 2 &&
         VALID_SYLLABLES.has(plain.slice(0, -1))
       ) {
-        let markCount = 0;
-        for (const ch of sub) if (MARK_TO_BASE[ch]) markCount++;
-        if (markCount <= 1) {
-          const rest = dfs(pos + len);
-          if (rest !== null) {
-            const finalTone = markTone ?? (isAtEnd ? trailingDigit : null);
-            const ans: ParsedSyllable[] = [
-              { base: plain.slice(0, -1), tone: finalTone },
-              { base: "r", tone: 5 },
-              ...rest,
-            ];
-            memo.set(pos, ans);
-            return ans;
-          }
+        const restList = dfs(pos + len);
+        for (const rest of restList) {
+          const finalTone = markTone ?? (isAtEnd ? trailingDigit : null);
+          results.push([
+            { base: plain.slice(0, -1), tone: finalTone },
+            { base: "r", tone: 5 },
+            ...rest,
+          ]);
+          if (results.length >= MAX_SEGMENTATIONS) break;
         }
       }
     }
 
-    memo.set(pos, null);
-    return null;
+    memo.set(pos, results);
+    return results;
   }
 
   return dfs(0);
@@ -335,15 +379,15 @@ export function gradePinyin(userInput: string, item: StudyItem): GradeResult {
     return { status: "shake", message: "Type the Pinyin reading with tone numbers (1–5)." };
   }
 
-  const parsedUser = parsePinyin(raw);
-  if (!parsedUser) {
+  const parsedCandidates = parsePinyinAll(raw);
+  if (parsedCandidates.length === 0) {
     return {
       status: "shake",
       message: "Enter valid Pinyin with tone numbers (e.g. ni3 hao3, lv4) — not English.",
     };
   }
 
-  const userNorm = normalizeErhua(parsedUser);
+  const userNormList = parsedCandidates.map(normalizeErhua);
 
   // Build all accepted numbered/marked readings for this item
   const rawExpectedList =
@@ -366,31 +410,33 @@ export function gradePinyin(userInput: string, item: StudyItem): GradeResult {
   const termChars =
     item.kind === "hanzi" ? [item.data.hanzi] : item.data.hanzi;
 
-  // 1. Check for exact match (or tone sandhi match) against any valid reading
+  // 1. Check for exact match (or tone sandhi match) across all valid segmentations & readings
   let missingToneCandidate: { parsed: ParsedSyllable[]; display: string } | null = null;
   let neutralHint: { syl: string; display: string } | null = null;
-  let wrongToneCandidate: { parsed: ParsedSyllable[]; display: string } | null = null;
+  let wrongToneCandidate: { user: ParsedSyllable[]; display: string } | null = null;
 
-  for (const cand of expectedCandidates) {
-    if (!syllablesEqualBase(userNorm, cand.parsed)) continue;
+  for (const userNorm of userNormList) {
+    for (const cand of expectedCandidates) {
+      if (!syllablesEqualBase(userNorm, cand.parsed)) continue;
 
-    const res = tonesMatch(userNorm, cand.parsed, true, termChars);
-    if (res.exact) {
-      const otherReadings = item.data.pinyin.filter((p) => p !== cand.display);
-      let note: string | undefined;
-      if (res.usedSandhi) {
-        note = `Accepted with tone sandhi (citation tone: ${cand.display})`;
-      } else if (cand.index > 0 && otherReadings.length > 0) {
-        note = `Also read: ${otherReadings.join(", ")}`;
+      const res = tonesMatch(userNorm, cand.parsed, true, termChars);
+      if (res.exact) {
+        const otherReadings = item.data.pinyin.filter((p) => p !== cand.display);
+        let note: string | undefined;
+        if (res.usedSandhi) {
+          note = `Accepted with tone sandhi (citation tone: ${cand.display})`;
+        } else if (cand.index > 0 && otherReadings.length > 0) {
+          note = `Also read: ${otherReadings.join(", ")}`;
+        }
+        return { status: "correct", note };
       }
-      return { status: "correct", note };
-    }
-    if (res.neutralHintSyllable && !res.missingTones && !neutralHint) {
-      neutralHint = { syl: res.neutralHintSyllable, display: cand.display };
-    } else if (res.missingTones && !missingToneCandidate) {
-      missingToneCandidate = cand;
-    } else if (!wrongToneCandidate) {
-      wrongToneCandidate = cand;
+      if (res.neutralHintSyllable && !res.missingTones && !neutralHint) {
+        neutralHint = { syl: res.neutralHintSyllable, display: cand.display };
+      } else if (res.missingTones && !missingToneCandidate) {
+        missingToneCandidate = cand;
+      } else if (!wrongToneCandidate) {
+        wrongToneCandidate = { user: userNorm, display: cand.display };
+      }
     }
   }
 
@@ -410,11 +456,11 @@ export function gradePinyin(userInput: string, item: StudyItem): GradeResult {
     };
   }
 
-  // 3. Right syllables, wrong tone -> INCORRECT with crisp tone diff
+  // 4. Right syllables, wrong tone -> INCORRECT with crisp tone diff
   if (wrongToneCandidate) {
     return {
       status: "incorrect",
-      message: `Wrong tone — you entered "${formatParsed(userNorm)}", expected "${wrongToneCandidate.display}".`,
+      message: `Wrong tone — you entered "${formatParsed(wrongToneCandidate.user)}", expected "${wrongToneCandidate.display}".`,
     };
   }
 

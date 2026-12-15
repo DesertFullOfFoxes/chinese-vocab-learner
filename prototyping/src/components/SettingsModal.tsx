@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import type { AnkiProgressData, UserSettings } from "../lib/types";
 
 interface SettingsModalProps {
@@ -6,6 +7,8 @@ interface SettingsModalProps {
   ankiProgress: AnkiProgressData | null;
   onUpdateSettings: (next: UserSettings) => void;
   onImportAnki: (includeHanzi: boolean) => void;
+  onExportProgress: () => void;
+  onImportProgress: (rawText: string) => string;
   onMakeAllDue: () => void;
   onFastForwardQueue: (count: number) => void;
   onResetProgress: () => void;
@@ -18,11 +21,33 @@ export function SettingsModal({
   ankiProgress,
   onUpdateSettings,
   onImportAnki,
+  onExportProgress,
+  onImportProgress,
   onMakeAllDue,
   onFastForwardQueue,
   onResetProgress,
   onClose,
 }: SettingsModalProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [transferMsg, setTransferMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(
+    null
+  );
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const msg = onImportProgress(text);
+      setTransferMsg({ kind: "ok", text: msg });
+    } catch (err) {
+      setTransferMsg({
+        kind: "err",
+        text: err instanceof Error ? err.message : "Failed to import backup file.",
+      });
+    }
+  };
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-box" onClick={(e) => e.stopPropagation()}>
@@ -187,6 +212,53 @@ export function SettingsModal({
                 </div>
               </div>
             )}
+
+            <div className="setting-row">
+              <div>
+                <div className="setting-title">Backup &amp; restore</div>
+                <div className="setting-desc">
+                  Export or import progress &amp; custom definitions (JSON)
+                </div>
+                {transferMsg && (
+                  <div
+                    className="setting-desc"
+                    style={{
+                      marginTop: 4,
+                      fontWeight: 500,
+                      color: transferMsg.kind === "ok" ? "var(--correct)" : "var(--incorrect)",
+                    }}
+                  >
+                    {transferMsg.text}
+                  </div>
+                )}
+              </div>
+              <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    onExportProgress();
+                    setTransferMsg({ kind: "ok", text: "Backup downloaded." });
+                  }}
+                >
+                  Export
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  Import
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".json,application/json"
+                  style={{ display: "none" }}
+                  onChange={handleFileChange}
+                />
+              </div>
+            </div>
 
             <div className="setting-row">
               <div>

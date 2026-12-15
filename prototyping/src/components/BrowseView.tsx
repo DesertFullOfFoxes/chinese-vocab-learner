@@ -7,11 +7,13 @@ import {
   type CurriculumData,
 } from "../lib/curriculum";
 import type { SrsRecord, StudyItem } from "../lib/types";
+import type { UserDefinitionsMap } from "../lib/userDefinitions";
 
 interface BrowseViewProps {
   mode: "browse" | "picker";
   curriculum: CurriculumData;
   srsMap: Record<string, SrsRecord>;
+  userDefinitions: UserDefinitionsMap;
   initialHsk?: string;
   onSelectItem: (item: StudyItem) => void;
   onStartCustomLesson: (items: StudyItem[]) => void;
@@ -24,6 +26,7 @@ export function BrowseView({
   mode,
   curriculum,
   srsMap,
+  userDefinitions,
   initialHsk = "all",
   onSelectItem,
   onStartCustomLesson,
@@ -63,9 +66,13 @@ export function BrowseView({
       ) {
         return true;
       }
+      const customDefs = userDefinitions[item.key];
+      if (customDefs?.some((d) => d.toLowerCase().includes(q))) {
+        return true;
+      }
       return false;
     });
-  }, [curriculum.queue, hsk, kind, status, query, srsMap, isPicker]);
+  }, [curriculum.queue, hsk, kind, status, query, srsMap, userDefinitions, isPicker]);
 
   const customBatch = useMemo(() => {
     if (!isPicker) return { items: [] as StudyItem[], prereqCount: 0 };
@@ -202,6 +209,12 @@ export function BrowseView({
               </span>
               <span className="browse-meaning">
                 {getItemPrimaryMeaning(item)}
+                {userDefinitions[item.key]?.length ? (
+                  <span className="browse-user-defs">
+                    {" "}
+                    · {userDefinitions[item.key].join("; ")}
+                  </span>
+                ) : null}
               </span>
               <span className="info-sub-text browse-level">
                 {!isPicker && learned ? "✓ " : ""}HSK {item.hskLevel}

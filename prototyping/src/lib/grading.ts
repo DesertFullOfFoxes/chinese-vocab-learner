@@ -54,7 +54,10 @@ function maxAllowedTypos(len: number): number {
  * Extract all reasonable accepted English glosses from a Hanzi or Vocab entry,
  * stripping parenthetical notes like "(sth)", "(coll.)", "(bound form)", etc.
  */
-export function getAcceptedMeanings(item: StudyItem): string[] {
+export function getAcceptedMeanings(
+  item: StudyItem,
+  userDefinitions: string[] = []
+): string[] {
   const rawDefs: string[] = [];
 
   if (item.kind === "hanzi") {
@@ -65,6 +68,10 @@ export function getAcceptedMeanings(item: StudyItem): string[] {
     }
   } else {
     rawDefs.push(...item.data.definitions);
+  }
+
+  if (userDefinitions.length > 0) {
+    rawDefs.push(...userDefinitions);
   }
 
   const candidates = new Set<string>();
@@ -134,13 +141,17 @@ function looksLikeAccidentalPinyin(raw: string, item: StudyItem): boolean {
   return false;
 }
 
-export function gradeMeaning(userInput: string, item: StudyItem): GradeResult {
+export function gradeMeaning(
+  userInput: string,
+  item: StudyItem,
+  userDefinitions: string[] = []
+): GradeResult {
   const raw = userInput.trim();
   if (!raw) {
     return { status: "shake", message: "Type an English meaning." };
   }
 
-  const accepted = getAcceptedMeanings(item);
+  const accepted = getAcceptedMeanings(item, userDefinitions);
   const normUser = normalizeEnglish(raw);
   const strippedUser = stripLeadingArticlesAndTo(normUser);
 
@@ -184,10 +195,14 @@ export function gradeMeaning(userInput: string, item: StudyItem): GradeResult {
     };
   }
 
-  const expectedSummary =
+  const baseSummary =
     item.kind === "hanzi"
       ? item.data.meaning
       : item.data.definitions.slice(0, 3).join("; ");
+  const expectedSummary =
+    userDefinitions.length > 0
+      ? `${baseSummary}; ${userDefinitions.join("; ")}`
+      : baseSummary;
 
   return {
     status: "incorrect",

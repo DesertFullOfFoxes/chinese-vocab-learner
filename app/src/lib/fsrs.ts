@@ -1,0 +1,528 @@
+import type {
+  AnkiExportRecord,
+  AnkiProgressData,
+  FsrsRecord,
+  LearnerStats,
+  StudyNoteRecord,
+  UserSettings,
+} from './types'
+
+/**
+ * Day-based FSRS-5 spaced repetition engine.
+ * - Calendar-day scheduling with a 4:00 AM local day rollover (no hourly trickle).
+ * - Pure auto-graded: 0 misses = FSRS Good (3), 1+ misses = FSRS Again (1).
+ * - Newly learned items ALWAYS schedule their first review for tomorrow (1d).
+ * - Default target retention: 85% (0.85), configurable in Settings.
+ */
+
+// Official FSRS-5 default weights (open-spaced-repetition)
+const W = [
+  0.40255, 1.18385, 3.173, 15.69105, // w0..w3: initial stability S0(Again, Hard, Good, Easy)
+  7.1949, 0.5345, 1.4604, 0.0046, // w4..w7: difficulty params
+  1.54575, 0.1192, 1.01925, // w8..w10: recall stability growth
+  1.9395, 0.11, 0.29605, 2.2698, // w11..w14: forget (lapse) stability
+  0.2315, 2.9898, // w15..w16: Hard penalty / Easy bonus
+  0.51655, 0.6621, // w17..w18: same-day stability
+] as const
+
+const DECAY = -0.5
+const FACTOR = Math.pow(0.9, 1 / DECAY) - 1 // 19 / 81
+const ROLLOVER_HOUR = 4 // Local study day rolls over at 4:00 AM (Anki standard)
+const MAX_INTERVAL_DAYS = 3650
+
+const LOCAL_SRS_KEY = 'cvl_payload_fsrs_v2'
+const LOCAL_SETTINGS_KEY = 'cvl_payload_settings_v2'
+const LOCAL_NOTES_KEY = 'cvl_payload_notes_v2'
+const LOCAL_STATS_KEY = 'cvl_payload_stats_v2'
+
+export const RETENTION_OPTIONS = [
+  { value: 0.8, label: '80% (Lighter workload)' },
+  { value: 0.85, label: '85% (Recommended)' },
+  { value: 0.9, label: '90% (Higher recall)' },
+  { value: 0.95, label: '95% (Intensive)' },
+] as const
+
+export const DEFAULT_SETTINGS: UserSettings = {
+  lessonBatchSize: 5,
+  desiredRetention: 0.85,
+  showTraditional: true,
+  livePinyinConvert: true,
+  showExamplePinyin: true,
+  autoPlayAudio: true,
+  theme: 'system',
+}
+
+export const DEFAULT_STATS: LearnerStats = {
+  totalReviews: 0,
+  streakDays: 0,
+  lastStudyDay: null,
+}
+
+function clamp(val: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, val))
+}
+
+function round2(val: number): number {
+  return Math.round(val * 100) / 100
+}
+
+/** Return the current local study day as YYYY-MM-DD (rolling over at 4:00 AM local time). */
+export function getStudyDayKey(now = Date.now()): string {
+  const dt = new Date(now)
+  if (dt.getHours() < ROLLOVER_HOUR) {
+    dt.setDate(dt.getDate() - 1)
+  }
+  const y = dt.getFullYear()
+  const m = String(dt.getMonth() + 1).padStart(2, '0')
+  const d = String(dt.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+export function parseDayKeyToUtcNoon(dayKey: string): Date {
+  const [y, m, d] = dayKey.split('-').map(Number)
+  return new Date(Date.UTC(y || 2026, (m || 1) - 1, d || 1, 12, 0, 0))
+}
+
+export function addDaysToDayKey(dayKey: string, deltaDays: number): string {
+  const dt = parseDayKeyToUtcNoon(dayKey)
+  dt.setUTCDate(dt.getUTCDate() + deltaDays)
+  const y = dt.getUTCFullYear()
+  const m = String(dt.getUTCMonth() + 1).padStart(2, '0')
+  const d = String(dt.getUTCDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+export function diffDayKeys(fromDay: string, toDay: string): number {
+  const a = parseDayKeyToUtcNoon(fromDay).getTime()
+  const b = parseDayKeyToUtcNoon(toDay).getTime()
+  return Math.round((b - a) / 86_400_000)
+}
+
+function initDifficulty(rating: 1 | 2 | 3 | 4): number {
+  return clamp(W[4] - Math.exp(W[5] * (rating - 1)) + 1, 1, 10)
+}
+
+function nextDifficulty(d: number, rating: 1 | 3): number {
+  const deltaD = -W[6] * (rating - 3)
+  const damped = d + (deltaD * (10 - d)) / 9
+  const meanReverted = W[7] * initDifficulty(4) + (1 - W[7]) * damped
+  return round2(clamp(meanReverted, 1, 10))
+}
+
+export function fsrsRetrievability(elapsedDays: number, stability: number): number {
+  const s = Math.max(0.1, stability)
+  const dt = Math.max(0, elapsedDays)
+  return Math.pow(1 + (FACTOR * dt) / s, DECAY)
+}
+
+export function fsrsNextInterval(stability: number, desiredRetention: number): number {
+  const r = clamp(desiredRetention, 0.7, 0.97)
+  const raw = (stability / FACTOR) * (Math.pow(r, 1 / DECAY) - 1)
+  return clamp(Math.round(raw), 1, MAX_INTERVAL_DAYS)
+}
+
+function nextRecallStability(s: number, d: number, r: number): number {
+  const growth =
+    1 +
+    Math.exp(W[8]) *
+      (11 - d) *
+      Math.pow(Math.max(0.1, s), -W[9]) *
+      (Math.exp(W[10] * (1 - r)) - 1)
+  return round2(Math.max(0.2, s * growth))
+}
+
+function nextForgetStability(s: number, d: number, r: number): number {
+  const sf =
+    W[11] *
+    Math.pow(d, -W[12]) *
+    (Math.pow(s + 1, W[13]) - 1) *
+    Math.exp(W[14] * (1 - r))
+  return round2(clamp(sf, 0.2, s))
+}
+
+function nextSameDayStability(s: number, rating: 1 | 3): number {
+  return round2(Math.max(0.2, s * Math.exp(W[17] * (rating - 3 + W[18]))))
+}
+
+export function isItemLearned(rec: FsrsRecord | undefined): boolean {
+  return Boolean(rec)
+}
+
+export function isItemDueToday(rec: FsrsRecord | undefined, today = getStudyDayKey()): boolean {
+  if (!rec || rec.retired || !rec.dueDay) return false
+  return rec.dueDay <= today
+}
+
+/**
+ * Graduate a newly learned item from a Lesson Quiz.
+ * Always schedules the first review for tomorrow (1 day out), with smooth FSRS ramp.
+ */
+export function graduateLessonItem(
+  srsMap: Record<string, FsrsRecord>,
+  key: string,
+  now = Date.now(),
+): { nextMap: Record<string, FsrsRecord>; record: FsrsRecord; intervalDays: number } {
+  const today = getStudyDayKey(now)
+  if (srsMap[key]) {
+    return { nextMap: srsMap, record: srsMap[key], intervalDays: 1 }
+  }
+  const tomorrow = addDaysToDayKey(today, 1)
+  const record: FsrsRecord = {
+    key,
+    stability: 1.0,
+    difficulty: round2(initDifficulty(3)),
+    dueDay: tomorrow,
+    lastReviewDay: today,
+    reps: 1,
+    lapses: 0,
+    learnedAt: now,
+    retired: false,
+  }
+  return {
+    nextMap: { ...srsMap, [key]: record },
+    record,
+    intervalDays: 1,
+  }
+}
+
+export interface ReviewOutcome {
+  nextMap: Record<string, FsrsRecord>
+  record: FsrsRecord
+  intervalDays: number
+  passed: boolean
+}
+
+/**
+ * Pure auto-graded FSRS review update:
+ * - wrongAttempts === 0 -> Good (3)
+ * - wrongAttempts > 0   -> Again (1) (lapse, reschedules for tomorrow 1d)
+ */
+export function recordReviewOutcome(
+  srsMap: Record<string, FsrsRecord>,
+  key: string,
+  wrongAttempts: number,
+  desiredRetention = DEFAULT_SETTINGS.desiredRetention,
+  now = Date.now(),
+): ReviewOutcome {
+  const today = getStudyDayKey(now)
+  const existing: FsrsRecord = srsMap[key] ?? {
+    key,
+    stability: 1.0,
+    difficulty: round2(initDifficulty(3)),
+    dueDay: today,
+    lastReviewDay: addDaysToDayKey(today, -1),
+    reps: 1,
+    lapses: 0,
+    learnedAt: now,
+    retired: false,
+  }
+
+  const passed = wrongAttempts === 0
+  const rating: 1 | 3 = passed ? 3 : 1
+  const elapsedDays = Math.max(0, diffDayKeys(existing.lastReviewDay, today))
+
+  let nextS: number
+  if (elapsedDays === 0) {
+    nextS = nextSameDayStability(existing.stability, rating)
+  } else {
+    const r = fsrsRetrievability(elapsedDays, existing.stability)
+    nextS = passed
+      ? nextRecallStability(existing.stability, existing.difficulty, r)
+      : nextForgetStability(existing.stability, existing.difficulty, r)
+  }
+
+  const nextD = nextDifficulty(existing.difficulty, rating)
+  const intervalDays = passed ? fsrsNextInterval(nextS, desiredRetention) : 1
+  const nextDueDay = addDaysToDayKey(today, intervalDays)
+
+  const record: FsrsRecord = {
+    ...existing,
+    stability: nextS,
+    difficulty: nextD,
+    dueDay: nextDueDay,
+    lastReviewDay: today,
+    reps: existing.reps + 1,
+    lapses: existing.lapses + (passed ? 0 : 1),
+    retired: false,
+  }
+
+  return {
+    nextMap: { ...srsMap, [key]: record },
+    record,
+    intervalDays,
+    passed,
+  }
+}
+
+export function toggleRetireItem(
+  srsMap: Record<string, FsrsRecord>,
+  key: string,
+  retired: boolean,
+  now = Date.now(),
+): Record<string, FsrsRecord> {
+  const today = getStudyDayKey(now)
+  const existing = srsMap[key]
+  if (!existing) {
+    if (!retired) return srsMap
+    return {
+      ...srsMap,
+      [key]: {
+        key,
+        stability: 180,
+        difficulty: 3.0,
+        dueDay: null,
+        lastReviewDay: today,
+        reps: 1,
+        lapses: 0,
+        learnedAt: now,
+        retired: true,
+      },
+    }
+  }
+  return {
+    ...srsMap,
+    [key]: {
+      ...existing,
+      retired,
+      dueDay: retired ? null : addDaysToDayKey(today, 1),
+    },
+  }
+}
+
+export function makeAllLearnedDueToday(
+  srsMap: Record<string, FsrsRecord>,
+  now = Date.now(),
+): Record<string, FsrsRecord> {
+  const today = getStudyDayKey(now)
+  const next: Record<string, FsrsRecord> = {}
+  for (const [k, rec] of Object.entries(srsMap)) {
+    next[k] = rec.retired ? rec : { ...rec, dueDay: today }
+  }
+  return next
+}
+
+export function bumpDailyStreak(stats: LearnerStats, now = Date.now()): LearnerStats {
+  const today = getStudyDayKey(now)
+  if (stats.lastStudyDay === today) {
+    return { ...stats, totalReviews: stats.totalReviews + 1 }
+  }
+  const yesterday = addDaysToDayKey(today, -1)
+  const nextStreak = stats.lastStudyDay === yesterday ? stats.streakDays + 1 : 1
+  return {
+    totalReviews: stats.totalReviews + 1,
+    streakDays: nextStreak,
+    lastStudyDay: today,
+  }
+}
+
+export function formatIntervalDays(days: number): string {
+  if (days <= 1) return '1d'
+  if (days < 45) return `${days}d`
+  if (days < 365) return `${Math.round(days / 30)}mo`
+  const yrs = Math.round((days / 365) * 10) / 10
+  return `${yrs}y`
+}
+
+export function formatNextDueDay(dueDay: string | null, now = Date.now()): string {
+  if (!dueDay) return 'None scheduled'
+  const today = getStudyDayKey(now)
+  const delta = diffDayKeys(today, dueDay)
+  if (delta <= 0) return 'Today'
+  if (delta === 1) return 'Tomorrow'
+  return `in ${delta} days`
+}
+
+export interface ForecastDay {
+  dayKey: string
+  shortLabel: string
+  subDate: string
+  count: number
+}
+
+/**
+ * Pure daily 7-day Review Forecast (no hourly buckets).
+ * Today includes any overdue reviews plus items due today.
+ */
+export function buildDailyForecast(
+  srsMap: Record<string, FsrsRecord>,
+  now = Date.now(),
+  days = 7,
+): ForecastDay[] {
+  const today = getStudyDayKey(now)
+  const weekdayFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', timeZone: 'UTC' })
+  const dateFmt = new Intl.DateTimeFormat(undefined, {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  })
+
+  const buckets: ForecastDay[] = []
+  const byKey = new Map<string, ForecastDay>()
+
+  for (let i = 0; i < days; i++) {
+    const dk = addDaysToDayKey(today, i)
+    const dt = parseDayKeyToUtcNoon(dk)
+    const entry: ForecastDay = {
+      dayKey: dk,
+      shortLabel: i === 0 ? 'Today' : i === 1 ? 'Tmrw' : weekdayFmt.format(dt),
+      subDate: i < 2 ? '' : dateFmt.format(dt),
+      count: 0,
+    }
+    buckets.push(entry)
+    byKey.set(dk, entry)
+  }
+
+  for (const rec of Object.values(srsMap)) {
+    if (rec.retired || !rec.dueDay) continue
+    if (rec.dueDay <= today) {
+      buckets[0].count++
+    } else {
+      const target = byKey.get(rec.dueDay)
+      if (target) target.count++
+    }
+  }
+
+  return buckets
+}
+
+function hydrateAnkiRecord(raw: AnkiExportRecord, today: string): FsrsRecord {
+  const retired = Boolean(raw.retired)
+  const stability =
+    typeof raw.stability === 'number' && raw.stability > 0 ? round2(raw.stability) : 7.0
+  const difficulty =
+    typeof raw.difficulty === 'number' ? round2(clamp(raw.difficulty, 1, 10)) : 5.28
+  let dueDay: string | null = retired ? null : raw.dueDay ?? null
+  if (!retired && !dueDay) {
+    if (typeof raw.nextReviewAt === 'number' && Number.isFinite(raw.nextReviewAt)) {
+      dueDay = getStudyDayKey(raw.nextReviewAt)
+    } else {
+      dueDay = addDaysToDayKey(today, 30)
+    }
+  }
+  return {
+    key: raw.key,
+    stability,
+    difficulty,
+    dueDay,
+    lastReviewDay: raw.lastReviewDay || today,
+    reps: raw.reps ?? Math.max(1, (raw.correctCount ?? 1) + (raw.incorrectCount ?? 0)),
+    lapses: raw.lapses ?? raw.incorrectCount ?? 0,
+    learnedAt: raw.learnedAt || Date.now(),
+    retired,
+  }
+}
+
+export async function loadAnkiProgress(): Promise<AnkiProgressData | null> {
+  try {
+    const res = await fetch('/data/anki_progress.json', { cache: 'no-cache' })
+    if (!res.ok) return null
+    return (await res.json()) as AnkiProgressData
+  } catch {
+    return null
+  }
+}
+
+export function buildFsrsMapFromAnki(
+  data: AnkiProgressData,
+  includeHanzi: boolean,
+  now = Date.now(),
+): Record<string, FsrsRecord> {
+  const today = getStudyDayKey(now)
+  const out: Record<string, FsrsRecord> = {}
+  if (includeHanzi) {
+    for (const [k, raw] of Object.entries(data.hanzi ?? {})) {
+      out[k] = hydrateAnkiRecord(raw, today)
+    }
+  }
+  for (const [k, raw] of Object.entries(data.vocab ?? {})) {
+    out[k] = hydrateAnkiRecord(raw, today)
+  }
+  return out
+}
+
+// ---------- Local storage persistence (instant cache & guest mode) ----------
+
+export function hasLocalSrs(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return localStorage.getItem(LOCAL_SRS_KEY) !== null
+  } catch {
+    return false
+  }
+}
+
+export function loadLocalSrs(): Record<string, FsrsRecord> {
+  if (typeof window === 'undefined') return {}
+  try {
+    const raw = localStorage.getItem(LOCAL_SRS_KEY)
+    return raw ? (JSON.parse(raw) as Record<string, FsrsRecord>) : {}
+  } catch {
+    return {}
+  }
+}
+
+export function saveLocalSrs(map: Record<string, FsrsRecord>): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(LOCAL_SRS_KEY, JSON.stringify(map))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function loadLocalSettings(): UserSettings {
+  if (typeof window === 'undefined') return { ...DEFAULT_SETTINGS }
+  try {
+    const raw = localStorage.getItem(LOCAL_SETTINGS_KEY)
+    return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS }
+  } catch {
+    return { ...DEFAULT_SETTINGS }
+  }
+}
+
+export function saveLocalSettings(settings: UserSettings): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(settings))
+  } catch {
+    // Ignore
+  }
+}
+
+export function loadLocalNotes(): Record<string, StudyNoteRecord> {
+  if (typeof window === 'undefined') return {}
+  try {
+    const raw = localStorage.getItem(LOCAL_NOTES_KEY)
+    return raw ? (JSON.parse(raw) as Record<string, StudyNoteRecord>) : {}
+  } catch {
+    return {}
+  }
+}
+
+export function saveLocalNotes(notes: Record<string, StudyNoteRecord>): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(notes))
+  } catch {
+    // Ignore
+  }
+}
+
+export function loadLocalStats(): LearnerStats {
+  if (typeof window === 'undefined') return { ...DEFAULT_STATS }
+  try {
+    const raw = localStorage.getItem(LOCAL_STATS_KEY)
+    return raw ? { ...DEFAULT_STATS, ...JSON.parse(raw) } : { ...DEFAULT_STATS }
+  } catch {
+    return { ...DEFAULT_STATS }
+  }
+}
+
+export function saveLocalStats(stats: LearnerStats): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(stats))
+  } catch {
+    // Ignore
+  }
+}

@@ -9,8 +9,19 @@ import { gradeMeaning } from "../lib/grading";
 import { convertInlinePinyin, gradePinyin } from "../lib/pinyin";
 import { getSrsStageInfo } from "../lib/srs";
 import type { GradeResult, QuestionKind, StudyItem, UserSettings } from "../lib/types";
+import type { UserDefinitionsMap } from "../lib/userDefinitions";
 import { AudioButton } from "./AudioButton";
 import { ItemInfoPanel } from "./ItemInfoPanel";
+
+function isEditableElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable) return true;
+  if (target.tagName === "TEXTAREA") return true;
+  if (target.tagName === "INPUT") {
+    return !(target as HTMLInputElement).readOnly;
+  }
+  return false;
+}
 
 interface ActiveQuestion {
   item: StudyItem;
@@ -36,6 +47,9 @@ interface QuizEngineProps {
   items: StudyItem[];
   curriculum: CurriculumData;
   settings: UserSettings;
+  userDefinitions: UserDefinitionsMap;
+  onAddUserDefinition: (itemKey: string, rawInput: string) => void;
+  onRemoveUserDefinition: (itemKey: string, definition: string) => void;
   previewItemOutcome?: (
     item: StudyItem,
     wrongCount: number
@@ -65,6 +79,9 @@ export function QuizEngine({
   items,
   curriculum,
   settings,
+  userDefinitions,
+  onAddUserDefinition,
+  onRemoveUserDefinition,
   previewItemOutcome,
   onItemComplete,
   onExit,
@@ -266,6 +283,47 @@ export function QuizEngine({
     onExit();
   }, [current, grade, progressMap, onItemComplete, onExit]);
 
+  const showSrsBannerIfCompleting = useCallback(
+    (item: StudyItem, qKind: QuestionKind) => {
+      const entry = progressMap.get(item.key);
+      if (!entry) return;
+      const willFinish =
+        (qKind === "meaning" && entry.readingDone) ||
+        (qKind === "reading" && entry.meaningDone);
+      if (!willFinish) return;
+      const preview = previewItemOutcome
+        ? previewItemOutcome(item, entry.wrongCount)
+        : mode === "lesson"
+        ? { prevStage: 0, nextStage: 1 }
+        : {};
+      if (preview.nextStage !== undefined) {
+        const stageInfo = getSrsStageInfo(preview.nextStage);
+        const dir =
+          preview.prevStage !== undefined && preview.nextStage < preview.prevStage
+            ? "down"
+            : "up";
+        setSrsBanner({
+          label: `${dir === "up" ? "↑" : "↓"} ${stageInfo.label}`,
+          dir,
+        });
+      }
+    },
+    [progressMap, previewItemOutcome, mode]
+  );
+
+  const handleAcceptAsDefinition = useCallback(() => {
+    if (!current || current.qKind !== "meaning" || grade?.status !== "incorrect") return;
+    const trimmed = answer.replace(/\s+/g, " ").trim();
+    if (!trimmed) return;
+
+    onAddUserDefinition(current.item.key, trimmed);
+    setGrade({
+      status: "correct",
+      note: `Added "${trimmed}" to your definitions.`,
+    });
+    showSrsBannerIfCompleting(current.item, current.qKind);
+  }, [current, grade, answer, onAddUserDefinition, showSrsBannerIfCompleting]);
+
   const handleSubmit = useCallback(
     (e?: React.FormEvent) => {
       e?.preventDefault();
@@ -276,9 +334,10 @@ export function QuizEngine({
         return;
       }
 
+      const customDefs = userDefinitions[current.item.key] ?? [];
       const result =
         current.qKind === "meaning"
-          ? gradeMeaning(answer, current.item)
+          ? gradeMeaning(answer, current.item, customDefs)
           : gradePinyin(answer, current.item);
 
       if (result.status === "shake") {
@@ -289,35 +348,12 @@ export function QuizEngine({
 
       setGrade(result);
 
-      const entry = progressMap.get(current.item.key);
       if (result.status === "correct") {
         // Auto-play Mandarin pronunciation synchronously after a successful Reading review
         if (current.qKind === "reading" && settings.autoPlayAudio) {
           speakChinese(getItemDisplayTerm(current.item));
         }
-        if (entry) {
-          const willFinish =
-            (current.qKind === "meaning" && entry.readingDone) ||
-            (current.qKind === "reading" && entry.meaningDone);
-          if (willFinish) {
-            const preview = previewItemOutcome
-              ? previewItemOutcome(current.item, entry.wrongCount)
-              : mode === "lesson"
-              ? { prevStage: 0, nextStage: 1 }
-              : {};
-            if (preview.nextStage !== undefined) {
-              const stageInfo = getSrsStageInfo(preview.nextStage);
-              const dir =
-                preview.prevStage !== undefined && preview.nextStage < preview.prevStage
-                  ? "down"
-                  : "up";
-              setSrsBanner({
-                label: `${dir === "up" ? "↑" : "↓"} ${stageInfo.label}`,
-                dir,
-              });
-            }
-          }
-        }
+        showSrsBannerIfCompleting(current.item, current.qKind);
       } else {
         setShowInfo(true);
         // On touch phones, dismiss keyboard on incorrect so the info & examples are visible
@@ -330,11 +366,10 @@ export function QuizEngine({
       current,
       grade,
       answer,
+      userDefinitions,
       advanceToNext,
       triggerShake,
-      progressMap,
-      previewItemOutcome,
-      mode,
+      showSrsBannerIfCompleting,
       isCoarsePointer,
       settings.autoPlayAudio,
     ]
@@ -343,6 +378,7 @@ export function QuizEngine({
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!current) return;
+      if (isEditableElement(e.target)) return;
       if (grade && grade.status !== "shake") {
         if (e.key === "Enter") {
           e.preventDefault();
@@ -595,6 +631,24 @@ export function QuizEngine({
                   : ""))}
             {grade?.status === "incorrect" && grade.message}
           </div>
+
+          {current.qKind === "meaning" &&
+            grade?.status === "incorrect" &&
+            answer.trim().length > 0 && (
+              <div className="quick-add-def-wrap">
+                <button
+                  type="button"
+                  className="quick-add-def-btn"
+                  onClick={handleAcceptAsDefinition}
+                >
+                  + Add &ldquo;
+                  {answer.trim().length > 28
+                    ? `${answer.trim().slice(0, 28)}…`
+                    : answer.trim()}
+                  &rdquo; &amp; accept
+                </button>
+              </div>
+            )}
         </div>
       </div>
 
@@ -639,6 +693,9 @@ export function QuizEngine({
           item={current.item}
           curriculum={curriculum}
           settings={settings}
+          userDefinitions={userDefinitions[current.item.key] ?? []}
+          onAddUserDefinition={onAddUserDefinition}
+          onRemoveUserDefinition={onRemoveUserDefinition}
           onInspectChar={onInspectChar}
         />
       )}

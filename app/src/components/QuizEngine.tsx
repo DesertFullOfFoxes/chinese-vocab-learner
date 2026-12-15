@@ -1,0 +1,677 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { speakChinese, stopSpeaking } from '@/lib/audio'
+import {
+  getItemDisplayTerm,
+  getItemTraditional,
+  type CurriculumData,
+} from '@/lib/curriculum'
+import { formatIntervalDays } from '@/lib/fsrs'
+import { gradeMeaning } from '@/lib/grading'
+import { convertInlinePinyin, gradePinyin } from '@/lib/pinyin'
+import type {
+  GradeResult,
+  QuestionKind,
+  StudyItem,
+  StudyNoteRecord,
+  UserSettings,
+} from '@/lib/types'
+import { AudioButton } from './AudioButton'
+import { ItemInfoPanel } from './ItemInfoPanel'
+
+function isEditableElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.isContentEditable) return true
+  if (target.tagName === 'TEXTAREA') return true
+  if (target.tagName === 'INPUT') {
+    return !(target as HTMLInputElement).readOnly
+  }
+  return false
+}
+
+interface ActiveQuestion {
+  item: StudyItem
+  qKind: QuestionKind
+}
+
+interface ItemSessionProgress {
+  item: StudyItem
+  meaningDone: boolean
+  readingDone: boolean
+  wrongCount: number
+}
+
+export interface CompletedSessionItem {
+  item: StudyItem
+  wrongCount: number
+  intervalDays: number
+}
+
+interface QuizEngineProps {
+  mode: 'lesson' | 'review'
+  items: StudyItem[]
+  curriculum: CurriculumData
+  settings: UserSettings
+  notesMap: Record<string, StudyNoteRecord>
+  onAddUserDefinition: (item: StudyItem, rawInput: string) => void
+  onRemoveUserDefinition: (item: StudyItem, definition: string) => void
+  previewItemOutcome?: (
+    item: StudyItem,
+    wrongCount: number,
+  ) => { intervalDays: number; passed: boolean }
+  onItemComplete: (
+    item: StudyItem,
+    wrongCount: number,
+  ) => { intervalDays: number; passed: boolean }
+  onExit: () => void
+  onStartNextLessons?: () => void
+  onInspectChar?: (hanziChar: string) => void
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const copy = [...arr]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+const ACTIVE_WINDOW = 10
+
+export function QuizEngine({
+  mode,
+  items,
+  curriculum,
+  settings,
+  notesMap,
+  onAddUserDefinition,
+  onRemoveUserDefinition,
+  previewItemOutcome,
+  onItemComplete,
+  onExit,
+  onStartNextLessons,
+  onInspectChar,
+}: QuizEngineProps) {
+  const [pool, setPool] = useState<ActiveQuestion[]>([])
+  const [waitingItems, setWaitingItems] = useState<StudyItem[]>([])
+  const [progressMap, setProgressMap] = useState<Map<string, ItemSessionProgress>>(() => new Map())
+  const [current, setCurrent] = useState<ActiveQuestion | null>(null)
+
+  const [answer, setAnswer] = useState('')
+  const [grade, setGrade] = useState<GradeResult | null>(null)
+  const [shaking, setShaking] = useState(false)
+  const [showInfo, setShowInfo] = useState(false)
+
+  const [completed, setCompleted] = useState<CompletedSessionItem[]>([])
+  const [answeredCorrect, setAnsweredCorrect] = useState(0)
+  const [answeredTotal, setAnsweredTotal] = useState(0)
+  const [srsBanner, setSrsBanner] = useState<{ label: string; dir: 'up' | 'down' } | null>(null)
+
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const ordered = mode === 'review' ? shuffle(items) : [...items]
+    const initialActive = ordered.slice(0, ACTIVE_WINDOW)
+    const rest = ordered.slice(ACTIVE_WINDOW)
+
+    const pMap = new Map<string, ItemSessionProgress>()
+    const initialQuestions: ActiveQuestion[] = []
+
+    for (const item of initialActive) {
+      pMap.set(item.key, {
+        item,
+        meaningDone: false,
+        readingDone: false,
+        wrongCount: 0,
+      })
+      initialQuestions.push({ item, qKind: 'meaning' })
+      initialQuestions.push({ item, qKind: 'reading' })
+    }
+
+    const shuffledQs = shuffle(initialQuestions)
+    setProgressMap(pMap)
+    setWaitingItems(rest)
+    setCurrent(shuffledQs[0] ?? null)
+    setPool(shuffledQs.slice(1))
+    setCompleted([])
+    setAnsweredCorrect(0)
+    setAnsweredTotal(0)
+    setAnswer('')
+    setGrade(null)
+    setShowInfo(false)
+    setSrsBanner(null)
+  }, [items, mode])
+
+  useEffect(() => {
+    if (!grade && current) {
+      inputRef.current?.focus()
+    }
+  }, [current, grade])
+
+  const triggerShake = useCallback(() => {
+    setShaking(false)
+    requestAnimationFrame(() => {
+      setShaking(true)
+      setTimeout(() => setShaking(false), 300)
+    })
+  }, [])
+
+  const isCoarsePointer = useCallback(
+    () => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches,
+    [],
+  )
+
+  const focusInputSync = useCallback(() => {
+    const el = inputRef.current
+    if (!el) return
+    el.readOnly = false
+    el.focus()
+  }, [])
+
+  const handleRetry = useCallback(() => {
+    if (!current || !grade || grade.status === 'shake') return
+    stopSpeaking()
+    setGrade(null)
+    setAnswer('')
+    setShowInfo(false)
+    setSrsBanner(null)
+    focusInputSync()
+  }, [current, grade, focusInputSync])
+
+  const advanceToNext = useCallback(() => {
+    if (!current || !grade || grade.status === 'shake') return
+    stopSpeaking()
+
+    const nextPool = [...pool]
+    const nextWaiting = [...waitingItems]
+    const nextProgress = new Map(progressMap)
+    const entry = nextProgress.get(current.item.key)
+
+    setAnsweredTotal((n) => n + 1)
+
+    if (grade.status === 'incorrect') {
+      if (entry) {
+        nextProgress.set(current.item.key, {
+          ...entry,
+          wrongCount: entry.wrongCount + 1,
+        })
+      }
+      const insertAt = Math.min(nextPool.length, 2 + Math.floor(Math.random() * 4))
+      nextPool.splice(insertAt, 0, current)
+    } else {
+      setAnsweredCorrect((n) => n + 1)
+      if (entry) {
+        const updated: ItemSessionProgress = {
+          ...entry,
+          meaningDone: entry.meaningDone || current.qKind === 'meaning',
+          readingDone: entry.readingDone || current.qKind === 'reading',
+        }
+        nextProgress.set(current.item.key, updated)
+
+        if (updated.meaningDone && updated.readingDone) {
+          const outcome = onItemComplete(current.item, updated.wrongCount)
+          setCompleted((prev) => [
+            ...prev,
+            {
+              item: current.item,
+              wrongCount: updated.wrongCount,
+              intervalDays: outcome.intervalDays,
+            },
+          ])
+          nextProgress.delete(current.item.key)
+          if (nextWaiting.length > 0) {
+            const incoming = nextWaiting.shift()!
+            nextProgress.set(incoming.key, {
+              item: incoming,
+              meaningDone: false,
+              readingDone: false,
+              wrongCount: 0,
+            })
+            nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+              item: incoming,
+              qKind: 'meaning',
+            })
+            nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+              item: incoming,
+              qKind: 'reading',
+            })
+          }
+        }
+      }
+    }
+
+    if (nextPool.length > 1 && nextPool[0].item.key === current.item.key) {
+      const swapIdx = nextPool.findIndex((q) => q.item.key !== current.item.key)
+      if (swapIdx > 0) {
+        ;[nextPool[0], nextPool[swapIdx]] = [nextPool[swapIdx], nextPool[0]]
+      }
+    }
+
+    const nextQuestion = nextPool[0] ?? null
+    setProgressMap(nextProgress)
+    setWaitingItems(nextWaiting)
+    setCurrent(nextQuestion)
+    setPool(nextPool.slice(1))
+    setAnswer('')
+    setGrade(null)
+    setShowInfo(false)
+    setSrsBanner(null)
+
+    if (nextQuestion) {
+      focusInputSync()
+    }
+  }, [current, grade, pool, waitingItems, progressMap, onItemComplete, focusInputSync])
+
+  const handleSafeExit = useCallback(() => {
+    stopSpeaking()
+    if (current && grade?.status === 'correct') {
+      const entry = progressMap.get(current.item.key)
+      if (entry) {
+        const willFinish =
+          (current.qKind === 'meaning' && entry.readingDone) ||
+          (current.qKind === 'reading' && entry.meaningDone)
+        if (willFinish) {
+          onItemComplete(current.item, entry.wrongCount)
+        }
+      }
+    }
+    onExit()
+  }, [current, grade, progressMap, onItemComplete, onExit])
+
+  const showSrsBannerIfCompleting = useCallback(
+    (item: StudyItem, qKind: QuestionKind) => {
+      const entry = progressMap.get(item.key)
+      if (!entry) return
+      const willFinish =
+        (qKind === 'meaning' && entry.readingDone) ||
+        (qKind === 'reading' && entry.meaningDone)
+      if (!willFinish) return
+      const preview = previewItemOutcome
+        ? previewItemOutcome(item, entry.wrongCount)
+        : { intervalDays: 1, passed: true }
+      const dir = preview.passed ? 'up' : 'down'
+      setSrsBanner({
+        label: `→ ${formatIntervalDays(preview.intervalDays)}`,
+        dir,
+      })
+    },
+    [progressMap, previewItemOutcome],
+  )
+
+  const handleAcceptAsDefinition = useCallback(() => {
+    if (!current || current.qKind !== 'meaning' || grade?.status !== 'incorrect') return
+    const trimmed = answer.replace(/\s+/g, ' ').trim()
+    if (!trimmed) return
+
+    onAddUserDefinition(current.item, trimmed)
+    setGrade({
+      status: 'correct',
+      note: `Added "${trimmed}" to your definitions.`,
+    })
+    showSrsBannerIfCompleting(current.item, current.qKind)
+  }, [current, grade, answer, onAddUserDefinition, showSrsBannerIfCompleting])
+
+  const handleSubmit = useCallback(
+    (e?: React.FormEvent) => {
+      e?.preventDefault()
+      if (!current) return
+
+      if (grade && grade.status !== 'shake') {
+        advanceToNext()
+        return
+      }
+
+      const result =
+        current.qKind === 'meaning'
+          ? gradeMeaning(answer, current.item, notesMap[current.item.key])
+          : gradePinyin(answer, current.item)
+
+      if (result.status === 'shake') {
+        setGrade(result)
+        triggerShake()
+        return
+      }
+
+      setGrade(result)
+
+      if (result.status === 'correct') {
+        if (current.qKind === 'reading' && settings.autoPlayAudio) {
+          speakChinese(getItemDisplayTerm(current.item))
+        }
+        showSrsBannerIfCompleting(current.item, current.qKind)
+      } else {
+        setShowInfo(true)
+        if (isCoarsePointer()) {
+          inputRef.current?.blur()
+        }
+      }
+    },
+    [
+      current,
+      grade,
+      answer,
+      notesMap,
+      advanceToNext,
+      triggerShake,
+      showSrsBannerIfCompleting,
+      isCoarsePointer,
+      settings.autoPlayAudio,
+    ],
+  )
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!current) return
+      if (isEditableElement(e.target)) return
+      if (grade && grade.status !== 'shake') {
+        if (e.key === 'Enter') {
+          e.preventDefault()
+          advanceToNext()
+        } else if (e.key === 'Backspace' || e.key === 'Escape') {
+          e.preventDefault()
+          handleRetry()
+        } else if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault()
+          setShowInfo((s) => !s)
+        } else if (e.key.toLowerCase() === 'j' && !e.metaKey && !e.ctrlKey) {
+          e.preventDefault()
+          speakChinese(getItemDisplayTerm(current.item))
+        }
+      } else if (e.key === 'Escape') {
+        onExit()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [current, grade, advanceToNext, handleRetry, onExit])
+
+  const isLocked = grade !== null && grade.status !== 'shake'
+
+  const handleInputChange = (val: string) => {
+    if (grade?.status === 'shake') setGrade(null)
+    if (current?.qKind === 'reading' && settings.livePinyinConvert) {
+      setAnswer(convertInlinePinyin(val))
+    } else {
+      setAnswer(val)
+    }
+  }
+
+  const insertToneToken = (token: string) => {
+    if (isLocked || !current || current.qKind !== 'reading') return
+    if (grade?.status === 'shake') setGrade(null)
+    const el = inputRef.current
+    const start = el?.selectionStart ?? answer.length
+    const end = el?.selectionEnd ?? answer.length
+    const nextRaw = answer.slice(0, start) + token + answer.slice(end)
+    const nextVal = settings.livePinyinConvert ? convertInlinePinyin(nextRaw) : nextRaw
+    setAnswer(nextVal)
+    if (el) {
+      el.focus()
+      requestAnimationFrame(() => {
+        const pos = nextVal.length
+        el.setSelectionRange(pos, pos)
+      })
+    }
+  }
+
+  if (!current) {
+    const accuracy =
+      answeredTotal > 0 ? Math.round((answeredCorrect / answeredTotal) * 100) : 100
+    const passed = completed.filter((c) => c.wrongCount === 0)
+    const missed = completed.filter((c) => c.wrongCount > 0)
+
+    return (
+      <div className="stage-page">
+        <div className="summary-wrap">
+          <div>
+            <h2 style={{ margin: 0, fontSize: '1.2rem' }}>
+              {mode === 'lesson' ? 'Lesson Complete' : 'Reviews Complete'}
+            </h2>
+            <p className="info-sub-text" style={{ margin: '4px 0 0' }}>
+              {completed.length} item{completed.length === 1 ? '' : 's'} finished
+              {mode === 'lesson' ? ' · first review tomorrow' : ''}
+            </p>
+          </div>
+
+          <div className="summary-nums">
+            <div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>{accuracy}%</div>
+              <div className="info-sub-text">Accuracy</div>
+            </div>
+            <div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--correct)' }}>
+                {passed.length}
+              </div>
+              <div className="info-sub-text">Passed</div>
+            </div>
+            <div>
+              <div
+                style={{
+                  fontSize: '1.5rem',
+                  fontWeight: 700,
+                  color: missed.length ? 'var(--incorrect)' : 'var(--text-faint)',
+                }}
+              >
+                {missed.length}
+              </div>
+              <div className="info-sub-text">Missed</div>
+            </div>
+          </div>
+
+          {missed.length > 0 && (
+            <div className="info-block">
+              <div className="info-heading">Missed (due tomorrow)</div>
+              <div className="summary-term-list">
+                {missed.map((m) => (
+                  <span className={m.item.kind} key={m.item.key}>
+                    {getItemDisplayTerm(m.item)}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {passed.length > 0 && (
+            <div className="info-block">
+              <div className="info-heading">Passed</div>
+              <div className="summary-term-list">
+                {passed.map((p) => (
+                  <span className={p.item.kind} key={p.item.key}>
+                    {getItemDisplayTerm(p.item)}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+            <button type="button" className="btn" onClick={onExit}>
+              Dashboard
+            </button>
+            {mode === 'lesson' && onStartNextLessons && (
+              <button type="button" className="btn btn-hanzi" onClick={onStartNextLessons}>
+                Next Lessons
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  const term = getItemDisplayTerm(current.item)
+  const trad = getItemTraditional(current.item)
+
+  return (
+    <div className="stage-page">
+      <div className={`stage-banner ${current.item.kind}`}>
+        <div className="stage-top">
+          <button type="button" className="stage-exit" onClick={handleSafeExit}>
+            ← Home
+          </button>
+          <span style={{ fontSize: '0.8rem' }}>
+            HSK {current.item.hskLevel} ·{' '}
+            <span className="mono">
+              {completed.length}/{items.length}
+            </span>
+          </span>
+        </div>
+
+        <div className="stage-center">
+          <div
+            className={`stage-term ${current.item.kind} ${
+              current.item.kind === 'vocab' && term.length >= 4 ? 'long' : ''
+            }`}
+          >
+            {term}
+          </div>
+
+          {settings.showTraditional && trad !== term && (
+            <div className="stage-subline cjk">{trad}</div>
+          )}
+        </div>
+
+        {srsBanner && <div className={`srs-toast ${srsBanner.dir}`}>{srsBanner.label}</div>}
+      </div>
+
+      <div className={`prompt-strip ${current.qKind}`}>
+        {current.item.kind === 'hanzi' ? 'Hanzi' : 'Vocab'}{' '}
+        {current.qKind === 'meaning' ? 'Meaning' : 'Reading (Pinyin)'}
+      </div>
+
+      <div className="answer-section">
+        <div className="answer-inner">
+          <form onSubmit={handleSubmit} className={`answer-form ${shaking ? 'shake' : ''}`}>
+            <input
+              ref={inputRef}
+              type="text"
+              enterKeyHint={isLocked ? 'next' : 'go'}
+              className={`answer-input ${
+                grade?.status === 'correct'
+                  ? 'correct'
+                  : grade?.status === 'incorrect'
+                    ? 'incorrect'
+                    : ''
+              }`}
+              value={answer}
+              onChange={(e) => handleInputChange(e.target.value)}
+              readOnly={isLocked}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder={current.qKind === 'meaning' ? 'Your response' : 'ni3 hao3'}
+            />
+            <button type="submit" className="answer-go" aria-label="Submit">
+              →
+            </button>
+          </form>
+
+          {current.qKind === 'reading' && !isLocked && (
+            <div className="tone-bar" role="group" aria-label="Insert tone mark">
+              {(
+                [
+                  ['1', '1', '¯'],
+                  ['2', '2', '´'],
+                  ['3', '3', 'ˇ'],
+                  ['4', '4', '`'],
+                  ['5', '5', '·'],
+                  ['ü', 'ü', ''],
+                ] as const
+              ).map(([token, label, mark]) => (
+                <button
+                  key={token}
+                  type="button"
+                  className="tone-key"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => insertToneToken(token)}
+                >
+                  <span>{label}</span>
+                  {mark && <span className="tone-mark">{mark}</span>}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div
+            className={`answer-note ${
+              grade?.status === 'shake'
+                ? 'warn'
+                : grade?.status === 'correct'
+                  ? 'correct'
+                  : grade?.status === 'incorrect'
+                    ? 'incorrect'
+                    : ''
+            }`}
+          >
+            {grade?.status === 'shake' && grade.message}
+            {grade?.status === 'correct' &&
+              (grade.note ??
+                (current.qKind === 'reading' ? current.item.data.pinyin.join(' / ') : ''))}
+            {grade?.status === 'incorrect' && grade.message}
+          </div>
+
+          {current.qKind === 'meaning' &&
+            grade?.status === 'incorrect' &&
+            answer.trim().length > 0 && (
+              <div className="quick-add-def-wrap">
+                <button
+                  type="button"
+                  className="quick-add-def-btn"
+                  onClick={handleAcceptAsDefinition}
+                >
+                  + Add &ldquo;
+                  {answer.trim().length > 28
+                    ? `${answer.trim().slice(0, 28)}…`
+                    : answer.trim()}
+                  &rdquo; &amp; accept
+                </button>
+              </div>
+            )}
+        </div>
+      </div>
+
+      {isLocked && (
+        <div className="stage-controls">
+          <div className="stage-controls-left">
+            <button
+              type="button"
+              className="btn-link stage-ctrl-btn"
+              onClick={() => setShowInfo((s) => !s)}
+            >
+              {showInfo ? 'Hide info' : 'Item info'}
+              <span className="kbd-hint"> (F)</span>
+            </button>
+            <AudioButton text={term} title="Listen to pronunciation (J)" />
+          </div>
+          <div className="stage-controls-right">
+            <button type="button" className="btn-link stage-ctrl-btn" onClick={handleRetry}>
+              ↺ Retry<span className="kbd-hint"> (Backspace)</span>
+            </button>
+            <button
+              type="button"
+              className="btn-link stage-ctrl-btn stage-ctrl-next"
+              onClick={advanceToNext}
+            >
+              Next<span className="kbd-hint"> (Enter)</span> →
+            </button>
+          </div>
+        </div>
+      )}
+
+      {isLocked && showInfo && (
+        <ItemInfoPanel
+          item={current.item}
+          curriculum={curriculum}
+          settings={settings}
+          note={notesMap[current.item.key]}
+          onAddUserDefinition={onAddUserDefinition}
+          onRemoveUserDefinition={onRemoveUserDefinition}
+          onInspectChar={onInspectChar}
+        />
+      )}
+    </div>
+  )
+}

@@ -189,6 +189,10 @@ def match_anki_to_vocab(
     return selected
 
 
+def ms_to_day_str(ms: int) -> str:
+    return datetime.datetime.fromtimestamp(ms / 1000.0, datetime.timezone.utc).strftime("%Y-%m-%d")
+
+
 def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
     vocab = json.loads((DATA_DIR / "vocab.json").read_text(encoding="utf-8"))
     hanzi = json.loads((DATA_DIR / "hanzi.json").read_text(encoding="utf-8"))
@@ -314,15 +318,30 @@ def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
 
         stage = interval_to_stage(ivl, ctype, is_manual_mastered)
 
-        # Compute nextReviewAt preserving actual Anki due timestamp for non-burned items
-        if stage >= 9:
-            next_review_at: int | None = None  # JSON null -> Infinity (Burned) in srs.ts
+        # Parse real Anki FSRS stability & difficulty from card.data JSON if present
+        card_data = {}
+        try:
+            card_data = json.loads(data_raw or "{}")
+        except Exception:
+            card_data = {}
+        fsrs_s = float(card_data["s"]) if isinstance(card_data.get("s"), (int, float)) and card_data["s"] > 0 else max(1.0, float(ivl) * 0.6)
+        fsrs_d = float(card_data["d"]) if isinstance(card_data.get("d"), (int, float)) else 5.28
+        fsrs_s = round(max(0.2, fsrs_s), 2)
+        fsrs_d = round(max(1.0, min(10.0, fsrs_d)), 2)
+
+        # Compute nextReviewAt & exact calendar dueDay preserving actual Anki schedule
+        if is_manual_mastered:
+            next_review_at: int | None = None
+            due_day: str | None = None
         elif ctype == 2:
             # Anki review card `due` is days since `col.crt`
-            next_review_at = int(crt * 1000 + due * DAY_MS)
+            raw_due_ms = int(crt * 1000 + due * DAY_MS)
+            due_day = ms_to_day_str(raw_due_ms)
+            next_review_at = None if stage >= 9 else raw_due_ms
         else:
-            # Learning/relearning card `due` is Unix epoch seconds
-            next_review_at = int(due * 1000) if due > 1_000_000_000 else export_ts_ms + 4 * 3600 * 1000
+            raw_due_ms = int(due * 1000) if due > 1_000_000_000 else export_ts_ms + DAY_MS
+            due_day = ms_to_day_str(raw_due_ms)
+            next_review_at = raw_due_ms
 
         r_first, r_last, r_ok, r_fail = revlog_stats.get(
             cid, (export_ts_ms, export_ts_ms, max(1, reps - lapses), lapses)
@@ -330,6 +349,7 @@ def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
         correct_count = max(1, r_ok)
         incorrect_count = max(0, r_fail)
         learned_at = r_first
+        last_review_day = ms_to_day_str(r_last)
 
         # Collect constituent Hanzi evidence from ALL learned Anki cards (including HSK 2.0-only compounds!)
         chars_in_term = [ch for ch in CJK_CHAR_RE.findall(simp) if ch in hanzi_set]
@@ -342,6 +362,13 @@ def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
                 "correctCount": correct_count,
                 "incorrectCount": incorrect_count,
                 "learnedAt": learned_at,
+                "stability": fsrs_s,
+                "difficulty": fsrs_d,
+                "dueDay": due_day,
+                "lastReviewDay": last_review_day,
+                "reps": max(1, reps),
+                "lapses": lapses,
+                "retired": is_manual_mastered,
                 "sourceTerm": simp,
                 "ankiIvl": ivl,
             }
@@ -357,6 +384,13 @@ def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
                         "correctCount": correct_count,
                         "incorrectCount": incorrect_count,
                         "learnedAt": learned_at,
+                        "stability": fsrs_s,
+                        "difficulty": fsrs_d,
+                        "dueDay": due_day,
+                        "lastReviewDay": last_review_day,
+                        "reps": max(1, reps),
+                        "lapses": lapses,
+                        "retired": is_manual_mastered,
                         "term": simp,
                         "ankiIvl": ivl,
                     }
@@ -386,6 +420,13 @@ def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
                 "correctCount": correct_count,
                 "incorrectCount": incorrect_count,
                 "learnedAt": learned_at,
+                "stability": fsrs_s,
+                "difficulty": fsrs_d,
+                "dueDay": due_day,
+                "lastReviewDay": last_review_day,
+                "reps": max(1, reps),
+                "lapses": lapses,
+                "retired": is_manual_mastered,
                 "sourceTerm": simp,
                 "ankiIvl": ivl,
             }
@@ -419,13 +460,14 @@ def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
         # Gently stagger due timestamps so derived Hanzi don't bunch up on one day
         base_due = best["nextReviewAt"]
         if base_due is None:
-            # Source compound was Burned; schedule Hanzi check-in 30-60d out
+            # Source compound was Burned/retired; schedule Hanzi check-in 30-60d out
             stagger_days = 30 + (idx % 30)
             derived_due = export_ts_ms + stagger_days * DAY_MS
         else:
             stagger_days = 2 + (idx % 14)
             derived_due = base_due + stagger_days * DAY_MS
 
+        derived_s = round(min(best["stability"], 45.0 if len(refs) >= 2 else 25.0), 2)
         hanzi_records[f"hanzi:{ch}"] = {
             "key": f"hanzi:{ch}",
             "stage": derived_stage,
@@ -433,6 +475,13 @@ def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
             "correctCount": max(1, sum(r["correctCount"] for r in refs) // len(refs)),
             "incorrectCount": min(r["incorrectCount"] for r in refs),
             "learnedAt": min(r["learnedAt"] for r in refs),
+            "stability": derived_s,
+            "difficulty": best["difficulty"],
+            "dueDay": ms_to_day_str(derived_due),
+            "lastReviewDay": best["lastReviewDay"],
+            "reps": max(1, sum(r["reps"] for r in refs) // len(refs)),
+            "lapses": min(r["lapses"] for r in refs),
+            "retired": False,
             "derivedFrom": [r["term"] for r in refs[:4]],
         }
 
@@ -440,30 +489,25 @@ def convert_apkg(apkg_path: Path, out_path: Path) -> dict[str, Any]:
     vocab_stage_dist = dict(sorted(Counter(r["stage"] for r in vocab_records.values()).items()))
     hanzi_stage_dist = dict(sorted(Counter(r["stage"] for r in hanzi_records.values()).items()))
 
-    # Strip internal sorting helper `ankiIvl` only? Actually keep `ankiIvl` cleanly or strip to keep SrsRecord sleek!
-    # Keep file crisp & cleanly typed: store clean SrsRecord fields in `vocab` and `hanzi`!
-    clean_vocab = {
-        k: {
+    def serialize_record(r: dict[str, Any]) -> dict[str, Any]:
+        return {
             "key": r["key"],
             "stage": r["stage"],
             "nextReviewAt": r["nextReviewAt"],
             "correctCount": r["correctCount"],
             "incorrectCount": r["incorrectCount"],
             "learnedAt": r["learnedAt"],
+            "stability": r["stability"],
+            "difficulty": r["difficulty"],
+            "dueDay": r["dueDay"],
+            "lastReviewDay": r["lastReviewDay"],
+            "reps": r["reps"],
+            "lapses": r["lapses"],
+            "retired": r["retired"],
         }
-        for k, r in sorted(vocab_records.items())
-    }
-    clean_hanzi = {
-        k: {
-            "key": r["key"],
-            "stage": r["stage"],
-            "nextReviewAt": r["nextReviewAt"],
-            "correctCount": r["correctCount"],
-            "incorrectCount": r["incorrectCount"],
-            "learnedAt": r["learnedAt"],
-        }
-        for k, r in sorted(hanzi_records.items())
-    }
+
+    clean_vocab = {k: serialize_record(r) for k, r in sorted(vocab_records.items())}
+    clean_hanzi = {k: serialize_record(r) for k, r in sorted(hanzi_records.items())}
 
     payload = {
         "version": 1,
