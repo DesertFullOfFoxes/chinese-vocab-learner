@@ -1480,9 +1480,9 @@ button {
   inset: 0;
   background: rgba(24, 24, 27, 0.42);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 20px;
+  padding: min(10vh, 84px) 20px 24px;
   z-index: 50;
 }
 
@@ -1492,10 +1492,14 @@ button {
   border-radius: 8px;
   width: 100%;
   max-width: 560px;
-  max-height: 84vh;
+  max-height: calc(100vh - min(10vh, 84px) - 24px);
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+.modal-box.settings-modal {
+  min-height: 410px;
 }
 
 .modal-header {
@@ -2030,6 +2034,10 @@ button {
     border-right: none;
     border-bottom: none;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal-box.settings-modal {
+    min-height: 62dvh;
   }
 
   .modal-header {

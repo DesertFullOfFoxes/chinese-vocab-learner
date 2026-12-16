@@ -83,7 +83,7 @@ export function SettingsModal({
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-box settings-modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <strong style={{ fontSize: '0.95rem' }}>Settings</strong>
           <button type="button" className="btn-link" onClick={onClose}>
