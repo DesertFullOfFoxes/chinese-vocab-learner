@@ -456,18 +456,18 @@ export function gradePinyin(userInput: string, item: StudyItem): GradeResult {
     };
   }
 
-  // 4. Right syllables, wrong tone -> INCORRECT with crisp tone diff
+  // 4. Right syllables, wrong tone -> INCORRECT
   if (wrongToneCandidate) {
     return {
       status: "incorrect",
-      message: `Wrong tone — you entered "${formatParsed(wrongToneCandidate.user)}", expected "${wrongToneCandidate.display}".`,
+      message: `Correct answer: ${wrongToneCandidate.display}`,
     };
   }
 
-  // 4. Completely different syllables (check if user forgot tones on everything anyway -> still wrong syllables)
+  // 5. Completely different syllables
   const expectedDisplay = item.data.pinyin.join(" / ");
   return {
     status: "incorrect",
-    message: `Expected ${expectedDisplay}.`,
+    message: `Correct answer: ${expectedDisplay}`,
   };
 }

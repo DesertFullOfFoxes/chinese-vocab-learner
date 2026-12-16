@@ -173,6 +173,6 @@ export function gradeMeaning(
 
   return {
     status: 'incorrect',
-    message: `Expected: ${expectedSummary}`,
+    message: `Correct answer: ${expectedSummary}`,
   }
 }

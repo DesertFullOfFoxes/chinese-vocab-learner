@@ -20,13 +20,8 @@ import {
   DEFAULT_STATS,
   getStudyDayKey,
   graduateLessonItem,
-  hasLocalSrs,
   isItemDueToday,
   loadAnkiProgress,
-  loadLocalNotes,
-  loadLocalSettings,
-  loadLocalSrs,
-  loadLocalStats,
   makeAllLearnedDueToday,
   recordReviewOutcome,
   saveLocalNotes,
@@ -50,6 +45,7 @@ import { BrowseView } from './BrowseView'
 import { Dashboard } from './Dashboard'
 import { ItemDetailModal } from './ItemDetailModal'
 import { LessonSession } from './LessonSession'
+import { LoggedOutView } from './LoggedOutView'
 import { QuizEngine } from './QuizEngine'
 import { SettingsModal } from './SettingsModal'
 
@@ -80,6 +76,10 @@ export function VocabApp() {
   const [curriculum, setCurriculum] = useState<CurriculumData | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
 
+  const [authStatus, setAuthStatus] = useState<'checking' | 'unauthenticated' | 'authenticated'>(
+    'checking',
+  )
+  const [authError, setAuthError] = useState<string | null>(null)
   const [user, setUser] = useState<CloudUserInfo | null>(null)
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'saved' | 'error'>('idle')
 
@@ -105,6 +105,8 @@ export function VocabApp() {
   notesMapRef.current = notesMap
   const statsRef = useRef(stats)
   statsRef.current = stats
+  const userRef = useRef(user)
+  userRef.current = user
 
   // Apply system / light / dark theme
   useEffect(() => {
@@ -151,126 +153,76 @@ export function VocabApp() {
     [user],
   )
 
-  // Initial load: curriculum & local cache immediately; Payload Cloud state in background (never blocks UI)
+  // Initial auth check: require Figma login before loading curriculum or accessing any study views
   useEffect(() => {
     let cancelled = false
-    let cloudHydrated = false
-
-    // Hydrate local browser cache immediately for instant render
-    const localSrs = loadLocalSrs()
-    const localSettings = loadLocalSettings()
-    const localNotes = loadLocalNotes()
-    const localStats = loadLocalStats()
-    setSrsMap(localSrs)
-    setSettings(localSettings)
-    setNotesMap(localNotes)
-    setStats(localStats)
-
-    const curriculumReady = Promise.all([loadCurriculum(), loadAnkiProgress()])
-      .then(([curr, anki]) => {
-        if (cancelled) return null
-        setCurriculum(curr)
-        if (anki) {
-          setAnkiProgress(anki)
-          // Fresh local guest browser session: seed from anki_progress.json immediately unless cloud already hydrated
-          if (!cloudHydrated && !hasLocalSrs()) {
-            const seeded = buildFsrsMapFromAnki(anki, true)
-            setSrsMap(seeded)
-            saveLocalSrs(seeded)
-          }
-        }
-        return { curr, anki }
-      })
-      .catch((err) => {
-        if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err))
-        return null
-      })
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('authError') === '1') {
+      setAuthError(
+        'Sign-in did not complete. Make sure your Figma account has access to this project and try again.',
+      )
+    }
 
     const controller = new AbortController()
-    const timeoutId = window.setTimeout(() => controller.abort(), 12_000)
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000)
 
     fetch('/study-api/state', { signal: controller.signal, cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null)
       .finally(() => window.clearTimeout(timeoutId))
-      .then(async (cloud) => {
-        if (cancelled || !cloud?.authenticated || !cloud.user) return
-        cloudHydrated = true
-        setUser(cloud.user)
-        const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
-        const hasCloudData = Object.keys(cloudSrs).length > 0 || cloud.hasCloudProfile
+      .then((cloud) => {
+        if (cancelled) return
 
-        if (hasCloudData) {
-          setSrsMap(cloudSrs)
-          saveLocalSrs(cloudSrs)
-          if (cloud.settings) {
-            setSettings(cloud.settings)
-            saveLocalSettings(cloud.settings)
-          }
-          if (cloud.stats) {
-            setStats(cloud.stats)
-            saveLocalStats(cloud.stats)
-          }
-          if (cloud.notes) {
-            setNotesMap(cloud.notes)
-            saveLocalNotes(cloud.notes)
-          }
-          setSyncStatus('saved')
+        if (!cloud?.authenticated || !cloud.user) {
+          setUser(null)
+          setSrsMap({})
+          setNotesMap({})
+          setStats({ ...DEFAULT_STATS })
+          setSettings({ ...DEFAULT_SETTINGS })
+          setAuthStatus('unauthenticated')
           return
         }
 
-        const ready = await curriculumReady
-        if (cancelled || !ready) return
-        const { curr, anki } = ready
+        const authedUser = cloud.user as CloudUserInfo
+        const userId = authedUser.id
+        const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
+        const cloudSettings = (cloud.settings ?? { ...DEFAULT_SETTINGS }) as UserSettings
+        const cloudStats = (cloud.stats ?? { ...DEFAULT_STATS }) as LearnerStats
+        const cloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
 
-        if (Object.keys(localSrs).length > 0) {
-          // Migrate existing local guest progress & custom definitions into freshly authenticated cloud profile
-          const buckets = groupRecordsByBucket(localSrs, curr)
-          fetch('/study-api/sync', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              settings: localSettings,
-              stats: localStats,
-              learnedCount: Object.keys(localSrs).length,
-              buckets,
-            }),
-          })
-            .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
-            .catch(() => setSyncStatus('error'))
-          for (const localNote of Object.values(localNotes)) {
-            if (localNote.customSynonyms?.trim() || localNote.mnemonic?.trim()) {
-              void fetch('/study-api/note', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  itemKey: localNote.itemKey,
-                  term: localNote.term,
-                  customSynonyms: localNote.customSynonyms ?? '',
-                  mnemonic: localNote.mnemonic ?? '',
-                }),
-              }).catch(() => undefined)
-            }
-          }
-        } else if (anki) {
-          // Fresh account with no saved progress yet: seed lossless Anki FSRS progress
-          const seeded = buildFsrsMapFromAnki(anki, true)
-          setSrsMap(seeded)
-          saveLocalSrs(seeded)
-          const buckets = groupRecordsByBucket(seeded, curr)
-          fetch('/study-api/sync', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              settings: localSettings,
-              stats: localStats,
-              learnedCount: Object.keys(seeded).length,
-              buckets,
-            }),
-          })
-            .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
-            .catch(() => setSyncStatus('error'))
+        setUser(authedUser)
+        setSrsMap(cloudSrs)
+        setSettings(cloudSettings)
+        setStats(cloudStats)
+        setNotesMap(cloudNotes)
+        saveLocalSrs(userId, cloudSrs)
+        saveLocalSettings(userId, cloudSettings)
+        saveLocalStats(userId, cloudStats)
+        saveLocalNotes(userId, cloudNotes)
+        setSyncStatus('saved')
+        setAuthStatus('authenticated')
+
+        // Clean any leftover ?authError=1 from the URL after a successful login
+        if (params.has('authError')) {
+          params.delete('authError')
+          const nextSearch = params.toString()
+          window.history.replaceState({}, '', `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`)
         }
+
+        // Load static curriculum only after authentication succeeds
+        loadCurriculum()
+          .then((curr) => {
+            if (!cancelled) setCurriculum(curr)
+          })
+          .catch((err) => {
+            if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err))
+          })
+
+        loadAnkiProgress()
+          .then((anki) => {
+            if (!cancelled && anki) setAnkiProgress(anki)
+          })
+          .catch(() => undefined)
       })
 
     return () => {
@@ -280,10 +232,23 @@ export function VocabApp() {
     }
   }, [])
 
+  const handleSignOut = useCallback(() => {
+    setShowSettings(false)
+    setInspectedItem(null)
+    setUser(null)
+    setSrsMap({})
+    setNotesMap({})
+    setStats({ ...DEFAULT_STATS })
+    setView('dashboard')
+    setAuthStatus('unauthenticated')
+    const redirect = encodeURIComponent(`${window.location.origin}/`)
+    window.location.href = `/api/users/sso/logout?redirect=${redirect}`
+  }, [])
+
   const handleUpdateSettings = useCallback(
     (next: UserSettings) => {
       setSettings(next)
-      saveLocalSettings(next)
+      if (userRef.current) saveLocalSettings(userRef.current.id, next)
       void syncToCloud({ settings: next })
     },
     [syncToCloud],
@@ -336,7 +301,7 @@ export function VocabApp() {
     if (!curriculum) return
     const next = makeAllLearnedDueToday(srsMapRef.current)
     setSrsMap(next)
-    saveLocalSrs(next)
+    if (userRef.current) saveLocalSrs(userRef.current.id, next)
     const due: StudyItem[] = []
     for (const rec of Object.values(next)) {
       if (isItemDueToday(rec)) {
@@ -357,11 +322,11 @@ export function VocabApp() {
     (item: StudyItem) => {
       const outcome = graduateLessonItem(srsMapRef.current, item.key)
       setSrsMap(outcome.nextMap)
-      saveLocalSrs(outcome.nextMap)
+      if (userRef.current) saveLocalSrs(userRef.current.id, outcome.nextMap)
 
       const nextStats = bumpDailyStreak(statsRef.current)
       setStats(nextStats)
-      saveLocalStats(nextStats)
+      if (userRef.current) saveLocalStats(userRef.current.id, nextStats)
 
       if (curriculum) {
         const bucket = getBucketForItem(item)
@@ -398,11 +363,11 @@ export function VocabApp() {
         settings.desiredRetention,
       )
       setSrsMap(outcome.nextMap)
-      saveLocalSrs(outcome.nextMap)
+      if (userRef.current) saveLocalSrs(userRef.current.id, outcome.nextMap)
 
       const nextStats = bumpDailyStreak(statsRef.current)
       setStats(nextStats)
-      saveLocalStats(nextStats)
+      if (userRef.current) saveLocalStats(userRef.current.id, nextStats)
 
       if (curriculum) {
         const bucket = getBucketForItem(item)
@@ -421,7 +386,7 @@ export function VocabApp() {
     (item: StudyItem, retired: boolean) => {
       const next = toggleRetireItem(srsMapRef.current, item.key, retired)
       setSrsMap(next)
-      saveLocalSrs(next)
+      if (userRef.current) saveLocalSrs(userRef.current.id, next)
       if (curriculum) {
         const bucket = getBucketForItem(item)
         void syncToCloud({
@@ -452,7 +417,7 @@ export function VocabApp() {
             mnemonic: cleanedMnem,
           }
         }
-        saveLocalNotes(next)
+        if (userRef.current) saveLocalNotes(userRef.current.id, next)
         return next
       })
 
@@ -500,7 +465,7 @@ export function VocabApp() {
       if (!ankiProgress || !curriculum) return
       const imported = buildFsrsMapFromAnki(ankiProgress, includeHanzi)
       setSrsMap(imported)
-      saveLocalSrs(imported)
+      if (userRef.current) saveLocalSrs(userRef.current.id, imported)
       setDayTick(getStudyDayKey())
       setView('dashboard')
       void syncToCloud({
@@ -523,18 +488,18 @@ export function VocabApp() {
       const imported = parseBackupJson(rawText)
 
       setSrsMap(imported.srsMap)
-      saveLocalSrs(imported.srsMap)
+      if (userRef.current) saveLocalSrs(userRef.current.id, imported.srsMap)
 
       const nextSettings = imported.settings ?? settings
       if (imported.settings) {
         setSettings(imported.settings)
-        saveLocalSettings(imported.settings)
+        if (userRef.current) saveLocalSettings(userRef.current.id, imported.settings)
       }
 
       const nextStats = imported.stats ?? statsRef.current
       if (imported.stats) {
         setStats(imported.stats)
-        saveLocalStats(imported.stats)
+        if (userRef.current) saveLocalStats(userRef.current.id, imported.stats)
       }
 
       let hydratedNotes: Record<string, StudyNoteRecord> | undefined
@@ -546,7 +511,7 @@ export function VocabApp() {
           hydratedNotes[key] = { ...note, itemKey: key, term }
         }
         setNotesMap(hydratedNotes)
-        saveLocalNotes(hydratedNotes)
+        if (userRef.current) saveLocalNotes(userRef.current.id, hydratedNotes)
       }
 
       setDayTick(getStudyDayKey())
@@ -587,7 +552,7 @@ export function VocabApp() {
     if (!curriculum) return
     const next = makeAllLearnedDueToday(srsMapRef.current)
     setSrsMap(next)
-    saveLocalSrs(next)
+    if (userRef.current) saveLocalSrs(userRef.current.id, next)
     setDayTick(getStudyDayKey())
     void syncToCloud({
       learnedCount: Object.keys(next).length,
@@ -597,9 +562,9 @@ export function VocabApp() {
 
   const handleResetProgress = useCallback(() => {
     setSrsMap({})
-    saveLocalSrs({})
+    if (userRef.current) saveLocalSrs(userRef.current.id, {})
     setStats({ ...DEFAULT_STATS })
-    saveLocalStats({ ...DEFAULT_STATS })
+    if (userRef.current) saveLocalStats(userRef.current.id, { ...DEFAULT_STATS })
     setView('dashboard')
     if (user) {
       setSyncStatus('syncing')
@@ -617,6 +582,14 @@ export function VocabApp() {
     },
     [curriculum],
   )
+
+  if (authStatus === 'checking') {
+    return <div className="loading-screen">Checking session...</div>
+  }
+
+  if (authStatus === 'unauthenticated' || !user) {
+    return <LoggedOutView authError={authError} />
+  }
 
   if (loadError) {
     return <div className="loading-screen">{loadError}</div>
@@ -663,13 +636,18 @@ export function VocabApp() {
               >
                 Settings
               </button>
-              <a
-                href="/admin"
-                className={`nav-link cloud-pill ${user ? 'synced' : ''}`}
-                title={user ? `Synced (${user.figmaHandle || user.email})` : 'Sign in for cloud sync'}
+              <button
+                type="button"
+                className="nav-link cloud-pill synced"
+                title={`Signed in as ${user.figmaHandle || user.email} — click for account & sync`}
+                onClick={() => setShowSettings(true)}
               >
-                {user ? (syncStatus === 'syncing' ? 'Syncing…' : 'Cloud ✓') : 'Sign in'}
-              </a>
+                {syncStatus === 'syncing'
+                  ? 'Syncing…'
+                  : syncStatus === 'error'
+                    ? 'Sync !'
+                    : 'Cloud ✓'}
+              </button>
             </nav>
           </div>
         </header>
@@ -802,6 +780,7 @@ export function VocabApp() {
           onImportProgress={handleImportProgress}
           onMakeAllDue={handleMakeAllDue}
           onResetProgress={handleResetProgress}
+          onSignOut={handleSignOut}
           onClose={() => setShowSettings(false)}
         />
       )}

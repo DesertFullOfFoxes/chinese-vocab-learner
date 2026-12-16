@@ -30,10 +30,10 @@ const FACTOR = Math.pow(0.9, 1 / DECAY) - 1 // 19 / 81
 const ROLLOVER_HOUR = 4 // Local study day rolls over at 4:00 AM (Anki standard)
 const MAX_INTERVAL_DAYS = 3650
 
-const LOCAL_SRS_KEY = 'cvl_payload_fsrs_v2'
-const LOCAL_SETTINGS_KEY = 'cvl_payload_settings_v2'
-const LOCAL_NOTES_KEY = 'cvl_payload_notes_v2'
-const LOCAL_STATS_KEY = 'cvl_payload_stats_v2'
+const LOCAL_SRS_PREFIX = 'cvl_payload_fsrs_v3_'
+const LOCAL_SETTINGS_PREFIX = 'cvl_payload_settings_v3_'
+const LOCAL_NOTES_PREFIX = 'cvl_payload_notes_v3_'
+const LOCAL_STATS_PREFIX = 'cvl_payload_stats_v3_'
 
 export const RETENTION_OPTIONS = [
   { value: 0.8, label: '80% (Lighter workload)' },
@@ -440,88 +440,79 @@ export function buildFsrsMapFromAnki(
   return out
 }
 
-// ---------- Local storage persistence (instant cache & guest mode) ----------
+// ---------- Per-user local storage cache (strictly scoped by userId) ----------
 
-export function hasLocalSrs(): boolean {
-  if (typeof window === 'undefined') return false
+export function loadLocalSrs(userId: string): Record<string, FsrsRecord> {
+  if (typeof window === 'undefined' || !userId) return {}
   try {
-    return localStorage.getItem(LOCAL_SRS_KEY) !== null
-  } catch {
-    return false
-  }
-}
-
-export function loadLocalSrs(): Record<string, FsrsRecord> {
-  if (typeof window === 'undefined') return {}
-  try {
-    const raw = localStorage.getItem(LOCAL_SRS_KEY)
+    const raw = localStorage.getItem(`${LOCAL_SRS_PREFIX}${userId}`)
     return raw ? (JSON.parse(raw) as Record<string, FsrsRecord>) : {}
   } catch {
     return {}
   }
 }
 
-export function saveLocalSrs(map: Record<string, FsrsRecord>): void {
-  if (typeof window === 'undefined') return
+export function saveLocalSrs(userId: string, map: Record<string, FsrsRecord>): void {
+  if (typeof window === 'undefined' || !userId) return
   try {
-    localStorage.setItem(LOCAL_SRS_KEY, JSON.stringify(map))
+    localStorage.setItem(`${LOCAL_SRS_PREFIX}${userId}`, JSON.stringify(map))
   } catch {
     // Ignore storage quota errors
   }
 }
 
-export function loadLocalSettings(): UserSettings {
-  if (typeof window === 'undefined') return { ...DEFAULT_SETTINGS }
+export function loadLocalSettings(userId: string): UserSettings {
+  if (typeof window === 'undefined' || !userId) return { ...DEFAULT_SETTINGS }
   try {
-    const raw = localStorage.getItem(LOCAL_SETTINGS_KEY)
+    const raw = localStorage.getItem(`${LOCAL_SETTINGS_PREFIX}${userId}`)
     return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS }
   } catch {
     return { ...DEFAULT_SETTINGS }
   }
 }
 
-export function saveLocalSettings(settings: UserSettings): void {
-  if (typeof window === 'undefined') return
+export function saveLocalSettings(userId: string, settings: UserSettings): void {
+  if (typeof window === 'undefined' || !userId) return
   try {
-    localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(settings))
+    localStorage.setItem(`${LOCAL_SETTINGS_PREFIX}${userId}`, JSON.stringify(settings))
   } catch {
     // Ignore
   }
 }
 
-export function loadLocalNotes(): Record<string, StudyNoteRecord> {
-  if (typeof window === 'undefined') return {}
+export function loadLocalNotes(userId: string): Record<string, StudyNoteRecord> {
+  if (typeof window === 'undefined' || !userId) return {}
   try {
-    const raw = localStorage.getItem(LOCAL_NOTES_KEY)
+    const raw = localStorage.getItem(`${LOCAL_NOTES_PREFIX}${userId}`)
     return raw ? (JSON.parse(raw) as Record<string, StudyNoteRecord>) : {}
   } catch {
     return {}
   }
 }
 
-export function saveLocalNotes(notes: Record<string, StudyNoteRecord>): void {
-  if (typeof window === 'undefined') return
+export function saveLocalNotes(userId: string, notes: Record<string, StudyNoteRecord>): void {
+  if (typeof window === 'undefined' || !userId) return
   try {
-    localStorage.setItem(LOCAL_NOTES_KEY, JSON.stringify(notes))
+    localStorage.setItem(`${LOCAL_NOTES_PREFIX}${userId}`, JSON.stringify(notes))
   } catch {
     // Ignore
   }
 }
 
-export function loadLocalStats(): LearnerStats {
-  if (typeof window === 'undefined') return { ...DEFAULT_STATS }
+export function loadLocalStats(userId: string): LearnerStats {
+  if (typeof window === 'undefined' || !userId) return { ...DEFAULT_STATS }
   try {
-    const raw = localStorage.getItem(LOCAL_STATS_KEY)
+    const raw = localStorage.getItem(`${LOCAL_STATS_PREFIX}${userId}`)
     return raw ? { ...DEFAULT_STATS, ...JSON.parse(raw) } : { ...DEFAULT_STATS }
   } catch {
     return { ...DEFAULT_STATS }
   }
 }
 
-export function saveLocalStats(stats: LearnerStats): void {
-  if (typeof window === 'undefined') return
+export function saveLocalStats(userId: string, stats: LearnerStats): void {
+  if (typeof window === 'undefined' || !userId) return
   try {
-    localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(stats))
+    localStorage.setItem(`${LOCAL_STATS_PREFIX}${userId}`, JSON.stringify(stats))
   } catch {
     // Ignore
   }

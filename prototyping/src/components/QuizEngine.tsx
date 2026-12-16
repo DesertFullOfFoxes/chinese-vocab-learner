@@ -11,7 +11,7 @@ import { getSrsStageInfo } from "../lib/srs";
 import type { GradeResult, QuestionKind, StudyItem, UserSettings } from "../lib/types";
 import type { UserDefinitionsMap } from "../lib/userDefinitions";
 import { AudioButton } from "./AudioButton";
-import { ItemInfoPanel } from "./ItemInfoPanel";
+import { ItemInfoPanel, type InfoSection } from "./ItemInfoPanel";
 
 function isEditableElement(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -99,6 +99,7 @@ export function QuizEngine({
   const [grade, setGrade] = useState<GradeResult | null>(null);
   const [shaking, setShaking] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
+  const [revealAllInfo, setRevealAllInfo] = useState(false);
 
   const [completed, setCompleted] = useState<CompletedSessionItem[]>([]);
   const [answeredCorrect, setAnsweredCorrect] = useState(0);
@@ -139,6 +140,7 @@ export function QuizEngine({
     setAnswer("");
     setGrade(null);
     setShowInfo(false);
+    setRevealAllInfo(false);
     setSrsBanner(null);
   }, [items, mode]);
 
@@ -176,6 +178,7 @@ export function QuizEngine({
     setGrade(null);
     setAnswer("");
     setShowInfo(false);
+    setRevealAllInfo(false);
     setSrsBanner(null);
     // Synchronous focus inside user gesture keeps iOS Safari keyboard open
     focusInputSync();
@@ -259,6 +262,7 @@ export function QuizEngine({
     setAnswer("");
     setGrade(null);
     setShowInfo(false);
+    setRevealAllInfo(false);
     setSrsBanner(null);
 
     if (nextQuestion) {
@@ -347,6 +351,7 @@ export function QuizEngine({
       }
 
       setGrade(result);
+      setShowInfo(true);
 
       if (result.status === "correct") {
         // Auto-play Mandarin pronunciation synchronously after a successful Reading review
@@ -355,7 +360,6 @@ export function QuizEngine({
         }
         showSrsBannerIfCompleting(current.item, current.qKind);
       } else {
-        setShowInfo(true);
         // On touch phones, dismiss keyboard on incorrect so the info & examples are visible
         if (isCoarsePointer()) {
           inputRef.current?.blur();
@@ -509,6 +513,18 @@ export function QuizEngine({
   const term = getItemDisplayTerm(current.item);
   const trad = getItemTraditional(current.item);
   const isLocked = grade !== null && grade.status !== "shake";
+  const currentEntry = progressMap.get(current.item.key);
+  const otherHalfDone = Boolean(
+    currentEntry &&
+      ((current.qKind === "meaning" && currentEntry.readingDone) ||
+        (current.qKind === "reading" && currentEntry.meaningDone))
+  );
+  const isSpoilerShielded = isLocked && !otherHalfDone && !revealAllInfo;
+  const infoSection: InfoSection = isSpoilerShielded
+    ? current.qKind === "meaning"
+      ? "quiz-meaning"
+      : "quiz-reading"
+    : "all";
 
   return (
     <div className="stage-page">
@@ -664,6 +680,15 @@ export function QuizEngine({
               {showInfo ? "Hide info" : "Item info"}
               <span className="kbd-hint"> (F)</span>
             </button>
+            {showInfo && isSpoilerShielded && (
+              <button
+                type="button"
+                className="btn-link stage-ctrl-btn"
+                onClick={() => setRevealAllInfo(true)}
+              >
+                Reveal all
+              </button>
+            )}
             <AudioButton
               text={term}
               title="Listen to pronunciation (J)"
@@ -693,6 +718,7 @@ export function QuizEngine({
           item={current.item}
           curriculum={curriculum}
           settings={settings}
+          section={infoSection}
           userDefinitions={userDefinitions[current.item.key] ?? []}
           onAddUserDefinition={onAddUserDefinition}
           onRemoveUserDefinition={onRemoveUserDefinition}

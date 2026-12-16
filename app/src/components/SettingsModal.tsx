@@ -16,6 +16,7 @@ interface SettingsModalProps {
   onImportProgress: (rawText: string) => string
   onMakeAllDue: () => void
   onResetProgress: () => void
+  onSignOut: () => void
   onClose: () => void
 }
 
@@ -31,6 +32,7 @@ export function SettingsModal({
   onImportProgress,
   onMakeAllDue,
   onResetProgress,
+  onSignOut,
   onClose,
 }: SettingsModalProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -203,27 +205,31 @@ export function SettingsModal({
 
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: 12 }}>
             <div className="info-heading" style={{ marginBottom: 6 }}>
-              Payload / Figma Cloud Sync
+              Account &amp; Cloud Sync
             </div>
 
             <div className="setting-row">
               <div>
                 <div className="setting-title">
-                  {user ? `Signed in as ${user.figmaHandle || user.email}` : 'Local guest mode'}
+                  {user ? `${user.figmaHandle || user.email}` : 'Signed out'}
                 </div>
                 <div className="setting-desc">
-                  {user
-                    ? syncStatus === 'syncing'
-                      ? 'Syncing to Figma Cloud...'
-                      : syncStatus === 'error'
-                        ? 'Sync warning — cached locally'
-                        : 'Progress, notes & settings synced to Figma Cloud'
-                    : 'Sign in via Payload Admin to sync progress across devices'}
+                  {user?.email && user.figmaHandle ? `${user.email} · ` : ''}
+                  {syncStatus === 'syncing'
+                    ? 'Syncing to Figma Cloud...'
+                    : syncStatus === 'error'
+                      ? 'Sync warning — cached locally'
+                      : 'Progress, notes & settings synced to Figma Cloud'}
                 </div>
               </div>
-              <a href="/admin" className="btn btn-sm" style={{ textDecoration: 'none' }}>
-                {user ? 'Admin CMS' : 'Sign in'}
-              </a>
+              <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+                <a href="/admin" className="btn btn-sm" style={{ textDecoration: 'none' }}>
+                  Admin
+                </a>
+                <button type="button" className="btn btn-sm" onClick={onSignOut}>
+                  Sign out
+                </button>
+              </div>
             </div>
 
             {ankiProgress && (

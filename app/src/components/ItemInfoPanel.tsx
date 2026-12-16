@@ -11,6 +11,8 @@ export type InfoSection =
   | 'components'
   | 'meaning'
   | 'reading'
+  | 'quiz-meaning'
+  | 'quiz-reading'
   | 'vocab'
   | 'similar'
   | 'examples'
@@ -256,8 +258,8 @@ export function ItemInfoPanel({
     const radLookup = curriculum.radicalsBySymbol
 
     const showComponents = section === 'all' || section === 'components'
-    const showMeaning = section === 'all' || section === 'meaning'
-    const showReading = section === 'reading'
+    const showMeaning = section === 'all' || section === 'meaning' || section === 'quiz-meaning'
+    const showReading = section === 'reading' || section === 'quiz-reading'
     const showVocab = section === 'vocab'
     const showSimilar = section === 'similar'
 
@@ -279,7 +281,7 @@ export function ItemInfoPanel({
                 onRemove={onRemoveUserDefinition}
               />
             )}
-            {h.pronunciations.length > 1 && (
+            {section !== 'quiz-meaning' && h.pronunciations.length > 1 && (
               <div className="clean-list" style={{ marginTop: 4 }}>
                 {h.pronunciations.map((pr) => (
                   <div className="clean-row" key={pr.numbered}>
@@ -324,7 +326,7 @@ export function ItemInfoPanel({
                 Phonetic component: <strong className="cjk">{h.etymology.phonetic}</strong>
               </div>
             )}
-            {h.exampleVocab.length > 0 && (
+            {section !== 'quiz-reading' && h.exampleVocab.length > 0 && (
               <div style={{ marginTop: 12 }}>
                 <div className="info-heading" style={{ marginBottom: 6 }}>
                   Used in Vocab
@@ -431,8 +433,8 @@ export function ItemInfoPanel({
   }
 
   const v = item.data
-  const showMeaning = section === 'all' || section === 'meaning'
-  const showReading = section === 'reading'
+  const showMeaning = section === 'all' || section === 'meaning' || section === 'quiz-meaning'
+  const showReading = section === 'reading' || section === 'quiz-reading'
   const showExamples = section === 'all' || section === 'examples'
   const showHanzi = section === 'hanzi'
 
