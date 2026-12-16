@@ -206,11 +206,9 @@
       }
     ],
     "definitions": [
-      "two",
-      "2",
-      "stupid"
+      "two"
     ],
-    "explanation": null,
+    "explanation": "Used for counting, numbers, dates, and ordinals (第二 'second'); before measure words use 两 (两个人 'two people').",
     "classifiers": [],
     "hanzi": [
       "二"
@@ -15501,11 +15499,10 @@
       }
     ],
     "definitions": [
-      "to study at the same school",
-      "fellow student",
-      "classmate"
+      "classmate",
+      "fellow student"
     ],
-    "explanation": null,
+    "explanation": "Everyday noun for a classmate or fellow student; also used to address students.",
     "classifiers": [
       "位",
       "个"
@@ -18056,10 +18053,9 @@
     ],
     "definitions": [
       "this",
-      "these",
-      "the"
+      "these"
     ],
-    "explanation": "Often used as a bound component in compound words. Followed by a noun. Followed by a classifier.",
+    "explanation": "Demonstrative pronoun/determiner. Often pronounced zhèi colloquially before a measure word.",
     "classifiers": [],
     "hanzi": [
       "这"
@@ -18233,10 +18229,10 @@
       }
     ],
     "definitions": [
-      "this",
-      "these"
+      "this side",
+      "here"
     ],
-    "explanation": "Demonstrative pronoun/determiner. Often pronounced zhèi colloquially before a measure word.",
+    "explanation": null,
     "classifiers": [],
     "hanzi": [
       "这",
@@ -19397,9 +19393,9 @@
     ],
     "definitions": [
       "cup",
-      "trophy cup"
+      "glass"
     ],
-    "explanation": "Measure word for certain containers of liquids: glass, cup. Also means: counter for certain containers of liquids: glass.",
+    "explanation": "Measure word for drinks in a cup, glass, or mug (一杯茶 'a cup of tea', 两杯水 'two glasses of water').",
     "classifiers": [],
     "hanzi": [
       "杯"
@@ -20682,12 +20678,11 @@
       }
     ],
     "definitions": [
-      "still (as before)",
-      "had better",
-      "unexpectedly",
-      "or"
+      "or",
+      "still",
+      "had better"
     ],
-    "explanation": null,
+    "explanation": "Means 'or' in choice questions (喝茶还是喝咖啡？), 'still' (还是那样), or 'had better' (我们还是走吧 'we'd better go').",
     "classifiers": [],
     "hanzi": [
       "还",
@@ -34630,12 +34625,12 @@
       }
     ],
     "definitions": [
+      "but",
+      "however",
       "only",
-      "merely",
-      "no more than",
-      "but"
+      "merely"
     ],
-    "explanation": "To get back to a previous topic. After adjectival. Has many contextual uses best picked up through reading and listening; other common senses include: however; anyway; cannot be more.",
+    "explanation": "Very common softer conjunction meaning 'but / however' (很好看，不过有点儿贵); as an adverb means 'merely / no more than'.",
     "classifiers": [],
     "hanzi": [
       "不",
@@ -34988,12 +34983,12 @@
       }
     ],
     "definitions": [
-      "to act on",
-      "to affect",
-      "action",
-      "function"
+      "effect",
+      "role",
+      "function",
+      "to act on"
     ],
-    "explanation": "Yì zhì zuò yòng. Has many contextual uses best picked up through reading and listening; other common senses include: activity; impact; result; effect.",
+    "explanation": "Very common in 起到…作用 ('play a ... role') and 有作用 ('have an effect').",
     "classifiers": [],
     "hanzi": [
       "作",
@@ -35050,10 +35045,10 @@
       }
     ],
     "definitions": [
-      "to write an essay",
-      "composition (student essay)"
+      "essay",
+      "composition"
     ],
-    "explanation": null,
+    "explanation": "Student essay or written composition (写作文 'write an essay').",
     "classifiers": [
       "篇"
     ],
@@ -35292,12 +35287,11 @@
       }
     ],
     "definitions": [
+      "counter for long things",
       "strip",
-      "item",
-      "article",
-      "clause"
+      "item"
     ],
-    "explanation": "Of law or treaty. Ribbon, river, road, trousers etc. Also means: counter for long thin things.",
+    "explanation": "Measure word for long, narrow, or winding things (rivers, roads, fish, pants, dogs) as well as news items and rules.",
     "classifiers": [],
     "hanzi": [
       "条"
@@ -41479,11 +41473,10 @@
       }
     ],
     "definitions": [
-      "counter for clothes",
-      "item",
-      "piece"
+      "holiday period",
+      "vacation"
     ],
-    "explanation": "Measure word for upper-body clothing (一件衬衫), matters/events (一件事), and pieces of luggage.",
+    "explanation": null,
     "classifiers": [],
     "hanzi": [
       "假",
@@ -42327,10 +42320,9 @@
       }
     ],
     "definitions": [
-      "counter for vehicles",
-      "vehicle counter"
+      "below zero"
     ],
-    "explanation": "Measure word for wheeled land vehicles such as cars, bicycles, and buses (一辆车).",
+    "explanation": "Especially temperature.",
     "classifiers": [],
     "hanzi": [
       "零",
@@ -42570,10 +42562,9 @@
     "definitions": [
       "again",
       "also",
-      "both... and...",
-      "and yet"
+      "both... and..."
     ],
-    "explanation": "Used for emphasis. Also means: anyway.",
+    "explanation": "Used for repetition that has already happened (他又迟到了 'he was late again') and for pairing qualities (又便宜又好吃 'cheap and delicious'). Compare with 再.",
     "classifiers": [],
     "hanzi": [
       "又"
@@ -42810,9 +42801,9 @@
       }
     ],
     "definitions": [
-      "to advertise",
-      "a commercial",
-      "advertisement"
+      "advertisement",
+      "ad",
+      "commercial"
     ],
     "explanation": null,
     "classifiers": [
@@ -44017,12 +44008,12 @@
       }
     ],
     "definitions": [
-      "catty",
-      "weight equal to 500 g",
-      "weight equal to 600 g",
-      "slightly over 604 g"
+      "jin",
+      "half kilogram",
+      "500 grams",
+      "catty"
     ],
-    "explanation": null,
+    "explanation": "Standard Chinese market weight unit equal to 500 grams (0.5 kg) in mainland China (买两斤苹果 'buy 1 kg of apples').",
     "classifiers": [],
     "hanzi": [
       "斤"
@@ -45493,11 +45484,9 @@
       }
     ],
     "definitions": [
-      "again",
-      "also",
-      "both... and..."
+      "fish"
     ],
-    "explanation": "Used for repetition that has already happened (他又迟到了 'he was late again') and for pairing qualities (又便宜又好吃 'cheap and delicious'). Compare with 再.",
+    "explanation": "Including abalone 鲍鱼 (bào yú), alligators and crocodiles 鳄鱼 (è yú) and octopi 章鱼 (zhāng yú). Also means: used in the names of various aquatic animals that are not fish.",
     "classifiers": [
       "条",
       "尾"
@@ -46754,10 +46743,10 @@
       }
     ],
     "definitions": [
-      "counter for flat objects",
-      "sheet"
+      "what to do",
+      "what's to be done"
     ],
-    "explanation": "Measure word for flat surfaces and sheets like paper, tables, beds, tickets, photos, and mouths (一张票, 一张桌子).",
+    "explanation": "Everyday expression asking 'what should we/I do?' (下雨了，怎么办？).",
     "classifiers": [],
     "hanzi": [
       "怎",
@@ -48684,12 +48673,10 @@
       }
     ],
     "definitions": [
-      "to stop",
-      "to block",
-      "slow",
-      "card"
+      "card",
+      "calorie"
     ],
-    "explanation": "Computing term. Short for 卡路里 (kǎ lù lǐ). Has many contextual uses best picked up through reading and listening; other common senses include: truck (from \"car\"); calorie; cassette.",
+    "explanation": "Noun for cards (银行卡 'bank card', 公交卡 'transit card') and short for calorie (卡路里). In spoken/tech use, also means 'laggy / stuck' (网络很卡).",
     "classifiers": [
       "张",
       "片"
@@ -49176,7 +49163,7 @@
     "definitions": [
       "it"
     ],
-    "explanation": null,
+    "explanation": "Third-person singular pronoun for animals, objects, or abstract things.",
     "classifiers": [],
     "hanzi": [
       "它"
@@ -49293,12 +49280,12 @@
       }
     ],
     "definitions": [
-      "to be",
+      "when",
+      "to work as",
       "to act as",
-      "manage",
-      "withstand"
+      "facing"
     ],
-    "explanation": "A time or place. Has many contextual uses best picked up through reading and listening; other common senses include: when; during; ought; should.",
+    "explanation": "Preposition meaning 'when / at the time of' (当我到家的时候) or 'facing / in front of' (当面), and verb meaning 'to serve/work as' (当老师 'be a teacher').",
     "classifiers": [],
     "hanzi": [
       "当"
@@ -50261,10 +50248,11 @@
       }
     ],
     "definitions": [
-      "cup",
-      "glass"
+      "for example",
+      "for instance",
+      "such as"
     ],
-    "explanation": "Measure word for drinks in a cup, glass, or mug (一杯茶 'a cup of tea', 两杯水 'two glasses of water').",
+    "explanation": "Introduces concrete examples (我喜欢运动，比如打球和游泳 'I like sports, such as ball games and swimming').",
     "classifiers": [],
     "hanzi": [
       "比",
@@ -51572,11 +51560,11 @@
       }
     ],
     "definitions": [
+      "counter for clothes",
       "item",
-      "component",
-      "counter for events"
+      "piece"
     ],
-    "explanation": "Measure word for events, things, clothes.",
+    "explanation": "Measure word for upper-body clothing (一件衬衫), matters/events (一件事), and pieces of luggage.",
     "classifiers": [],
     "hanzi": [
       "件"
@@ -52363,9 +52351,12 @@
       }
     ],
     "definitions": [
-      "counter for gifts"
+      "portion",
+      "share",
+      "copy",
+      "counter for sets"
     ],
-    "explanation": "Measure word for gifts, newspaper, magazine, papers, reports, contracts.",
+    "explanation": "Measure word for portions of food (一份炒饭), copies of documents/newspapers (一份报纸), gifts (一份礼物), and jobs (一份工作).",
     "classifiers": [],
     "hanzi": [
       "份"
@@ -54109,12 +54100,9 @@
       }
     ],
     "definitions": [
-      "to be able to",
-      "to subdue",
-      "to restrain",
-      "to overcome"
+      "gram"
     ],
-    "explanation": "Also means: gram; Tibetan unit of land area, about 6 ares.",
+    "explanation": "Metric unit of weight (500克 = 1斤; 千克 'kilogram').",
     "classifiers": [],
     "hanzi": [
       "克"
@@ -54282,12 +54270,11 @@
       }
     ],
     "definitions": [
-      "to pile on top of one another",
-      "layer",
-      "stratum",
-      "floor (of a building)"
+      "floor",
+      "story",
+      "layer"
     ],
-    "explanation": "Mathematics term. Has many contextual uses best picked up through reading and listening; other common senses include: story; sheaf; counter for layers.",
+    "explanation": "Measure word for building floors/stories (三层楼) and layers/coats (一层灰 'a layer of dust').",
     "classifiers": [],
     "hanzi": [
       "层"
@@ -60070,12 +60057,11 @@
       }
     ],
     "definitions": [
-      "maybe",
+      "or",
       "perhaps",
-      "might",
-      "possibly"
+      "maybe"
     ],
-    "explanation": "Also means: or.",
+    "explanation": "Formal/concise conjunction meaning 'or' (A或B); in speech 或者 is more common.",
     "classifiers": [],
     "hanzi": [
       "或"
@@ -66402,12 +66388,11 @@
       }
     ],
     "definitions": [
-      "seat",
-      "base",
-      "stand",
-      "constellation"
+      "counter for mountains",
+      "counter for buildings",
+      "seat"
     ],
-    "explanation": "Often used as a bound component in compound words. E.g. 师座 (shī zuò). Measure word for large immovable objects such as buildings, mountains, bridges. Also means: suffix used in a respectful form of address; counter for large immovable objects such as buildings.",
+    "explanation": "Measure word for large, immovable structures like mountains, bridges, cities, and buildings (一座山, 一座桥, 一座城市); also means 'seat / base'.",
     "classifiers": [],
     "hanzi": [
       "座"
@@ -66589,10 +66574,10 @@
       }
     ],
     "definitions": [
-      "to take down (in writing)",
-      "notes"
+      "notes",
+      "to take notes"
     ],
-    "explanation": "Also means: a type of literature consisting mainly of short sketches.",
+    "explanation": "Written notes (记笔记 'take notes', 笔记本 'notebook / laptop').",
     "classifiers": [
       "本"
     ],
@@ -67019,12 +67004,12 @@
       }
     ],
     "definitions": [
-      "to cover",
-      "to encase",
-      "sheath",
-      "to overlap"
+      "set",
+      "suit",
+      "suite",
+      "counter for sets"
     ],
-    "explanation": "Also used figuratively. Of a river or mountain range, in place names. Greek letter Ττ. Has many contextual uses best picked up through reading and listening; other common senses include: to interleave; to model after; to copy; formula.",
+    "explanation": "Measure word for matching sets of things: suits/outfits (一套衣服), apartments/houses (一套房子), books, furniture, or methods.",
     "classifiers": [],
     "hanzi": [
       "套"
@@ -68433,12 +68418,12 @@
       }
     ],
     "definitions": [
-      "to pass through",
-      "to get through",
-      "to adopt (a resolution)",
-      "to pass (legislation)"
+      "through",
+      "via",
+      "by means of",
+      "to pass"
     ],
-    "explanation": "Has many contextual uses best picked up through reading and listening; other common senses include: to pass (a test); by means of; through; via.",
+    "explanation": "Preposition meaning 'by means of / through / via' (通过努力 'through hard work'), and verb meaning 'to pass (an exam/bill) / go through'.",
     "classifiers": [],
     "hanzi": [
       "通",
@@ -68560,12 +68545,10 @@
       }
     ],
     "definitions": [
-      "to be connected",
       "traffic",
-      "transportation",
-      "communications"
+      "transportation"
     ],
-    "explanation": "Also means: liaison.",
+    "explanation": "Covers road traffic, transit systems, and communications (公共交通 'public transit').",
     "classifiers": [],
     "hanzi": [
       "交",
@@ -69474,11 +69457,10 @@
       }
     ],
     "definitions": [
-      "counter for long things",
-      "strip",
-      "item"
+      "parking lot",
+      "car park"
     ],
-    "explanation": "Measure word for long, narrow, or winding things (rivers, roads, fish, pants, dogs) as well as news items and rules.",
+    "explanation": null,
     "classifiers": [],
     "hanzi": [
       "停",
@@ -70881,9 +70863,10 @@
       }
     ],
     "definitions": [
-      "counter for vehicles"
+      "counter for vehicles",
+      "vehicle counter"
     ],
-    "explanation": null,
+    "explanation": "Measure word for wheeled land vehicles such as cars, bicycles, and buses (一辆车).",
     "classifiers": [],
     "hanzi": [
       "辆"
@@ -71538,9 +71521,12 @@
       }
     ],
     "definitions": [
-      "it"
+      "to raise (an issue)",
+      "to propose",
+      "to put forward",
+      "to suggest"
     ],
-    "explanation": "Third-person singular pronoun for animals, objects, or abstract things.",
+    "explanation": "Also means: to post (on a website); to withdraw (cash).",
     "classifiers": [],
     "hanzi": [
       "提",
@@ -72567,11 +72553,11 @@
       }
     ],
     "definitions": [
-      "everywhere",
-      "all over",
-      "counter for actions: one time"
+      "time",
+      "once through",
+      "all over"
     ],
-    "explanation": null,
+    "explanation": "Measure word for actions carried out from start to finish (看一遍 'read through once', 再说一遍 'say it again'). Compare with 次.",
     "classifiers": [],
     "hanzi": [
       "遍"
@@ -72868,10 +72854,10 @@
       }
     ],
     "definitions": [
-      "hey",
-      "to feed"
+      "hello (on phone)",
+      "hey"
     ],
-    "explanation": "An animal, baby, invalid etc.",
+    "explanation": "Interjection used when answering the phone ('hello?') or getting someone's attention ('hey!'). Compare with HSK 4 喂 (verb: 'to feed').",
     "classifiers": [],
     "hanzi": [
       "喂"
@@ -90941,12 +90927,11 @@
       }
     ],
     "definitions": [
-      "to coach",
-      "to train",
+      "coach",
       "instructor",
-      "sports coach"
+      "trainer"
     ],
-    "explanation": "Also means: trainer.",
+    "explanation": null,
     "classifiers": [
       "位",
       "名"
@@ -92421,11 +92406,12 @@
       }
     ],
     "definitions": [
-      "passive",
-      "by",
-      "passive marker"
+      "behind",
+      "at the back",
+      "in the rear",
+      "behind someone's back"
     ],
-    "explanation": "Marks passive voice, showing the subject is affected by an action (杯子被他打破了 'the cup was broken by him'). Often used for unexpected or unfortunate events.",
+    "explanation": null,
     "classifiers": [],
     "hanzi": [
       "背",
@@ -94130,11 +94116,9 @@
       }
     ],
     "definitions": [
-      "the Xia or Hsia dynasty c. 2000 BC",
-      "Xia of the Sixteen Kingdoms (407–432)",
       "summer"
     ],
-    "explanation": null,
+    "explanation": "Used in 夏天 ('summer') and 夏季 ('summer season'). Also the historical Xia dynasty.",
     "classifiers": [],
     "hanzi": [
       "夏"
@@ -109645,12 +109629,10 @@
       }
     ],
     "definitions": [
-      "to open up",
-      "to spread",
-      "sheet of paper",
-      "counter for flat objects, sheet"
+      "counter for flat objects",
+      "sheet"
     ],
-    "explanation": "Also means: counter for votes.",
+    "explanation": "Measure word for flat surfaces and sheets like paper, tables, beds, tickets, photos, and mouths (一张票, 一张桌子).",
     "classifiers": [],
     "hanzi": [
       "张"
@@ -116499,12 +116481,10 @@
       }
     ],
     "definitions": [
-      "to ensure public security",
-      "to ensure safety",
-      "public security",
-      "security guard"
+      "security guard",
+      "public security"
     ],
-    "explanation": "For workers engaged in production.",
+    "explanation": "Most commonly refers to a building or venue security guard.",
     "classifiers": [],
     "hanzi": [
       "保",
@@ -120790,12 +120770,12 @@
       }
     ],
     "definitions": [
+      "according to",
+      "based on",
       "to press",
-      "to push",
-      "to leave aside or shelve",
-      "to control"
+      "to push"
     ],
-    "explanation": "Of an editor or author. Has many contextual uses best picked up through reading and listening; other common senses include: to restrain; to keep one's hand on; to check or refer to; according to.",
+    "explanation": "Preposition meaning 'according to / in line with' (按时间 'on time', 按计划 'according to plan') and verb meaning 'to press / push' (按按钮).",
     "classifiers": [],
     "hanzi": [
       "按"
@@ -124625,12 +124605,11 @@
       }
     ],
     "definitions": [
-      "deficiency",
-      "lack",
-      "scarce",
-      "vacant post"
+      "to lack",
+      "to be short of",
+      "missing"
     ],
-    "explanation": "Also means: to run short of.",
+    "explanation": "Everyday verb meaning 'to lack / be short of' (缺水 'short of water', 缺点 'shortcoming').",
     "classifiers": [],
     "hanzi": [
       "缺"
@@ -126529,12 +126508,11 @@
       }
     ],
     "definitions": [
-      "to stop",
-      "to pause",
-      "to arrange",
-      "to lay out"
+      "counter for meals",
+      "meal",
+      "to pause"
     ],
-    "explanation": "Measure word for meals, beatings, scoldings etc.: time, bout, spell, meal. Has many contextual uses best picked up through reading and listening; other common senses include: to kowtow; to stamp (one's foot); at once; counter for meals.",
+    "explanation": "Measure word for meals (一顿饭 'a meal'), scoldings, or beatings; also means 'to pause / stop suddenly'.",
     "classifiers": [],
     "hanzi": [
       "顿"
@@ -129162,12 +129140,11 @@
       }
     ],
     "definitions": [
-      "quilt",
-      "to cover (with)",
-      "to suffer (a misfortune)",
-      "used to indicate passive voice"
+      "passive",
+      "by",
+      "passive marker"
     ],
-    "explanation": "Literary / formal register. Placed before the doer of the action like \"by\" in English passive-voice sentences, or, if the doer is not mentioned, before the verb. As in 被旅游 (bèi lǚ yóu) to \"go on a trip\". Also means: used to indicate that the following word should be regarded as being in air quotes.",
+    "explanation": "Marks passive voice, showing the subject is affected by an action (杯子被他打破了 'the cup was broken by him'). Often used for unexpected or unfortunate events.",
     "classifiers": [],
     "hanzi": [
       "被"
@@ -131105,12 +131082,11 @@
       }
     ],
     "definitions": [
-      "category",
-      "genus (taxonomy)",
-      "family members",
-      "dependents"
+      "to belong to",
+      "to be born in the year of",
+      "category"
     ],
-    "explanation": "One of the 12 animals. Has many contextual uses best picked up through reading and listening; other common senses include: to belong to; subordinate to; affiliated with; be born in the year of.",
+    "explanation": "Means 'to belong to' (属于) and 'to be born under a Chinese zodiac animal' (你属什么？我属龙 'I'm a Dragon').",
     "classifiers": [],
     "hanzi": [
       "属"
@@ -131400,12 +131376,11 @@
       }
     ],
     "definitions": [
-      "imperial or royal court",
-      "government",
-      "dynasty",
-      "reign of a sovereign or emperor"
+      "toward",
+      "facing",
+      "dynasty"
     ],
-    "explanation": "Has many contextual uses best picked up through reading and listening; other common senses include: court or assembly held by a sovereign or emperor; to make a pilgrimage to; facing; towards.",
+    "explanation": "Preposition/verb meaning 'facing / toward' (朝前走 'walk forward', 窗户朝南 'the window faces south'). Also means 'dynasty / imperial court' (朝代).",
     "classifiers": [],
     "hanzi": [
       "朝"
@@ -137176,12 +137151,12 @@
       }
     ],
     "definitions": [
-      "to act as intermediary",
-      "to link",
-      "intermediate",
-      "inter-"
+      "agent",
+      "agency",
+      "broker",
+      "intermediary"
     ],
-    "explanation": "Also means: agency; agent.",
+    "explanation": "Commonly used for real estate or job agencies/brokers (房产中介 'real estate agent').",
     "classifiers": [],
     "hanzi": [
       "中",
@@ -139537,9 +139512,11 @@
       }
     ],
     "definitions": [
-      "classifier indicating a small amount or small number greater than 1: some, a few, several"
+      "some",
+      "a few",
+      "several"
     ],
-    "explanation": null,
+    "explanation": "Plural measure word used after 一, 这, 那, 哪 (一些 'some', 这些 'these', 那些 'those'), or after adjectives ('a bit more').",
     "classifiers": [],
     "hanzi": [
       "些"
@@ -143202,12 +143179,12 @@
       }
     ],
     "definitions": [
-      "one's conduct",
-      "deed",
-      "activity",
-      "accomplishment"
+      "as",
+      "in the capacity of",
+      "to regard as",
+      "conduct"
     ],
-    "explanation": "In the capacity of. Something as. Has many contextual uses best picked up through reading and listening; other common senses include: achievement; to act as; as; qua.",
+    "explanation": "High-frequency preposition/verb meaning 'as / in the role of' (作为一名学生 'as a student') or 'to take/regard as'; as a noun means 'conduct / achievement'.",
     "classifiers": [],
     "hanzi": [
       "作",
@@ -144830,8 +144807,8 @@
       }
     ],
     "definitions": [
-      "to reach adulthood",
-      "an adult"
+      "adult",
+      "to reach adulthood"
     ],
     "explanation": null,
     "classifiers": [],
@@ -164980,12 +164957,12 @@
       }
     ],
     "definitions": [
-      "disposition of troops",
-      "wave",
-      "spate",
-      "burst"
+      "burst",
+      "spell",
+      "gust",
+      "wave"
     ],
-    "explanation": "Measure word for events or states of short duration. Has many contextual uses best picked up through reading and listening; other common senses include: spell; short period of time; counter for events.",
+    "explanation": "Measure word for brief spells of weather, sound, or emotion (一阵风 'a gust of wind', 一阵雨 'a shower', 一阵掌声 'a burst of applause').",
     "classifiers": [],
     "hanzi": [
       "阵"
@@ -178834,12 +178811,11 @@
       }
     ],
     "definitions": [
-      "back of neck",
       "item",
-      "thing",
-      "term"
+      "project",
+      "counter for items"
     ],
-    "explanation": "In a mathematical formula. Measure word for principles, items, clauses, tasks, research projects. Also means: sum (of money); counter for principles.",
+    "explanation": "Measure word for itemized things like tasks, projects, policies, records, or sports events (一项任务, 一项决定).",
     "classifiers": [],
     "hanzi": [
       "项"
@@ -185395,12 +185371,12 @@
       }
     ],
     "definitions": [
+      "to cover",
+      "to build",
       "lid",
-      "top",
-      "cover",
-      "canopy"
+      "cover"
     ],
-    "explanation": "Also means: to conceal; to build.",
+    "explanation": "Verb meaning 'to cover' (盖被子), 'to build' (盖房子), or 'to stamp/seal' (盖章); also a noun meaning 'lid / cover'.",
     "classifiers": [],
     "hanzi": [
       "盖"
@@ -233070,12 +233046,10 @@
       }
     ],
     "definitions": [
-      "matching",
-      "comparable to",
-      "alone",
-      "single"
+      "counter for horses",
+      "bolt of cloth"
     ],
-    "explanation": "Often used as a bound component in compound words. Taiwan pronounced pī. Has many contextual uses best picked up through reading and listening; other common senses include: one of a pair; counter for horses, mules etc.; counter for cloth: bolt; horsepower.",
+    "explanation": "Measure word for horses, mules, and bolts of cloth (一匹马 'a horse').",
     "classifiers": [],
     "hanzi": [
       "匹"
@@ -235166,12 +235140,11 @@
       }
     ],
     "definitions": [
-      "flower",
-      "earlobe",
-      "figuratively item on both sides",
-      "counter for flowers, clouds"
+      "counter for flowers",
+      "counter for clouds",
+      "flower"
     ],
-    "explanation": null,
+    "explanation": "Measure word for flowers and clouds (一朵花 'a flower', 一朵云 'a cloud').",
     "classifiers": [],
     "hanzi": [
       "朵"
@@ -240825,12 +240798,11 @@
       }
     ],
     "definitions": [
-      "to arrive at (place or time)",
-      "period",
-      "to become due",
-      "counter for events"
+      "session",
+      "graduating class",
+      "counter for regular events"
     ],
-    "explanation": "Measure word for events, meetings, elections, sporting fixtures, years (of graduation).",
+    "explanation": "Measure word for recurring events, conferences, competitions, or graduating classes (第一届奥运会, 2026届毕业生).",
     "classifiers": [],
     "hanzi": [
       "届"
@@ -252946,11 +252918,11 @@
       }
     ],
     "definitions": [
-      "width",
-      "roll",
-      "counter for textiles or pictures"
+      "counter for paintings",
+      "counter for pictures",
+      "width"
     ],
-    "explanation": null,
+    "explanation": "Measure word for paintings, pictures, maps, banners, and textiles (一幅画 'a painting').",
     "classifiers": [],
     "hanzi": [
       "幅"
@@ -270540,12 +270512,12 @@
       }
     ],
     "definitions": [
-      "to go",
-      "to take",
-      "sentence-final interrogative particle",
-      "in"
+      "in",
+      "at",
+      "to",
+      "from"
     ],
-    "explanation": "Of time or place. Used in comparison. Has many contextual uses best picked up through reading and listening; other common senses include: at; on; to; toward.",
+    "explanation": "Formal/written preposition used in compounds and set patterns: 位于 ('located in'), 出生于 ('born in'), 等于 ('equal to'), 大于 ('greater than').",
     "classifiers": [],
     "hanzi": [
       "于"
@@ -271831,12 +271803,12 @@
       }
     ],
     "definitions": [
-      "at or in the very same...",
-      "suitable",
-      "adequate",
-      "fitting"
+      "to treat as",
+      "to regard as",
+      "to pawn",
+      "appropriate"
     ],
-    "explanation": "Colloquial / spoken usage. Has many contextual uses best picked up through reading and listening; other common senses include: proper; to replace; to regard as; to think.",
+    "explanation": "Read dàng (4th tone) as a verb meaning 'to regard/treat as' (别把他当外人, 当作) or 'to pawn'; also means 'proper/appropriate' (适当) and 'that very same (day/year)' (当天).",
     "classifiers": [],
     "hanzi": [
       "当"
@@ -276710,12 +276682,12 @@
       }
     ],
     "definitions": [
-      "to obey",
-      "to follow",
-      "to arrange",
-      "to make reasonable"
+      "along",
+      "smooth",
+      "in the same direction",
+      "to obey"
     ],
-    "explanation": "Also means: along; favorable.",
+    "explanation": "Preposition/adjective meaning 'along / following' (顺着路走) and 'smooth / going well' (顺利, 顺风).",
     "classifiers": [],
     "hanzi": [
       "顺"
@@ -284504,10 +284476,9 @@
       }
     ],
     "definitions": [
-      "hen",
-      "don't know"
+      "hen"
     ],
-    "explanation": "Humorous slang mimicking Cantonese 唔知, Jyutping: m4 zi1.",
+    "explanation": null,
     "classifiers": [],
     "hanzi": [
       "母",
@@ -294106,12 +294077,12 @@
       }
     ],
     "definitions": [
-      "to get rid of",
-      "to remove",
-      "to exclude",
-      "to eliminate"
+      "except",
+      "besides",
+      "to divide",
+      "to remove"
     ],
-    "explanation": "Has many contextual uses best picked up through reading and listening; other common senses include: to wipe out; to divide; except; not including.",
+    "explanation": "Means 'except / besides' (除了), 'to divide' in math (十除以二), and 'to eliminate / remove' (消除).",
     "classifiers": [],
     "hanzi": [
       "除"
@@ -300191,12 +300162,12 @@
       }
     ],
     "definitions": [
-      "powerful",
-      "vigorous",
-      "pungent",
-      "towards"
+      "toward",
+      "facing",
+      "because of",
+      "pungent"
     ],
-    "explanation": "Also means: in view of.",
+    "explanation": "Read chòng (4th tone) as a colloquial preposition meaning 'toward / facing / on account of' (冲我笑 'smile at me'), or adjective 'strong / pungent'. Compare with chōng ('rush / rinse').",
     "classifiers": [],
     "hanzi": [
       "冲"
@@ -314110,12 +314081,12 @@
       }
     ],
     "definitions": [
-      "thigh",
-      "part of a whole",
-      "portion of a sum",
-      "stock"
+      "share",
+      "stock",
+      "stream",
+      "counter for currents"
     ],
-    "explanation": "Financial term. Measure word for long winding things like ropes, rivers. Measure word for smoke, smells etc.: thread, puff, whiff. Has many contextual uses best picked up through reading and listening; other common senses include: share; strand of a thread; low-level administrative unit, translated as \"section\" or \"department\" etc., ranked below; counter for long winding things like ropes.",
+    "explanation": "Measure word for smells, airflows, streams, forces, or groups (一股香味, 一股力量), and noun for company shares/stocks (股票).",
     "classifiers": [],
     "hanzi": [
       "股"
@@ -328093,12 +328064,12 @@
       }
     ],
     "definitions": [
-      "foreign (non-Chinese)",
-      "barbarian",
-      "counter for processes",
-      "a kind"
+      "time",
+      "turn",
+      "kind",
+      "counter for efforts"
     ],
-    "explanation": "Often used as a bound component in compound words. Measure word for processes or actions that take time and effort. Used after the verb 翻 (fān) to indicate how many times a quantity doubles, as in 翻一番 (fān yī fān) \"to double\". Also means: a sort.",
+    "explanation": "Measure word for speeches, efforts, scenes, or multiplications (一番话 'a speech/talk', 一番努力 'a round of effort', 翻一番 'double').",
     "classifiers": [],
     "hanzi": [
       "番"
@@ -333011,11 +332982,12 @@
       }
     ],
     "definitions": [
-      "unconscious",
-      "dazed",
-      "stunned"
+      "to guess blindly",
+      "to trick",
+      "to fool",
+      "dazed"
     ],
-    "explanation": null,
+    "explanation": "Colloquial reading mēng (1st tone): 'to guess blindly' (蒙一个答案), 'to hoodwink / fool someone' (蒙人), or 'dazed / stunned' (发蒙).",
     "classifiers": [],
     "hanzi": [
       "蒙"
@@ -337160,12 +337132,12 @@
       }
     ],
     "definitions": [
-      "dew",
-      "syrup",
-      "nectar",
-      "outdoors"
+      "to reveal",
+      "to show",
+      "to expose",
+      "dew"
     ],
-    "explanation": "Not under cover. Has many contextual uses best picked up through reading and listening; other common senses include: to show; to reveal; to betray; to expose.",
+    "explanation": "Formal reading lù used in compounds like 露出 ('reveal/show'), 暴露 ('expose'), and 露营 ('camp outdoors'); also means 'dew / syrup'. Compare with colloquial reading lòu (露面).",
     "classifiers": [],
     "hanzi": [
       "露"

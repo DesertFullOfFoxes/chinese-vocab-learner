@@ -123,7 +123,7 @@ export function Dashboard({
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <button
                 type="button"
-                className="btn btn-hanzi"
+                className="btn btn-dark"
                 disabled={nextLessonBatch.length === 0}
                 onClick={onStartLessons}
               >
@@ -142,7 +142,9 @@ export function Dashboard({
         <div className="hero-card">
           <div className="hero-top">
             <span className="hero-label">Reviews</span>
-            <span className="hero-count vocab">{dueReviews.length}</span>
+            <span className={`hero-count ${dueReviews.length === 0 ? 'zero' : ''}`}>
+              {dueReviews.length}
+            </span>
           </div>
 
           <div className="hero-meta">
@@ -156,7 +158,7 @@ export function Dashboard({
           <div className="hero-actions">
             <button
               type="button"
-              className="btn btn-vocab"
+              className="btn btn-dark"
               disabled={dueReviews.length === 0}
               onClick={onStartReviews}
             >

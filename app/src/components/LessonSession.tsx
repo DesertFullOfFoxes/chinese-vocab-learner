@@ -281,7 +281,7 @@ export function LessonSession({
             ) : (
               <button
                 type="button"
-                className={`btn btn-sm lesson-next-btn ${item.kind === 'hanzi' ? 'btn-hanzi' : 'btn-vocab'}`}
+                className="btn btn-dark btn-sm lesson-next-btn"
                 onClick={stepForward}
               >
                 Next →

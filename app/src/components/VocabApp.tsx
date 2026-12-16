@@ -43,11 +43,12 @@ import type {
 import { appendUserDefinitions, removeUserDefinitionFromRaw } from '@/lib/userDefinitions'
 import { BrowseView } from './BrowseView'
 import { Dashboard } from './Dashboard'
+import { FeedbackModal } from './FeedbackModal'
 import { ItemDetailModal } from './ItemDetailModal'
 import { LessonSession } from './LessonSession'
 import { LoggedOutView } from './LoggedOutView'
 import { QuizEngine } from './QuizEngine'
-import { SettingsModal } from './SettingsModal'
+import { SettingsModal, type SettingsTab } from './SettingsModal'
 
 type ViewMode = 'dashboard' | 'lessons' | 'reviews' | 'browse' | 'picker'
 
@@ -81,6 +82,7 @@ export function VocabApp() {
   )
   const [authError, setAuthError] = useState<string | null>(null)
   const [user, setUser] = useState<CloudUserInfo | null>(null)
+  const [avatarFailed, setAvatarFailed] = useState(false)
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'saved' | 'error'>('idle')
 
   const [srsMap, setSrsMap] = useState<Record<string, FsrsRecord>>({})
@@ -93,6 +95,8 @@ export function VocabApp() {
   const [browseHsk, setBrowseHsk] = useState<string>('all')
   const [browseKey, setBrowseKey] = useState(0)
   const [showSettings, setShowSettings] = useState(false)
+  const [settingsTab, setSettingsTab] = useState<SettingsTab>('study')
+  const [showFeedback, setShowFeedback] = useState(false)
   const [inspectedItem, setInspectedItem] = useState<StudyItem | null>(null)
 
   const [activeLessonBatch, setActiveLessonBatch] = useState<StudyItem[]>([])
@@ -234,6 +238,7 @@ export function VocabApp() {
 
   const handleSignOut = useCallback(() => {
     setShowSettings(false)
+    setShowFeedback(false)
     setInspectedItem(null)
     setUser(null)
     setSrsMap({})
@@ -632,21 +637,45 @@ export function VocabApp() {
               <button
                 type="button"
                 className="nav-link"
-                onClick={() => setShowSettings(true)}
+                onClick={() => {
+                  setSettingsTab('study')
+                  setShowSettings(true)
+                }}
               >
                 Settings
               </button>
               <button
                 type="button"
-                className="nav-link cloud-pill synced"
-                title={`Signed in as ${user.figmaHandle || user.email} — click for account & sync`}
-                onClick={() => setShowSettings(true)}
+                className="user-avatar-btn"
+                aria-label="Account & settings"
+                title={`${user.figmaHandle || user.email} · ${
+                  syncStatus === 'syncing'
+                    ? 'Syncing…'
+                    : syncStatus === 'error'
+                      ? 'Sync error'
+                      : 'Synced'
+                }`}
+                onClick={() => {
+                  setSettingsTab('account')
+                  setShowSettings(true)
+                }}
               >
-                {syncStatus === 'syncing'
-                  ? 'Syncing…'
-                  : syncStatus === 'error'
-                    ? 'Sync !'
-                    : 'Cloud ✓'}
+                {user.figmaImageUrl && !avatarFailed ? (
+                  <img
+                    src={user.figmaImageUrl}
+                    alt={user.figmaHandle || user.email}
+                    className="user-avatar-img"
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarFailed(true)}
+                  />
+                ) : (
+                  <span className="user-avatar-fallback" aria-hidden="true">
+                    {((user.figmaHandle || user.email || '?').trim()[0] || '?').toUpperCase()}
+                  </span>
+                )}
+                {syncStatus === 'error' && (
+                  <span className="user-avatar-alert" aria-label="Sync error" />
+                )}
               </button>
             </nav>
           </div>
@@ -774,16 +803,23 @@ export function VocabApp() {
           user={user}
           syncStatus={syncStatus}
           ankiProgress={ankiProgress}
+          initialTab={settingsTab}
           onUpdateSettings={handleUpdateSettings}
           onImportAnki={handleImportAnki}
           onExportProgress={handleExportProgress}
           onImportProgress={handleImportProgress}
           onMakeAllDue={handleMakeAllDue}
           onResetProgress={handleResetProgress}
+          onOpenFeedback={() => {
+            setShowSettings(false)
+            setShowFeedback(true)
+          }}
           onSignOut={handleSignOut}
           onClose={() => setShowSettings(false)}
         />
       )}
+
+      {showFeedback && <FeedbackModal onClose={() => setShowFeedback(false)} />}
     </div>
   )
 }

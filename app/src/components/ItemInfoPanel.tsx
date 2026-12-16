@@ -225,7 +225,7 @@ function PersonalNoteBlock({
           </button>
           <button
             type="button"
-            className="btn btn-sm btn-vocab"
+            className="btn btn-sm btn-dark"
             onClick={() => {
               onSaveNote?.(item, note?.customSynonyms ?? '', mnemonic)
               setEditing(false)

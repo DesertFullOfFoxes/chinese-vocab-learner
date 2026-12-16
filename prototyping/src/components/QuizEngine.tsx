@@ -74,6 +74,11 @@ function shuffle<T>(arr: T[]): T[] {
 
 const ACTIVE_WINDOW = 10;
 
+function isEntryStarted(entry: ItemSessionProgress | undefined): boolean {
+  if (!entry) return false;
+  return entry.meaningDone || entry.readingDone || entry.wrongCount > 0;
+}
+
 export function QuizEngine({
   mode,
   items,
@@ -107,6 +112,8 @@ export function QuizEngine({
   const [srsBanner, setSrsBanner] = useState<{ label: string; dir: "up" | "down" } | null>(
     null
   );
+  const [wrappingUp, setWrappingUp] = useState(false);
+  const [stashedUntouched, setStashedUntouched] = useState<StudyItem[]>([]);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -142,6 +149,8 @@ export function QuizEngine({
     setShowInfo(false);
     setRevealAllInfo(false);
     setSrsBanner(null);
+    setWrappingUp(false);
+    setStashedUntouched([]);
   }, [items, mode]);
 
   useEffect(() => {
@@ -286,6 +295,122 @@ export function QuizEngine({
     }
     onExit();
   }, [current, grade, progressMap, onItemComplete, onExit]);
+
+  const handleToggleWrapUp = useCallback(() => {
+    if (mode !== "review" || !current) return;
+
+    if (wrappingUp) {
+      const nextProgress = new Map(progressMap);
+      const nextPool = [...pool];
+      const remaining = [...stashedUntouched];
+
+      while (nextProgress.size < ACTIVE_WINDOW && remaining.length > 0) {
+        const incoming = remaining.shift()!;
+        if (nextProgress.has(incoming.key)) continue;
+        nextProgress.set(incoming.key, {
+          item: incoming,
+          meaningDone: false,
+          readingDone: false,
+          wrongCount: 0,
+        });
+        nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+          item: incoming,
+          qKind: "meaning",
+        });
+        nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+          item: incoming,
+          qKind: "reading",
+        });
+      }
+
+      setProgressMap(nextProgress);
+      setPool(nextPool);
+      setWaitingItems(remaining);
+      setStashedUntouched([]);
+      setWrappingUp(false);
+      return;
+    }
+
+    const lockedNow = grade !== null && grade.status !== "shake";
+    const keepKeys = new Set<string>();
+    for (const [key, entry] of progressMap.entries()) {
+      if (isEntryStarted(entry)) {
+        keepKeys.add(key);
+      }
+    }
+
+    if (lockedNow) {
+      keepKeys.add(current.item.key);
+    } else if (!keepKeys.has(current.item.key)) {
+      if (keepKeys.size === 0) {
+        if (completed.length > 0) {
+          const allUntouched = [
+            ...Array.from(progressMap.values()).map((e) => e.item),
+            ...waitingItems,
+          ];
+          stopSpeaking();
+          setStashedUntouched(allUntouched);
+          setProgressMap(new Map());
+          setPool([]);
+          setWaitingItems([]);
+          setCurrent(null);
+          setAnswer("");
+          setGrade(null);
+          setShowInfo(false);
+          setRevealAllInfo(false);
+          setSrsBanner(null);
+          setWrappingUp(true);
+          return;
+        }
+        keepKeys.add(current.item.key);
+      }
+    }
+
+    const keptProgress = new Map<string, ItemSessionProgress>();
+    const untouchedActive: StudyItem[] = [];
+    for (const [key, entry] of progressMap.entries()) {
+      if (keepKeys.has(key)) {
+        keptProgress.set(key, entry);
+      } else {
+        untouchedActive.push(entry.item);
+      }
+    }
+
+    const keptPool = pool.filter((q) => keepKeys.has(q.item.key));
+    setStashedUntouched([...untouchedActive, ...waitingItems]);
+    setProgressMap(keptProgress);
+    setWaitingItems([]);
+    setWrappingUp(true);
+
+    if (keepKeys.has(current.item.key)) {
+      setPool(keptPool);
+    } else if (keptPool.length > 0) {
+      stopSpeaking();
+      setCurrent(keptPool[0]);
+      setPool(keptPool.slice(1));
+      setAnswer("");
+      setGrade(null);
+      setShowInfo(false);
+      setRevealAllInfo(false);
+      setSrsBanner(null);
+      focusInputSync();
+    } else {
+      stopSpeaking();
+      setCurrent(null);
+      setPool([]);
+    }
+  }, [
+    mode,
+    current,
+    wrappingUp,
+    progressMap,
+    pool,
+    stashedUntouched,
+    grade,
+    completed.length,
+    waitingItems,
+    focusInputSync,
+  ]);
 
   const showSrsBannerIfCompleting = useCallback(
     (item: StudyItem, qKind: QuestionKind) => {
@@ -447,6 +572,9 @@ export function QuizEngine({
             </h2>
             <p className="info-sub-text" style={{ margin: "4px 0 0" }}>
               {completed.length} item{completed.length === 1 ? "" : "s"} finished
+              {mode === "review" && stashedUntouched.length > 0
+                ? ` · ${stashedUntouched.length} left for later`
+                : ""}
             </p>
           </div>
 
@@ -526,6 +654,21 @@ export function QuizEngine({
       : "quiz-reading"
     : "all";
 
+  let inProgressCount = 0;
+  for (const [key, entry] of progressMap.entries()) {
+    if (isEntryStarted(entry) || (isLocked && current.item.key === key)) {
+      inProgressCount++;
+    }
+  }
+  const sessionTotal = wrappingUp ? completed.length + progressMap.size : items.length;
+  const wrapUpTitle = wrappingUp
+    ? `Wrapping up — ${progressMap.size} item${progressMap.size === 1 ? "" : "s"} left. Click to resume full queue.`
+    : inProgressCount > 0
+      ? `Finish only the ${inProgressCount} in-progress card${inProgressCount === 1 ? "" : "s"} and end this session`
+      : completed.length > 0
+        ? "No cards in progress — end review session now"
+        : "Finish just this card and end this session";
+
   return (
     <div className="stage-page">
       {/* Full-bleed Hanzi (cinnabar) or Vocab (qinghua blue) Banner */}
@@ -534,12 +677,28 @@ export function QuizEngine({
           <button type="button" className="stage-exit" onClick={handleSafeExit}>
             ← Home
           </button>
-          <span style={{ fontSize: "0.8rem" }}>
-            HSK {current.item.hskLevel} ·{" "}
-            <span className="mono">
-              {completed.length}/{items.length}
+          <div className="stage-top-right">
+            {mode === "review" && (
+              <button
+                type="button"
+                className={`stage-wrap-btn ${wrappingUp ? "active" : ""}`}
+                title={wrapUpTitle}
+                onClick={handleToggleWrapUp}
+              >
+                {wrappingUp
+                  ? `Wrapping up (${progressMap.size})`
+                  : inProgressCount > 0
+                    ? `Wrap up (${inProgressCount})`
+                    : "Wrap up"}
+              </button>
+            )}
+            <span className="stage-meta">
+              HSK {current.item.hskLevel} ·{" "}
+              <span className="mono">
+                {completed.length}/{sessionTotal}
+              </span>
             </span>
-          </span>
+          </div>
         </div>
 
         <div className="stage-center">

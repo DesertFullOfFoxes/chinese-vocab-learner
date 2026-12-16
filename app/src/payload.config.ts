@@ -10,6 +10,7 @@ import { Tags } from './collections/Tags'
 import { LearnerProfiles } from './collections/LearnerProfiles'
 import { StudyProgress } from './collections/StudyProgress'
 import { StudyNotes } from './collections/StudyNotes'
+import { Feedback } from './collections/Feedback'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -21,7 +22,7 @@ export default buildFigmaConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, LearnerProfiles, StudyProgress, StudyNotes, Media, Folders, Tags],
+  collections: [Users, LearnerProfiles, StudyProgress, StudyNotes, Feedback, Media, Folders, Tags],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },

@@ -208,6 +208,22 @@ def main() -> int:
     check(not bad_ex_match, f"Examples missing target term: {bad_ex_match[:10]}")
     check(not dup_def_homographs, f"Homographs with identical definitions: {dup_def_homographs[:15]}")
 
+    # 5. Verify every curated tutor override ID matches its expected Chinese term
+    from definition_cleaner import CURATED_HANZI_TUTOR, CURATED_VOCAB_TUTOR
+
+    vocab_by_id = {v["id"]: v for v in vocab}
+    curated_id_mismatches = []
+    for vid, (expected_term, _defs, _expl) in CURATED_VOCAB_TUTOR.items():
+        actual_v = vocab_by_id.get(vid)
+        if not actual_v:
+            curated_id_mismatches.append((vid, expected_term, "MISSING"))
+        elif actual_v["term"] != expected_term:
+            curated_id_mismatches.append((vid, expected_term, actual_v["term"]))
+    check(not curated_id_mismatches, f"CURATED_VOCAB_TUTOR ID/term mismatches: {curated_id_mismatches[:10]}")
+
+    missing_curated_hz = [ch for ch in CURATED_HANZI_TUTOR if ch not in hz_map]
+    check(not missing_curated_hz, f"CURATED_HANZI_TUTOR missing hanzi: {missing_curated_hz[:10]}")
+
     # Summary stats
     ex_dist = Counter(len(v["examples"]) for v in vocab)
     ex_src = Counter(ex["source"] for v in vocab for ex in v["examples"])

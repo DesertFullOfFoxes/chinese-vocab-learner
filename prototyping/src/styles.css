@@ -190,6 +190,7 @@ button {
 
 .btn:hover:not(:disabled) {
   background: var(--surface-subtle);
+  border-color: var(--text-muted);
 }
 
 .btn:disabled {
@@ -226,7 +227,10 @@ button {
 }
 
 .btn-dark:hover:not(:disabled) {
-  opacity: 0.88;
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+  opacity: 0.85;
 }
 
 .btn-link {
@@ -603,8 +607,51 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   font-size: 0.84rem;
+}
+
+.stage-top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stage-meta {
+  font-size: 0.8rem;
   opacity: 0.85;
+  white-space: nowrap;
+}
+
+.stage-wrap-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.stage-wrap-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.stage-wrap-btn.active {
+  background: #fffdf8;
+  border-color: #fffdf8;
+  color: #1c1917;
+  font-weight: 600;
+}
+
+.stage-wrap-btn.active:hover {
+  background: #fffdf8;
+  border-color: #fffdf8;
+  color: #1c1917;
+  opacity: 0.9;
 }
 
 .stage-exit {
@@ -1716,6 +1763,16 @@ button {
     padding: 0 10px 0 0;
     display: inline-flex;
     align-items: center;
+  }
+
+  .stage-top-right {
+    gap: 8px;
+  }
+
+  .stage-wrap-btn {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
   }
 
   .stage-term.hanzi {

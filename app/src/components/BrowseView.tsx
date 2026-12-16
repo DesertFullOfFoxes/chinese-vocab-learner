@@ -276,7 +276,7 @@ export function BrowseView({
               </button>
               <button
                 type="button"
-                className="btn btn-hanzi btn-sm"
+                className="btn btn-dark btn-sm"
                 onClick={() => onStartCustomLesson(customBatch.items)}
               >
                 Learn {customBatch.items.length}

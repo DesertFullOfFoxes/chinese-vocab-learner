@@ -160,6 +160,7 @@ export interface Config {
     'learner-profiles': LearnerProfile;
     'study-progress': StudyProgress;
     'study-notes': StudyNote;
+    feedback: Feedback;
     media: Media;
     folders: Folder;
     tags: Tag;
@@ -182,6 +183,7 @@ export interface Config {
     'learner-profiles': LearnerProfilesSelect<false> | LearnerProfilesSelect<true>;
     'study-progress': StudyProgressSelect<false> | StudyProgressSelect<true>;
     'study-notes': StudyNotesSelect<false> | StudyNotesSelect<true>;
+    feedback: FeedbackSelect<false> | FeedbackSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     folders: FoldersSelect<false> | FoldersSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
@@ -354,6 +356,45 @@ export interface StudyNote {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "feedback".
+ */
+export interface Feedback {
+  id: string;
+  /**
+   * Short summary of the feedback item
+   */
+  title: string;
+  category: 'general' | 'definition' | 'bug' | 'feature';
+  /**
+   * Full details submitted by the user
+   */
+  message: string;
+  /**
+   * Check when this feedback item has been resolved / completed
+   */
+  completed?: boolean | null;
+  /**
+   * Optional internal resolution note
+   */
+  adminNote?: string | null;
+  /**
+   * User handle / email at time of submission
+   */
+  submittedBy?: string | null;
+  owner: string | User;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
@@ -507,6 +548,10 @@ export interface PayloadLockedDocument {
         value: string | StudyNote;
       } | null)
     | ({
+        relationTo: 'feedback';
+        value: string | Feedback;
+      } | null)
+    | ({
         relationTo: 'media';
         value: string | Media;
       } | null)
@@ -645,6 +690,23 @@ export interface StudyNotesSelect<T extends boolean = true> {
   owner?: T;
   customSynonyms?: T;
   mnemonic?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "feedback_select".
+ */
+export interface FeedbackSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  message?: T;
+  completed?: T;
+  adminNote?: T;
+  submittedBy?: T;
+  owner?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -802,7 +864,8 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'users' | 'learner-profiles' | 'study-progress' | 'study-notes' | 'media' | 'folders' | 'tags';
+    relatedCollection:
+      'users' | 'learner-profiles' | 'study-progress' | 'study-notes' | 'feedback' | 'media' | 'folders' | 'tags';
     where?:
       | {
           [k: string]: unknown;
@@ -825,7 +888,8 @@ export interface CollectionQueryWidget {
 export interface ActivityWidget {
   data?: {
     excludedCollections?:
-      ('users' | 'learner-profiles' | 'study-progress' | 'study-notes' | 'media' | 'folders' | 'tags')[] | null;
+      | ('users' | 'learner-profiles' | 'study-progress' | 'study-notes' | 'feedback' | 'media' | 'folders' | 'tags')[]
+      | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

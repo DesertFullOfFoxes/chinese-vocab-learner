@@ -106,7 +106,7 @@ export function ItemDetailModal({
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
             {!isLearned ? (
-              <button type="button" className="btn btn-hanzi btn-sm" onClick={onLearn}>
+              <button type="button" className="btn btn-dark btn-sm" onClick={onLearn}>
                 Learn
               </button>
             ) : (
