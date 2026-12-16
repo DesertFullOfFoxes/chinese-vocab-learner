@@ -21,7 +21,6 @@ interface DashboardProps {
   onStartLessons: () => void;
   onPickLessons: () => void;
   onStartReviews: () => void;
-  onReviewEarly: () => void;
   onBrowseLevel: (hskLevel: string) => void;
 }
 
@@ -37,7 +36,6 @@ export function Dashboard({
   onStartLessons,
   onPickLessons,
   onStartReviews,
-  onReviewEarly,
   onBrowseLevel,
 }: DashboardProps) {
   const [selectedDayKey, setSelectedDayKey] = useState<string | null>(null);
@@ -180,11 +178,6 @@ export function Dashboard({
             >
               Start Reviews
             </button>
-            {dueReviews.length === 0 && activeLearnedCount > 0 && (
-              <button type="button" className="btn-link" onClick={onReviewEarly}>
-                Review early
-              </button>
-            )}
           </div>
         </div>
       </div>

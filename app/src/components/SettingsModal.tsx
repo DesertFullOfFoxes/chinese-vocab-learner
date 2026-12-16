@@ -24,7 +24,6 @@ interface SettingsModalProps {
   onImportAnki: (includeHanzi: boolean) => void
   onExportProgress: () => void
   onImportProgress: (rawText: string) => string
-  onMakeAllDue: () => void
   onResetProgress: () => void
   onOpenFeedback: () => void
   onSignOut: () => void
@@ -42,7 +41,6 @@ export function SettingsModal({
   onImportAnki,
   onExportProgress,
   onImportProgress,
-  onMakeAllDue,
   onResetProgress,
   onOpenFeedback,
   onSignOut,
@@ -364,27 +362,9 @@ export function SettingsModal({
 
               <div className="setting-row">
                 <div>
-                  <div className="setting-title">Make reviews due today</div>
-                  <div className="setting-desc">{learnedCount} learned items</div>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  disabled={learnedCount === 0}
-                  onClick={() => {
-                    onMakeAllDue()
-                    onClose()
-                  }}
-                >
-                  Make Due
-                </button>
-              </div>
-
-              <div className="setting-row">
-                <div>
                   <div className="setting-title">Reset progress</div>
                   <div className="setting-desc">
-                    Clear {user ? 'cloud + local' : 'saved browser'} progress
+                    Clear {learnedCount} learned items ({user ? 'cloud + local' : 'saved browser'})
                   </div>
                 </div>
                 <button

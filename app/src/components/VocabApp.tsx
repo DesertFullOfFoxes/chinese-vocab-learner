@@ -22,7 +22,6 @@ import {
   graduateLessonItem,
   isItemDueToday,
   loadAnkiProgress,
-  makeAllLearnedDueToday,
   recordReviewOutcome,
   saveLocalNotes,
   saveLocalSettings,
@@ -302,27 +301,6 @@ export function VocabApp() {
     setView('reviews')
   }, [dueReviews])
 
-  const handleReviewEarly = useCallback(() => {
-    if (!curriculum) return
-    const next = makeAllLearnedDueToday(srsMapRef.current)
-    setSrsMap(next)
-    if (userRef.current) saveLocalSrs(userRef.current.id, next)
-    const due: StudyItem[] = []
-    for (const rec of Object.values(next)) {
-      if (isItemDueToday(rec)) {
-        const item = curriculum.itemsByKey.get(rec.key)
-        if (item) due.push(item)
-      }
-    }
-    due.sort((a, b) => a.queueIndex - b.queueIndex)
-    setActiveReviewBatch(due)
-    setView('reviews')
-    void syncToCloud({
-      learnedCount: Object.keys(next).length,
-      buckets: groupRecordsByBucket(next, curriculum),
-    })
-  }, [curriculum, syncToCloud])
-
   const handleGraduateItem = useCallback(
     (item: StudyItem) => {
       const outcome = graduateLessonItem(srsMapRef.current, item.key)
@@ -553,19 +531,13 @@ export function VocabApp() {
     [curriculum, settings, syncToCloud, user],
   )
 
-  const handleMakeAllDue = useCallback(() => {
-    if (!curriculum) return
-    const next = makeAllLearnedDueToday(srsMapRef.current)
-    setSrsMap(next)
-    if (userRef.current) saveLocalSrs(userRef.current.id, next)
-    setDayTick(getStudyDayKey())
-    void syncToCloud({
-      learnedCount: Object.keys(next).length,
-      buckets: groupRecordsByBucket(next, curriculum),
-    })
-  }, [curriculum, syncToCloud])
-
   const handleResetProgress = useCallback(() => {
+    if (
+      typeof window !== 'undefined' &&
+      !window.confirm('Reset all learned progress? This clears your cloud and local SRS schedule.')
+    ) {
+      return
+    }
     setSrsMap({})
     if (userRef.current) saveLocalSrs(userRef.current.id, {})
     setStats({ ...DEFAULT_STATS })
@@ -700,7 +672,6 @@ export function VocabApp() {
               setView('picker')
             }}
             onStartReviews={startReviews}
-            onReviewEarly={handleReviewEarly}
             onBrowseLevel={(lvl) => {
               setBrowseHsk(lvl)
               setBrowseKey((k) => k + 1)
@@ -808,7 +779,6 @@ export function VocabApp() {
           onImportAnki={handleImportAnki}
           onExportProgress={handleExportProgress}
           onImportProgress={handleImportProgress}
-          onMakeAllDue={handleMakeAllDue}
           onResetProgress={handleResetProgress}
           onOpenFeedback={() => {
             setShowSettings(false)

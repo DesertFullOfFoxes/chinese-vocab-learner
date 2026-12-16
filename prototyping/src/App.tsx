@@ -174,26 +174,6 @@ export function App() {
     setView("reviews");
   }, [dueReviews]);
 
-  const handleReviewEarly = useCallback(() => {
-    if (!curriculum) return;
-    const now = Date.now();
-    const next = makeAllLearnedDueNow(srsMap, now);
-    saveSrsMap(next);
-    setSrsMap(next);
-    setNowTick(now);
-
-    const due: StudyItem[] = [];
-    for (const rec of Object.values(next)) {
-      if (rec.stage >= 1 && rec.stage < 9 && rec.nextReviewAt <= now) {
-        const item = curriculum.itemsByKey.get(rec.key);
-        if (item) due.push(item);
-      }
-    }
-    due.sort((a, b) => a.queueIndex - b.queueIndex);
-    setActiveReviewBatch(due);
-    setView("reviews");
-  }, [curriculum, srsMap]);
-
   const handleGraduateItem = useCallback(
     (item: StudyItem) => {
       updateSrsMap((prev) => graduateLessonItem(prev, item.key));
@@ -381,7 +361,6 @@ export function App() {
               setView("picker");
             }}
             onStartReviews={startReviews}
-            onReviewEarly={handleReviewEarly}
             onBrowseLevel={(lvl) => {
               setBrowseHsk(lvl);
               setBrowseKey((k) => k + 1);
