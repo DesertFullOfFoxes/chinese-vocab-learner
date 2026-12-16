@@ -9,7 +9,7 @@ import {
 } from '@/lib/curriculum'
 import { formatIntervalDays } from '@/lib/fsrs'
 import { gradeMeaning } from '@/lib/grading'
-import { convertInlinePinyin, gradePinyin } from '@/lib/pinyin'
+import { convertInlinePinyin, deleteLastPinyinChunk, gradePinyin } from '@/lib/pinyin'
 import type {
   GradeResult,
   QuestionKind,
@@ -521,13 +521,57 @@ export function QuizEngine({
 
   const isLocked = grade !== null && grade.status !== 'shake'
 
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (
+      isLocked ||
+      current?.qKind !== 'reading' ||
+      e.key !== 'Backspace' ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey
+    ) {
+      return
+    }
+    const el = e.currentTarget
+    const start = el.selectionStart
+    const end = el.selectionEnd
+    if (start === null || end === null || start !== end) return
+
+    const deleted = deleteLastPinyinChunk(answer, start)
+    if (!deleted) return
+
+    e.preventDefault()
+    if (grade?.status === 'shake') setGrade(null)
+    setAnswer(deleted.value)
+    requestAnimationFrame(() => {
+      el.setSelectionRange(deleted.cursor, deleted.cursor)
+    })
+  }
+
   const handleInputChange = (val: string) => {
     if (grade?.status === 'shake') setGrade(null)
-    if (current?.qKind === 'reading' && settings.livePinyinConvert) {
-      setAnswer(convertInlinePinyin(val))
-    } else {
-      setAnswer(val)
+    if (current?.qKind === 'reading') {
+      // Mobile virtual keyboard fallback when Backspace doesn't fire key='Backspace'
+      if (!isLocked && val.length === answer.length - 1) {
+        let delIdx = 0
+        while (delIdx < val.length && val[delIdx] === answer[delIdx]) delIdx++
+        if (answer.slice(0, delIdx) + answer.slice(delIdx + 1) === val) {
+          const deleted = deleteLastPinyinChunk(answer, delIdx + 1)
+          if (deleted && deleted.value !== val) {
+            setAnswer(deleted.value)
+            requestAnimationFrame(() => {
+              inputRef.current?.setSelectionRange(deleted.cursor, deleted.cursor)
+            })
+            return
+          }
+        }
+      }
+      if (settings.livePinyinConvert) {
+        setAnswer(convertInlinePinyin(val))
+        return
+      }
     }
+    setAnswer(val)
   }
 
   const insertToneToken = (token: string) => {
@@ -734,6 +778,7 @@ export function QuizEngine({
                     : ''
               }`}
               value={answer}
+              onKeyDown={handleInputKeyDown}
               onChange={(e) => handleInputChange(e.target.value)}
               readOnly={isLocked}
               autoComplete="off"

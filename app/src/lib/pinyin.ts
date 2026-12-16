@@ -114,6 +114,157 @@ export function convertInlinePinyin(raw: string): string {
   return text;
 }
 
+interface TokenSpan {
+  start: number;
+  end: number;
+  base: string;
+  hasTone: boolean;
+}
+
+function scoreSpans(spans: TokenSpan[]): number {
+  let score = spans.length * 10;
+  for (let i = 0; i < spans.length; i++) {
+    const b = spans[i].base;
+    if (b === "r") {
+      score += i === spans.length - 1 ? 4 : 25;
+    } else if (spans.length > 1 && STANDALONE_NASALS.has(b)) {
+      score += 25;
+    } else if (i > 0 && /^[aeo]/.test(b)) {
+      score += 2;
+    }
+  }
+  return score;
+}
+
+function segmentBodyWithSpans(
+  body: string,
+  baseOffset: number,
+  trailingDigit: number | null
+): TokenSpan[][] {
+  const n = body.length;
+  const memo = new Map<number, TokenSpan[][]>();
+
+  function dfs(pos: number): TokenSpan[][] {
+    if (pos === n) return [[]];
+    const cached = memo.get(pos);
+    if (cached) return cached;
+
+    const results: TokenSpan[][] = [];
+    const maxLen = Math.min(7, n - pos);
+
+    for (let len = maxLen; len >= 1; len--) {
+      if (results.length >= MAX_SEGMENTATIONS) break;
+      const sub = body.slice(pos, pos + len);
+      const { plain, tone: markTone, markCount } = stripToneMarks(
+        sub.toLowerCase().replace(/([nl])v/g, "$1ü")
+      );
+      if (markCount > 1) continue;
+      const isAtEnd = pos + len === n;
+      const spanEnd = baseOffset + pos + len + (isAtEnd && trailingDigit !== null ? 1 : 0);
+      const hasTone = markTone !== null || (isAtEnd && trailingDigit !== null);
+
+      if (VALID_SYLLABLES.has(plain)) {
+        const restList = dfs(pos + len);
+        for (const rest of restList) {
+          results.push([
+            { start: baseOffset + pos, end: spanEnd, base: plain, hasTone },
+            ...rest,
+          ]);
+          if (results.length >= MAX_SEGMENTATIONS) break;
+        }
+      }
+
+      if (results.length >= MAX_SEGMENTATIONS) break;
+
+      // Erhua combined inside a single syllable chunk (e.g. "diǎnr", "dianr3")
+      if (plain.endsWith("r") && plain.length > 2 && VALID_SYLLABLES.has(plain.slice(0, -1))) {
+        const restList = dfs(pos + len);
+        for (const rest of restList) {
+          results.push([
+            { start: baseOffset + pos, end: spanEnd, base: plain.slice(0, -1), hasTone },
+            ...rest,
+          ]);
+          if (results.length >= MAX_SEGMENTATIONS) break;
+        }
+      }
+    }
+
+    memo.set(pos, results);
+    return results;
+  }
+
+  return dfs(0);
+}
+
+function findLastCompletedSyllableStart(token: string): number | null {
+  const pieceRe = /[a-zA-ZüÜāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+[1-5]?/g;
+  let combinations: TokenSpan[][] = [[]];
+  let consumed = 0;
+  let m: RegExpExecArray | null;
+
+  while ((m = pieceRe.exec(token)) !== null) {
+    if (m.index !== consumed) return null;
+    const piece = m[0];
+    consumed += piece.length;
+
+    const digitMatch = piece.match(/^(.+?)([1-5])$/);
+    const body = digitMatch ? digitMatch[1] : piece;
+    const explicitDigit = digitMatch ? Number(digitMatch[2]) : null;
+    const segOptions = segmentBodyWithSpans(body, m.index, explicitDigit);
+    if (segOptions.length === 0) return null;
+
+    const next: TokenSpan[][] = [];
+    for (const prefix of combinations) {
+      for (const opt of segOptions) {
+        next.push([...prefix, ...opt]);
+        if (next.length >= MAX_SEGMENTATIONS) break;
+      }
+      if (next.length >= MAX_SEGMENTATIONS) break;
+    }
+    combinations = next;
+  }
+
+  if (consumed !== token.length || combinations.length === 0) return null;
+  combinations.sort((a, b) => scoreSpans(a) - scoreSpans(b));
+  const best = combinations[0];
+  const last = best[best.length - 1];
+  if (!last || !last.hasTone) return null;
+  return last.start;
+}
+
+/**
+ * Smart Backspace for Pinyin inputs:
+ * If the cursor sits right after a completed (tone-marked or tone-numbered) Pinyin
+ * syllable — including after trailing spaces — delete that entire syllable chunk in
+ * one keypress (e.g. "gōng|" -> "", "gōng rén|" -> "gōng ", "ménkǒu|" -> "mén").
+ * Returns null if the user is still typing an untoned syllable so normal 1-char
+ * Backspace still lets them fix typos mid-syllable.
+ */
+export function deleteLastPinyinChunk(
+  text: string,
+  cursorPos: number
+): { value: string; cursor: number } | null {
+  if (cursorPos <= 0 || cursorPos > text.length) return null;
+  const before = text.slice(0, cursorPos);
+  const after = text.slice(cursorPos);
+
+  // If cursor sits after space(s), delete the space(s) + preceding completed syllable together
+  const trimmed = before.replace(/\s+$/, "");
+  const tokenMatch = trimmed.match(/[a-zA-ZüÜāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ1-5]+$/);
+  if (!tokenMatch) return null;
+
+  const token = tokenMatch[0];
+  const tokenStart = trimmed.length - token.length;
+  const relStart = findLastCompletedSyllableStart(token);
+  if (relStart === null) return null;
+
+  const cutIdx = tokenStart + relStart;
+  return {
+    value: text.slice(0, cutIdx) + after,
+    cursor: cutIdx,
+  };
+}
+
 const MAX_SEGMENTATIONS = 48;
 const STANDALONE_NASALS = new Set(["m", "n", "ng", "hm", "hng"]);
 
