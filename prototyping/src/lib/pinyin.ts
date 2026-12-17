@@ -45,6 +45,10 @@ const VALID_SYLLABLES = new Set([
   "hm", "hng", "m", "n", "ng",
 ]);
 
+export function isValidPinyinSyllable(syllable: string): boolean {
+  return VALID_SYLLABLES.has(syllable.toLowerCase());
+}
+
 export interface ParsedSyllable {
   base: string; // lowercase with ü (never v/u:)
   tone: number | null; // 1..5, or null if user omitted a tone mark/number

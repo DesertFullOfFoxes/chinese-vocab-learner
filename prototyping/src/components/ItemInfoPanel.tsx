@@ -174,7 +174,7 @@ export function ItemInfoPanel({
             <div className="info-heading">
               {section === "all" ? "Meaning & Reading" : "Meaning"}
             </div>
-            <div className="info-main-text" style={{ fontWeight: 600 }}>
+            <div className="info-main-text" style={{ fontWeight: 500 }}>
               {section === "all" ? `${h.pinyin.join(" · ")} — ${h.meaning}` : h.meaning}
             </div>
             {onAddUserDefinition && onRemoveUserDefinition && (
@@ -189,7 +189,7 @@ export function ItemInfoPanel({
               <div className="clean-list" style={{ marginTop: 4 }}>
                 {h.pronunciations.map((pr) => (
                   <div className="clean-row" key={pr.numbered}>
-                    <span style={{ minWidth: 52, color: "var(--text-muted)", fontWeight: 600 }}>
+                    <span style={{ minWidth: 52, color: "var(--text-muted)", fontWeight: 500 }}>
                       {pr.pinyin}
                     </span>
                     <span>{pr.definitions.join("; ")}</span>
@@ -214,7 +214,7 @@ export function ItemInfoPanel({
           <div className="info-block">
             <div className="info-heading">Reading (Pinyin)</div>
             <div className="reading-audio-row">
-              <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 600 }}>
+              <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 500 }}>
                 {h.pinyin.join(" · ")}
               </div>
               <AudioButton text={h.hanzi} />
@@ -345,7 +345,7 @@ export function ItemInfoPanel({
             {section === "all" ? "Meaning & Reading" : "Meaning"}
             {v.pos.length > 0 ? ` · ${v.pos.join(", ")}` : ""}
           </div>
-          <div className="info-main-text" style={{ fontWeight: 600 }}>
+          <div className="info-main-text" style={{ fontWeight: 500 }}>
             {section === "all"
               ? `${v.pinyin.join(" · ")} — ${v.definitions.join("; ")}`
               : v.definitions.join("; ")}
@@ -387,7 +387,7 @@ export function ItemInfoPanel({
         <div className="info-block">
           <div className="info-heading">Reading (Pinyin)</div>
           <div className="reading-audio-row">
-            <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 600 }}>
+            <div className="info-main-text" style={{ fontSize: "1.35rem", fontWeight: 500 }}>
               {v.pinyin.join(" · ")}
             </div>
             <AudioButton text={v.term} />

@@ -8,7 +8,7 @@ import {
   type CurriculumData,
 } from '@/lib/curriculum'
 import { formatIntervalDays } from '@/lib/fsrs'
-import { gradeMeaning } from '@/lib/grading'
+import { gradeMeaning, hasExplicitPinyinMarker } from '@/lib/grading'
 import { convertInlinePinyin, deleteLastPinyinChunk, gradePinyin } from '@/lib/pinyin'
 import type {
   GradeResult,
@@ -463,6 +463,7 @@ export function QuizEngine({
       if (result.status === 'shake') {
         setGrade(result)
         triggerShake()
+        inputRef.current?.focus()
         return
       }
 
@@ -616,11 +617,11 @@ export function QuizEngine({
 
           <div className="summary-nums">
             <div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>{accuracy}%</div>
+              <div style={{ fontSize: '1.5rem', fontWeight: 500 }}>{accuracy}%</div>
               <div className="info-sub-text">Accuracy</div>
             </div>
             <div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--correct)' }}>
+              <div style={{ fontSize: '1.5rem', fontWeight: 500, color: 'var(--correct)' }}>
                 {passed.length}
               </div>
               <div className="info-sub-text">Passed</div>
@@ -629,7 +630,7 @@ export function QuizEngine({
               <div
                 style={{
                   fontSize: '1.5rem',
-                  fontWeight: 700,
+                  fontWeight: 500,
                   color: missed.length ? 'var(--incorrect)' : 'var(--text-faint)',
                 }}
               >
@@ -709,6 +710,9 @@ export function QuizEngine({
       : completed.length > 0
         ? 'No cards in progress — end review session now'
         : 'Finish just this card and end this session'
+
+  const liveMeaningPinyinHint =
+    current.qKind === 'meaning' && !isLocked && grade === null && hasExplicitPinyinMarker(answer)
 
   return (
     <div className="stage-page">
@@ -796,23 +800,47 @@ export function QuizEngine({
             <div className="tone-bar" role="group" aria-label="Insert tone mark">
               {(
                 [
-                  ['1', '1', '¯'],
-                  ['2', '2', '´'],
-                  ['3', '3', 'ˇ'],
-                  ['4', '4', '`'],
-                  ['5', '5', '·'],
-                  ['ü', 'ü', ''],
+                  ['1', '1st tone (flat)'],
+                  ['2', '2nd tone (rising)'],
+                  ['3', '3rd tone (dipping)'],
+                  ['4', '4th tone (falling)'],
+                  ['5', 'Neutral tone'],
+                  ['ü', 'Insert ü'],
                 ] as const
-              ).map(([token, label, mark]) => (
+              ).map(([token, ariaLabel]) => (
                 <button
                   key={token}
                   type="button"
                   className="tone-key"
+                  aria-label={ariaLabel}
+                  title={ariaLabel}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => insertToneToken(token)}
                 >
-                  <span>{label}</span>
-                  {mark && <span className="tone-mark">{mark}</span>}
+                  {token === 'ü' ? (
+                    <span className="tone-umlaut" aria-hidden="true">
+                      ü
+                    </span>
+                  ) : (
+                    <svg
+                      className="tone-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      {token === '1' && <line x1="4.5" y1="12" x2="19.5" y2="12" />}
+                      {token === '2' && <line x1="6" y1="17" x2="18" y2="7" />}
+                      {token === '3' && <polyline points="5.5 8.5 12 16.5 18.5 8.5" />}
+                      {token === '4' && <line x1="6" y1="7" x2="18" y2="17" />}
+                      {token === '5' && (
+                        <circle cx="12" cy="12" r="2.7" fill="currentColor" stroke="none" />
+                      )}
+                    </svg>
+                  )}
                 </button>
               ))}
             </div>
@@ -820,7 +848,7 @@ export function QuizEngine({
 
           <div
             className={`answer-note ${
-              grade?.status === 'shake'
+              grade?.status === 'shake' || liveMeaningPinyinHint
                 ? 'warn'
                 : grade?.status === 'correct'
                   ? 'correct'
@@ -830,6 +858,7 @@ export function QuizEngine({
             }`}
           >
             {grade?.status === 'shake' && grade.message}
+            {liveMeaningPinyinHint && 'Looks like Pinyin — enter the English meaning instead.'}
             {grade?.status === 'correct' &&
               (grade.note ??
                 (current.qKind === 'reading' ? current.item.data.pinyin.join(' / ') : ''))}
