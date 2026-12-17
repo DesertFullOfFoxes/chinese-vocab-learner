@@ -255,7 +255,6 @@ export function ItemInfoPanel({
   const userDefinitions = parseUserDefinitions(note?.customSynonyms)
   if (item.kind === 'hanzi') {
     const h = item.data
-    const radLookup = curriculum.radicalsBySymbol
 
     const showComponents = section === 'all' || section === 'components'
     const showMeaning = section === 'all' || section === 'meaning' || section === 'quiz-meaning'
@@ -351,32 +350,26 @@ export function ItemInfoPanel({
           <div className="info-block">
             <div className="info-heading">Components</div>
             <div className="clean-list">
-              {h.decomposition.components.map((comp, idx) => {
-                const radInfo = radLookup.get(comp.symbol)
-                return (
-                  <div className="clean-row" key={`${comp.symbol}-${idx}`}>
-                    <span className="clean-glyph neutral">{comp.symbol}</span>
-                    <div>
-                      <div>
-                        <strong>{comp.meaning}</strong>
-                        {comp.pinyin && (
-                          <span className="info-sub-text" style={{ marginLeft: 8 }}>
-                            {comp.pinyin}
-                          </span>
-                        )}
-                        {comp.role !== 'component' && (
-                          <span className="role-label">{comp.role}</span>
-                        )}
-                      </div>
-                      {radInfo?.mnemonicHint && (
-                        <div className="info-sub-text" style={{ marginTop: 2 }}>
-                          {radInfo.mnemonicHint}
-                        </div>
-                      )}
-                    </div>
+              {h.decomposition.components.map((comp, idx) => (
+                <div
+                  className="clean-row"
+                  style={{ alignItems: 'center' }}
+                  key={`${comp.symbol}-${idx}`}
+                >
+                  <span className="clean-glyph neutral">{comp.symbol}</span>
+                  <div>
+                    <strong>{comp.meaning}</strong>
+                    {comp.pinyin && (
+                      <span className="info-sub-text" style={{ marginLeft: 8 }}>
+                        {comp.pinyin}
+                      </span>
+                    )}
+                    {comp.role !== 'component' && (
+                      <span className="role-label">{comp.role}</span>
+                    )}
                   </div>
-                )
-              })}
+                </div>
+              ))}
             </div>
           </div>
         )}
