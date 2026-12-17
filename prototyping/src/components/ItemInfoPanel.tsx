@@ -10,6 +10,7 @@ export type InfoSection =
   | "reading"
   | "quiz-meaning"
   | "quiz-reading"
+  | "additional"
   | "vocab"
   | "similar"
   | "examples"
@@ -163,8 +164,8 @@ export function ItemInfoPanel({
     const showComponents = section === "all" || section === "components";
     const showMeaning = section === "all" || section === "meaning" || section === "quiz-meaning";
     const showReading = section === "reading" || section === "quiz-reading";
-    const showVocab = section === "vocab";
-    const showSimilar = section === "similar";
+    const showVocab = section === "vocab" || section === "additional";
+    const showSimilar = section === "similar" || section === "additional";
 
     return (
       <div className={`info-wrap ${compact ? "compact" : ""}`}>
@@ -223,24 +224,6 @@ export function ItemInfoPanel({
                 Phonetic component: <strong className="cjk">{h.etymology.phonetic}</strong>
               </div>
             )}
-            {section !== "quiz-reading" && h.exampleVocab.length > 0 && (
-              <div style={{ marginTop: 12 }}>
-                <div className="info-heading" style={{ marginBottom: 6 }}>
-                  Used in Vocab
-                </div>
-                <div className="clean-list">
-                  {h.exampleVocab.slice(0, 4).map((ev) => (
-                    <div className="clean-row" key={ev.id}>
-                      <span className="browse-term vocab">{ev.term}</span>
-                      <div>
-                        <strong>{ev.pinyin}</strong>{" "}
-                        <span className="info-sub-text">{ev.meaning}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         )}
 
@@ -274,8 +257,9 @@ export function ItemInfoPanel({
 
         {showVocab && h.exampleVocab.length > 0 && (
           <div className="info-block">
+            {section === "additional" && <div className="info-heading">Used in Vocab</div>}
             <div className="clean-list">
-              {h.exampleVocab.map((ev) => (
+              {(section === "additional" ? h.exampleVocab.slice(0, 4) : h.exampleVocab).map((ev) => (
                 <div className="clean-row" key={ev.id}>
                   <span className="browse-term vocab">{ev.term}</span>
                   <div>
@@ -290,6 +274,7 @@ export function ItemInfoPanel({
 
         {showSimilar && h.similar.length > 0 && (
           <div className="info-block">
+            {section === "additional" && <div className="info-heading">Similar Characters</div>}
             <div className="clean-list">
               {h.similar.map((sim) => {
                 const a = sim.differentiator.thisHas.join(" ");

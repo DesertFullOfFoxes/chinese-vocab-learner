@@ -36,8 +36,8 @@ function getTabsForItem(item: StudyItem): TabDef[] {
       { id: "meaning", label: "Meaning" },
       { id: "reading", label: "Reading" },
     ];
-    if (item.data.similar.length > 0) {
-      tabs.push({ id: "similar", label: `Similar (${item.data.similar.length})` });
+    if (item.data.exampleVocab.length > 0 || item.data.similar.length > 0) {
+      tabs.push({ id: "additional", label: "Additional Info" });
     }
     return tabs;
   }
