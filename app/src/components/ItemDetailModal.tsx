@@ -19,6 +19,7 @@ interface ItemDetailModalProps {
   note?: StudyNoteRecord
   onLearn: () => void
   onToggleRetire: (retired: boolean) => void
+  onUnburn: () => void
   onSaveNote: (item: StudyItem, customSynonyms: string, mnemonic: string) => void
   onAddUserDefinition: (item: StudyItem, rawInput: string) => void
   onRemoveUserDefinition: (item: StudyItem, definition: string) => void
@@ -34,6 +35,7 @@ export function ItemDetailModal({
   note,
   onLearn,
   onToggleRetire,
+  onUnburn,
   onSaveNote,
   onAddUserDefinition,
   onRemoveUserDefinition,
@@ -106,8 +108,27 @@ export function ItemDetailModal({
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
             {!isLearned ? (
-              <button type="button" className="btn btn-dark btn-sm" onClick={onLearn}>
-                Learn
+              <>
+                <button type="button" className="btn btn-dark btn-sm" onClick={onLearn}>
+                  Learn
+                </button>
+                <button
+                  type="button"
+                  className="btn-link"
+                  title="Mark as already known (skip learning & reviews)"
+                  onClick={() => onToggleRetire(true)}
+                >
+                  Retire
+                </button>
+              </>
+            ) : record?.burned ? (
+              <button
+                type="button"
+                className="btn-link"
+                title="Resurrect this burned item back into active reviews"
+                onClick={onUnburn}
+              >
+                Unburn
               </button>
             ) : (
               <button
@@ -131,7 +152,22 @@ export function ItemDetailModal({
 
         {record && (
           <div className="fsrs-meta-strip">
-            {record.retired ? (
+            {record.burned ? (
+              <>
+                <span className="status-burned">
+                  ★ Burned
+                  {record.burnedAt
+                    ? ` · ${new Date(record.burnedAt).toLocaleDateString(undefined, {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                      })}`
+                    : ''}
+                </span>
+                <span>Stability: {formatIntervalDays(Math.round(record.stability))}</span>
+                <span>Reps: {record.reps}</span>
+              </>
+            ) : record.retired ? (
               <span>Retired (marked known)</span>
             ) : (
               <>

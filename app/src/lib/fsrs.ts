@@ -29,6 +29,8 @@ const DECAY = -0.5
 const FACTOR = Math.pow(0.9, 1 / DECAY) - 1 // 19 / 81
 const ROLLOVER_HOUR = 4 // Local study day rolls over at 4:00 AM (Anki standard)
 const MAX_INTERVAL_DAYS = 3650
+export const BURN_MIN_STABILITY_DAYS = 180
+export const BURN_MIN_ELAPSED_DAYS = 90
 
 const LOCAL_SRS_PREFIX = 'cvl_payload_fsrs_v3_'
 const LOCAL_SETTINGS_PREFIX = 'cvl_payload_settings_v3_'
@@ -148,8 +150,12 @@ export function isItemLearned(rec: FsrsRecord | undefined): boolean {
   return Boolean(rec)
 }
 
+export function isItemBurned(rec: FsrsRecord | undefined): boolean {
+  return Boolean(rec?.burned)
+}
+
 export function isItemDueToday(rec: FsrsRecord | undefined, today = getStudyDayKey()): boolean {
-  if (!rec || rec.retired || !rec.dueDay) return false
+  if (!rec || rec.burned || rec.retired || !rec.dueDay) return false
   return rec.dueDay <= today
 }
 
@@ -176,6 +182,8 @@ export function graduateLessonItem(
     reps: 1,
     lapses: 0,
     learnedAt: now,
+    burned: false,
+    burnedAt: null,
     retired: false,
   }
   return {
@@ -190,12 +198,14 @@ export interface ReviewOutcome {
   record: FsrsRecord
   intervalDays: number
   passed: boolean
+  burned: boolean
 }
 
 /**
  * Pure auto-graded FSRS review update:
  * - wrongAttempts === 0 -> Good (3)
  * - wrongAttempts > 0   -> Again (1) (lapse, reschedules for tomorrow 1d)
+ * - Auto-burns on a clean pass when post-review stability >= 180d AND elapsedDays >= 90d.
  */
 export function recordReviewOutcome(
   srsMap: Record<string, FsrsRecord>,
@@ -214,6 +224,8 @@ export function recordReviewOutcome(
     reps: 1,
     lapses: 0,
     learnedAt: now,
+    burned: false,
+    burnedAt: null,
     retired: false,
   }
 
@@ -232,8 +244,10 @@ export function recordReviewOutcome(
   }
 
   const nextD = nextDifficulty(existing.difficulty, rating)
-  const intervalDays = passed ? fsrsNextInterval(nextS, desiredRetention) : 1
-  const nextDueDay = addDaysToDayKey(today, intervalDays)
+  const burned =
+    passed && nextS >= BURN_MIN_STABILITY_DAYS && elapsedDays >= BURN_MIN_ELAPSED_DAYS
+  const intervalDays = burned ? 0 : passed ? fsrsNextInterval(nextS, desiredRetention) : 1
+  const nextDueDay = burned ? null : addDaysToDayKey(today, intervalDays)
 
   const record: FsrsRecord = {
     ...existing,
@@ -243,6 +257,8 @@ export function recordReviewOutcome(
     lastReviewDay: today,
     reps: existing.reps + 1,
     lapses: existing.lapses + (passed ? 0 : 1),
+    burned,
+    burnedAt: burned ? now : null,
     retired: false,
   }
 
@@ -251,6 +267,32 @@ export function recordReviewOutcome(
     record,
     intervalDays,
     passed,
+    burned,
+  }
+}
+
+/**
+ * Resurrect a burned item back into active reviews (due tomorrow with a fresh ramp).
+ */
+export function unburnItem(
+  srsMap: Record<string, FsrsRecord>,
+  key: string,
+  now = Date.now(),
+): Record<string, FsrsRecord> {
+  const existing = srsMap[key]
+  if (!existing || !existing.burned) return srsMap
+  const today = getStudyDayKey(now)
+  return {
+    ...srsMap,
+    [key]: {
+      ...existing,
+      stability: Math.min(existing.stability, 4.0),
+      dueDay: addDaysToDayKey(today, 1),
+      lastReviewDay: today,
+      burned: false,
+      burnedAt: null,
+      retired: false,
+    },
   }
 }
 
@@ -275,6 +317,8 @@ export function toggleRetireItem(
         reps: 1,
         lapses: 0,
         learnedAt: now,
+        burned: false,
+        burnedAt: null,
         retired: true,
       },
     }
@@ -283,6 +327,8 @@ export function toggleRetireItem(
     ...srsMap,
     [key]: {
       ...existing,
+      burned: false,
+      burnedAt: null,
       retired,
       dueDay: retired ? null : addDaysToDayKey(today, 1),
     },
@@ -296,7 +342,7 @@ export function makeAllLearnedDueToday(
   const today = getStudyDayKey(now)
   const next: Record<string, FsrsRecord> = {}
   for (const [k, rec] of Object.entries(srsMap)) {
-    next[k] = rec.retired ? rec : { ...rec, dueDay: today }
+    next[k] = rec.burned || rec.retired ? rec : { ...rec, dueDay: today }
   }
   return next
 }
@@ -373,7 +419,7 @@ export function buildDailyForecast(
   }
 
   for (const rec of Object.values(srsMap)) {
-    if (rec.retired || !rec.dueDay) continue
+    if (rec.burned || rec.retired || !rec.dueDay) continue
     if (rec.dueDay <= today) {
       buckets[0].count++
     } else {
@@ -408,6 +454,8 @@ function hydrateAnkiRecord(raw: AnkiExportRecord, today: string): FsrsRecord {
     reps: raw.reps ?? Math.max(1, (raw.correctCount ?? 1) + (raw.incorrectCount ?? 0)),
     lapses: raw.lapses ?? raw.incorrectCount ?? 0,
     learnedAt: raw.learnedAt || Date.now(),
+    burned: false,
+    burnedAt: null,
     retired,
   }
 }

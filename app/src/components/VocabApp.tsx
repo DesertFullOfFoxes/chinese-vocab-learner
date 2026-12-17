@@ -28,6 +28,7 @@ import {
   saveLocalSrs,
   saveLocalStats,
   toggleRetireItem,
+  unburnItem,
 } from '@/lib/fsrs'
 import type {
   AnkiProgressData,
@@ -332,7 +333,11 @@ export function VocabApp() {
         wrongCount,
         settings.desiredRetention,
       )
-      return { intervalDays: preview.intervalDays, passed: preview.passed }
+      return {
+        intervalDays: preview.intervalDays,
+        passed: preview.passed,
+        burned: preview.burned,
+      }
     },
     [settings.desiredRetention],
   )
@@ -360,7 +365,11 @@ export function VocabApp() {
           buckets: groupRecordsByBucket(outcome.nextMap, curriculum, new Set([bucket])),
         })
       }
-      return { intervalDays: outcome.intervalDays, passed: outcome.passed }
+      return {
+        intervalDays: outcome.intervalDays,
+        passed: outcome.passed,
+        burned: outcome.burned,
+      }
     },
     [curriculum, settings.desiredRetention, syncToCloud],
   )
@@ -368,6 +377,22 @@ export function VocabApp() {
   const handleToggleRetire = useCallback(
     (item: StudyItem, retired: boolean) => {
       const next = toggleRetireItem(srsMapRef.current, item.key, retired)
+      setSrsMap(next)
+      if (userRef.current) saveLocalSrs(userRef.current.id, next)
+      if (curriculum) {
+        const bucket = getBucketForItem(item)
+        void syncToCloud({
+          learnedCount: Object.keys(next).length,
+          buckets: groupRecordsByBucket(next, curriculum, new Set([bucket])),
+        })
+      }
+    },
+    [curriculum, syncToCloud],
+  )
+
+  const handleUnburn = useCallback(
+    (item: StudyItem) => {
+      const next = unburnItem(srsMapRef.current, item.key)
       setSrsMap(next)
       if (userRef.current) saveLocalSrs(userRef.current.id, next)
       if (curriculum) {
@@ -753,6 +778,7 @@ export function VocabApp() {
             startCustomLessons(batch)
           }}
           onToggleRetire={(retired) => handleToggleRetire(inspectedItem, retired)}
+          onUnburn={() => handleUnburn(inspectedItem)}
           onSaveNote={handleSaveNote}
           onAddUserDefinition={handleAddUserDefinition}
           onRemoveUserDefinition={handleRemoveUserDefinition}

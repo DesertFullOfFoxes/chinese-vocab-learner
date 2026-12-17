@@ -796,6 +796,7 @@ button {
 
 .srs-toast.up { background: var(--correct); }
 .srs-toast.down { background: var(--incorrect); }
+.srs-toast.burn { background: #8c5a12; color: #fffdf8; }
 
 /* Prompt strip: Light = Meaning, Dark = Reading */
 .prompt-strip {
@@ -1471,6 +1472,12 @@ button {
   text-align: right;
   font-size: 0.78rem;
   white-space: nowrap;
+}
+
+.browse-badge-burned,
+.status-burned {
+  color: var(--warn-text);
+  font-weight: 500;
 }
 
 .browse-pinyin {

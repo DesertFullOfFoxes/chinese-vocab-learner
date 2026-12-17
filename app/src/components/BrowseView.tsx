@@ -37,7 +37,9 @@ export function BrowseView({
   const isPicker = mode === 'picker'
   const [hsk, setHsk] = useState(initialHsk)
   const [kind, setKind] = useState<'all' | 'hanzi' | 'vocab'>('all')
-  const [status, setStatus] = useState<'all' | 'unlearned' | 'learned'>('all')
+  const [status, setStatus] = useState<
+    'all' | 'unlearned' | 'active' | 'burned' | 'retired' | 'learned'
+  >('all')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
   const [selectedKeys, setSelectedKeys] = useState<string[]>([])
@@ -49,11 +51,15 @@ export function BrowseView({
     return curriculum.queue.filter((item) => {
       if (hsk !== 'all' && item.hskLevel !== hsk) return false
       if (kind !== 'all' && item.kind !== kind) return false
-      const isLearned = Boolean(srsMap[item.key])
+      const rec = srsMap[item.key]
+      const isLearned = Boolean(rec)
       if (isPicker && isLearned) return false
       if (!isPicker) {
         if (status === 'unlearned' && isLearned) return false
         if (status === 'learned' && !isLearned) return false
+        if (status === 'active' && (!rec || rec.burned || rec.retired)) return false
+        if (status === 'burned' && !rec?.burned) return false
+        if (status === 'retired' && (!rec?.retired || rec.burned)) return false
       }
       if (!q) return true
 
@@ -171,20 +177,31 @@ export function BrowseView({
             className="input-field"
             value={status}
             onChange={(e) => {
-              setStatus(e.target.value as 'all' | 'unlearned' | 'learned')
+              setStatus(
+                e.target.value as
+                  | 'all'
+                  | 'unlearned'
+                  | 'active'
+                  | 'burned'
+                  | 'retired'
+                  | 'learned',
+              )
               setPage(0)
             }}
           >
             <option value="all">All</option>
             <option value="unlearned">Unlearned</option>
-            <option value="learned">Learned</option>
+            <option value="active">In review</option>
+            <option value="burned">Burned</option>
+            <option value="retired">Retired</option>
+            <option value="learned">All learned</option>
           </select>
         )}
       </div>
 
       <div className="browse-list">
         {slice.map((item) => {
-          const learned = Boolean(srsMap[item.key])
+          const rec = srsMap[item.key]
           const checked = isPicker && selectedSet.has(item.key)
           return (
             <button
@@ -213,7 +230,16 @@ export function BrowseView({
                 })()}
               </span>
               <span className="info-sub-text browse-level">
-                {!isPicker && learned ? '✓ ' : ''}HSK {item.hskLevel}
+                {!isPicker && rec?.burned ? (
+                  <span className="browse-badge-burned" title="Burned">
+                    ★{' '}
+                  </span>
+                ) : !isPicker && rec?.retired ? (
+                  <span title="Retired (marked known)">— </span>
+                ) : !isPicker && rec ? (
+                  <span title="In review">✓ </span>
+                ) : null}
+                HSK {item.hskLevel}
               </span>
             </button>
           )

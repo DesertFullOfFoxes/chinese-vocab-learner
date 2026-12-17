@@ -36,11 +36,17 @@ export function Dashboard({
     const today = getStudyDayKey()
     let learnedTotal = 0
     let activeTotal = 0
+    let burnedTotal = 0
+    let retiredTotal = 0
     let nextDueDay: string | null = null
 
     for (const rec of Object.values(srsMap)) {
       learnedTotal++
-      if (!rec.retired && rec.dueDay) {
+      if (rec.burned) {
+        burnedTotal++
+      } else if (rec.retired) {
+        retiredTotal++
+      } else if (rec.dueDay) {
         activeTotal++
         if (rec.dueDay > today && (!nextDueDay || rec.dueDay < nextDueDay)) {
           nextDueDay = rec.dueDay
@@ -66,6 +72,8 @@ export function Dashboard({
     return {
       learnedTotal,
       activeTotal,
+      burnedTotal,
+      retiredTotal,
       nextDueDay,
       hskRows,
       forecast,
@@ -150,7 +158,9 @@ export function Dashboard({
               ? `${dueReviews.filter((i) => i.kind === 'hanzi').length} Hanzi · ${dueReviews.filter((i) => i.kind === 'vocab').length} Vocab due today`
               : stats.activeTotal > 0
                 ? `Done for today · Next review ${formatNextDueDay(stats.nextDueDay)}`
-                : 'Complete a lesson to begin reviewing'}
+                : stats.learnedTotal > 0
+                  ? 'All learned items burned or retired'
+                  : 'Complete a lesson to begin reviewing'}
           </div>
 
           <div className="hero-actions">
@@ -206,6 +216,16 @@ export function Dashboard({
       <div>
         <div className="panel-heading-row">
           <span className="panel-heading">HSK Progress</span>
+          {(stats.burnedTotal > 0 || stats.retiredTotal > 0) && (
+            <span className="info-sub-text" style={{ fontSize: '0.8rem' }}>
+              {[
+                stats.burnedTotal > 0 ? `${stats.burnedTotal.toLocaleString()} burned` : '',
+                stats.retiredTotal > 0 ? `${stats.retiredTotal.toLocaleString()} retired` : '',
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </span>
+          )}
         </div>
         <div className="flat-panel">
           {stats.hskRows.map((row) => {

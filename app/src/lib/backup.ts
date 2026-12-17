@@ -70,12 +70,14 @@ function coerceFsrsRecord(key: string, raw: unknown, today: string): FsrsRecord 
   if (!isPlainObject(raw)) return null
   // Native FSRS record
   if (typeof raw.stability === 'number' && typeof raw.difficulty === 'number') {
-    const retired = Boolean(raw.retired)
+    const burned = Boolean(raw.burned)
+    const retired = !burned && Boolean(raw.retired)
+    const inactive = burned || retired
     return {
       key: typeof raw.key === 'string' && raw.key ? raw.key : key,
       stability: Math.max(0.2, raw.stability),
       difficulty: Math.max(1, Math.min(10, raw.difficulty)),
-      dueDay: retired
+      dueDay: inactive
         ? null
         : typeof raw.dueDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.dueDay)
           ? raw.dueDay
@@ -87,6 +89,8 @@ function coerceFsrsRecord(key: string, raw: unknown, today: string): FsrsRecord 
       reps: typeof raw.reps === 'number' && raw.reps >= 1 ? Math.round(raw.reps) : 1,
       lapses: typeof raw.lapses === 'number' && raw.lapses >= 0 ? Math.round(raw.lapses) : 0,
       learnedAt: typeof raw.learnedAt === 'number' ? raw.learnedAt : Date.now(),
+      burned,
+      burnedAt: burned && typeof raw.burnedAt === 'number' ? raw.burnedAt : null,
       retired,
     }
   }
@@ -94,13 +98,15 @@ function coerceFsrsRecord(key: string, raw: unknown, today: string): FsrsRecord 
   if (typeof raw.stage === 'number' && raw.stage >= 1) {
     const stageToStability = [0, 1, 1.5, 2, 4, 7, 14, 30, 120, 365]
     const clampedStage = Math.max(1, Math.min(9, Math.round(raw.stage)))
-    const retired = clampedStage >= 9 || raw.nextReviewAt === null
+    const burned = clampedStage >= 9
+    const retired = !burned && raw.nextReviewAt === null
     const nextMs = typeof raw.nextReviewAt === 'number' ? raw.nextReviewAt : null
-    const dueDay = retired
-      ? null
-      : nextMs && Number.isFinite(nextMs)
-        ? getStudyDayKey(nextMs)
-        : addDaysToDayKey(today, 1)
+    const dueDay =
+      burned || retired
+        ? null
+        : nextMs && Number.isFinite(nextMs)
+          ? getStudyDayKey(nextMs)
+          : addDaysToDayKey(today, 1)
     return {
       key: typeof raw.key === 'string' && raw.key ? raw.key : key,
       stability: stageToStability[clampedStage] ?? 4,
@@ -110,6 +116,8 @@ function coerceFsrsRecord(key: string, raw: unknown, today: string): FsrsRecord 
       reps: Math.max(1, Number(raw.correctCount || 1) + Number(raw.incorrectCount || 0)),
       lapses: Math.max(0, Number(raw.incorrectCount || 0)),
       learnedAt: typeof raw.learnedAt === 'number' ? raw.learnedAt : Date.now(),
+      burned,
+      burnedAt: burned ? Date.now() : null,
       retired,
     }
   }

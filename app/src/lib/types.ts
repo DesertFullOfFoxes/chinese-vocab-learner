@@ -157,7 +157,7 @@ export interface FsrsRecord {
   stability: number;
   /** FSRS difficulty in [1, 10] */
   difficulty: number;
-  /** Local study day key YYYY-MM-DD when next review is due (null if retired/known) */
+  /** Local study day key YYYY-MM-DD when next review is due (null if burned or retired) */
   dueDay: string | null;
   /** Local study day key YYYY-MM-DD of the most recent lesson/review */
   lastReviewDay: string;
@@ -167,7 +167,11 @@ export interface FsrsRecord {
   lapses: number;
   /** First-learned timestamp (epoch ms) */
   learnedAt: number;
-  /** Optional retired flag (e.g. manually suspended trivial HSK 1 words like 我/你/的) */
+  /** True when auto-burned via FSRS mastery (clean pass with S >= 180d after >= 90d gap) */
+  burned?: boolean;
+  /** Timestamp (epoch ms) when the item was burned (null if not burned) */
+  burnedAt?: number | null;
+  /** Optional manually retired flag (user marked already known — distinct from burned) */
   retired?: boolean;
 }
 

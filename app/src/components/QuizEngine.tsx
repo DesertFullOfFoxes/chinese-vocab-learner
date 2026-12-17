@@ -46,6 +46,7 @@ export interface CompletedSessionItem {
   item: StudyItem
   wrongCount: number
   intervalDays: number
+  burned?: boolean
 }
 
 interface QuizEngineProps {
@@ -59,11 +60,11 @@ interface QuizEngineProps {
   previewItemOutcome?: (
     item: StudyItem,
     wrongCount: number,
-  ) => { intervalDays: number; passed: boolean }
+  ) => { intervalDays: number; passed: boolean; burned?: boolean }
   onItemComplete: (
     item: StudyItem,
     wrongCount: number,
-  ) => { intervalDays: number; passed: boolean }
+  ) => { intervalDays: number; passed: boolean; burned?: boolean }
   onExit: () => void
   onStartNextLessons?: () => void
   onInspectChar?: (hanziChar: string) => void
@@ -113,7 +114,9 @@ export function QuizEngine({
   const [completed, setCompleted] = useState<CompletedSessionItem[]>([])
   const [answeredCorrect, setAnsweredCorrect] = useState(0)
   const [answeredTotal, setAnsweredTotal] = useState(0)
-  const [srsBanner, setSrsBanner] = useState<{ label: string; dir: 'up' | 'down' } | null>(null)
+  const [srsBanner, setSrsBanner] = useState<{ label: string; dir: 'up' | 'down' | 'burn' } | null>(
+    null,
+  )
   const [wrappingUp, setWrappingUp] = useState(false)
   const [stashedUntouched, setStashedUntouched] = useState<StudyItem[]>([])
 
@@ -230,6 +233,7 @@ export function QuizEngine({
               item: current.item,
               wrongCount: updated.wrongCount,
               intervalDays: outcome.intervalDays,
+              burned: outcome.burned,
             },
           ])
           nextProgress.delete(current.item.key)
@@ -422,12 +426,19 @@ export function QuizEngine({
       if (!willFinish) return
       const preview = previewItemOutcome
         ? previewItemOutcome(item, entry.wrongCount)
-        : { intervalDays: 1, passed: true }
-      const dir = preview.passed ? 'up' : 'down'
-      setSrsBanner({
-        label: `→ ${formatIntervalDays(preview.intervalDays)}`,
-        dir,
-      })
+        : { intervalDays: 1, passed: true, burned: false }
+      if (preview.burned) {
+        setSrsBanner({
+          label: '★ Burned',
+          dir: 'burn',
+        })
+      } else {
+        const dir = preview.passed ? 'up' : 'down'
+        setSrsBanner({
+          label: `→ ${formatIntervalDays(preview.intervalDays)}`,
+          dir,
+        })
+      }
     },
     [progressMap, previewItemOutcome],
   )
@@ -596,7 +607,9 @@ export function QuizEngine({
   if (!current) {
     const accuracy =
       answeredTotal > 0 ? Math.round((answeredCorrect / answeredTotal) * 100) : 100
+    const burnedItems = completed.filter((c) => c.burned)
     const passed = completed.filter((c) => c.wrongCount === 0)
+    const passedNotBurned = passed.filter((c) => !c.burned)
     const missed = completed.filter((c) => c.wrongCount > 0)
 
     return (
@@ -638,7 +651,28 @@ export function QuizEngine({
               </div>
               <div className="info-sub-text">Missed</div>
             </div>
+            {burnedItems.length > 0 && (
+              <div>
+                <div style={{ fontSize: '1.5rem', fontWeight: 500, color: 'var(--warn-text)' }}>
+                  {burnedItems.length}
+                </div>
+                <div className="info-sub-text">Burned</div>
+              </div>
+            )}
           </div>
+
+          {burnedItems.length > 0 && (
+            <div className="info-block">
+              <div className="info-heading">★ Burned</div>
+              <div className="summary-term-list">
+                {burnedItems.map((b) => (
+                  <span className={b.item.kind} key={b.item.key}>
+                    {getItemDisplayTerm(b.item)}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           {missed.length > 0 && (
             <div className="info-block">
@@ -653,11 +687,11 @@ export function QuizEngine({
             </div>
           )}
 
-          {passed.length > 0 && (
+          {passedNotBurned.length > 0 && (
             <div className="info-block">
               <div className="info-heading">Passed</div>
               <div className="summary-term-list">
-                {passed.map((p) => (
+                {passedNotBurned.map((p) => (
                   <span className={p.item.kind} key={p.item.key}>
                     {getItemDisplayTerm(p.item)}
                   </span>
