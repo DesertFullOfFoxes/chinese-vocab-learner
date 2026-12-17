@@ -244,6 +244,19 @@ button {
   opacity: 0.85;
 }
 
+.btn-danger {
+  background: var(--incorrect);
+  border-color: var(--incorrect);
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--incorrect);
+  border-color: var(--incorrect);
+  color: #fff;
+  opacity: 0.88;
+}
+
 .btn-link {
   background: none;
   border: none;
@@ -1504,6 +1517,10 @@ button {
   z-index: 50;
 }
 
+.modal-backdrop.modal-nested {
+  z-index: 60;
+}
+
 .modal-box {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1514,6 +1531,37 @@ button {
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+}
+
+.modal-box.confirm-modal {
+  max-width: 440px;
+}
+
+.confirm-code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--incorrect);
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feedback-input {
+  width: 100%;
+}
+
+.feedback-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .modal-header {
@@ -2057,6 +2105,10 @@ button {
     border-right: none;
     border-bottom: none;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal-box.confirm-modal {
+    max-width: 100%;
   }
 
   .modal-header {

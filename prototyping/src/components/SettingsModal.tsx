@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AnkiProgressData, UserSettings } from "../lib/types";
 
 interface SettingsModalProps {
@@ -29,9 +29,47 @@ export function SettingsModal({
   onClose,
 }: SettingsModalProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const resetInputRef = useRef<HTMLInputElement>(null);
   const [transferMsg, setTransferMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(
     null
   );
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [resetConfirmText, setResetConfirmText] = useState("");
+
+  useEffect(() => {
+    if (showResetConfirm) {
+      resetInputRef.current?.focus();
+    }
+  }, [showResetConfirm]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        if (showResetConfirm) {
+          setShowResetConfirm(false);
+          setResetConfirmText("");
+        } else {
+          onClose();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose, showResetConfirm]);
+
+  const resetConfirmed = resetConfirmText.trim() === "RESET";
+  const closeResetConfirm = () => {
+    setShowResetConfirm(false);
+    setResetConfirmText("");
+  };
+  const handleConfirmReset = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resetConfirmed) return;
+    closeResetConfirm();
+    onResetProgress();
+    onClose();
+  };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -317,8 +355,8 @@ export function SettingsModal({
                 className="btn btn-sm"
                 style={{ color: "var(--incorrect)" }}
                 onClick={() => {
-                  onResetProgress();
-                  onClose();
+                  setResetConfirmText("");
+                  setShowResetConfirm(true);
                 }}
               >
                 Reset
@@ -327,6 +365,74 @@ export function SettingsModal({
           </div>
         </div>
       </div>
+
+      {showResetConfirm && (
+        <div
+          className="modal-backdrop modal-nested"
+          onClick={(e) => {
+            e.stopPropagation();
+            closeResetConfirm();
+          }}
+        >
+          <div className="modal-box confirm-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <strong style={{ fontSize: "0.95rem", color: "var(--incorrect)" }}>
+                Reset progress
+              </strong>
+              <button type="button" className="btn-link" onClick={closeResetConfirm}>
+                Cancel
+              </button>
+            </div>
+            <div className="modal-body">
+              <form className="feedback-form" onSubmit={handleConfirmReset}>
+                <p className="setting-desc" style={{ margin: 0, fontSize: "0.86rem", lineHeight: 1.55 }}>
+                  This will permanently clear all{" "}
+                  <strong style={{ color: "var(--text)" }}>
+                    {learnedCount} learned item{learnedCount === 1 ? "" : "s"}
+                  </strong>{" "}
+                  saved in this browser.
+                </p>
+
+                <div>
+                  <label
+                    htmlFor="proto-reset-confirm-input"
+                    className="setting-desc"
+                    style={{ display: "block", marginBottom: 6, color: "var(--text)" }}
+                  >
+                    Type <code className="confirm-code">RESET</code> to confirm
+                  </label>
+                  <input
+                    ref={resetInputRef}
+                    id="proto-reset-confirm-input"
+                    type="text"
+                    className="input-field feedback-input"
+                    value={resetConfirmText}
+                    onChange={(e) => setResetConfirmText(e.target.value)}
+                    placeholder="RESET"
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="characters"
+                    spellCheck={false}
+                  />
+                </div>
+
+                <div className="feedback-actions">
+                  <button type="button" className="btn btn-sm" onClick={closeResetConfirm}>
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn btn-sm btn-danger"
+                    disabled={!resetConfirmed}
+                  >
+                    Reset progress
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

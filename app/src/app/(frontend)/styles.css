@@ -244,6 +244,19 @@ button {
   opacity: 0.85;
 }
 
+.btn-danger {
+  background: var(--incorrect);
+  border-color: var(--incorrect);
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--incorrect);
+  border-color: var(--incorrect);
+  color: #fff;
+  opacity: 0.88;
+}
+
 .btn-link {
   background: none;
   border: none;
@@ -1516,8 +1529,26 @@ button {
   -webkit-overflow-scrolling: touch;
 }
 
+.modal-backdrop.modal-nested {
+  z-index: 60;
+}
+
 .modal-box.settings-modal {
   min-height: 410px;
+}
+
+.modal-box.confirm-modal {
+  max-width: 440px;
+}
+
+.confirm-code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--incorrect);
 }
 
 .modal-header {
@@ -2065,6 +2096,10 @@ button {
 
   .modal-box.settings-modal {
     min-height: 62dvh;
+  }
+
+  .modal-box.confirm-modal {
+    max-width: 100%;
   }
 
   .modal-header {

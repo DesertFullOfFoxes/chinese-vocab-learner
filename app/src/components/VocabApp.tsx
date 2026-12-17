@@ -532,12 +532,6 @@ export function VocabApp() {
   )
 
   const handleResetProgress = useCallback(() => {
-    if (
-      typeof window !== 'undefined' &&
-      !window.confirm('Reset all learned progress? This clears your cloud and local SRS schedule.')
-    ) {
-      return
-    }
     setSrsMap({})
     if (userRef.current) saveLocalSrs(userRef.current.id, {})
     setStats({ ...DEFAULT_STATS })
