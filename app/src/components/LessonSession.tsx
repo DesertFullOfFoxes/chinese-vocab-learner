@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { speakChinese, stopSpeaking } from '@/lib/audio'
 import {
   getItemDisplayTerm,
   getItemPrimaryMeaning,
@@ -79,33 +80,60 @@ export function LessonSession({
     setPhase('study')
     setIdx(0)
     setTabIdx(0)
+    stopSpeaking()
   }, [batch])
+
+  useEffect(() => () => stopSpeaking(), [])
 
   const item = batch[idx]
   const tabs = useMemo(() => (item ? getTabsForItem(item) : []), [item])
   const activeTab = tabs[Math.min(tabIdx, Math.max(0, tabs.length - 1))]
 
+  const navigateTo = useCallback(
+    (nextIdx: number, nextTabIdx: number) => {
+      const targetItem = batch[nextIdx]
+      setIdx(nextIdx)
+      setTabIdx(nextTabIdx)
+      if (!targetItem) {
+        stopSpeaking()
+        return
+      }
+      const targetTabs = getTabsForItem(targetItem)
+      const targetTab = targetTabs[Math.min(nextTabIdx, Math.max(0, targetTabs.length - 1))]
+      if (targetTab?.id === 'reading' && settings.autoPlayAudio) {
+        speakChinese(getItemDisplayTerm(targetItem))
+      } else {
+        stopSpeaking()
+      }
+    },
+    [batch, settings.autoPlayAudio],
+  )
+
+  const handleExit = useCallback(() => {
+    stopSpeaking()
+    onExit()
+  }, [onExit])
+
   const stepForward = useCallback(() => {
     if (tabIdx < tabs.length - 1) {
-      setTabIdx((t) => t + 1)
+      navigateTo(idx, tabIdx + 1)
     } else if (idx < batch.length - 1) {
-      setIdx((i) => i + 1)
-      setTabIdx(0)
+      navigateTo(idx + 1, 0)
     } else {
+      stopSpeaking()
       setPhase('quiz')
     }
-  }, [tabIdx, tabs.length, idx, batch.length])
+  }, [tabIdx, tabs.length, idx, batch.length, navigateTo])
 
   const stepBack = useCallback(() => {
     if (tabIdx > 0) {
-      setTabIdx((t) => t - 1)
+      navigateTo(idx, tabIdx - 1)
     } else if (idx > 0) {
       const prevItem = batch[idx - 1]
       const prevTabs = getTabsForItem(prevItem)
-      setIdx((i) => i - 1)
-      setTabIdx(prevTabs.length - 1)
+      navigateTo(idx - 1, prevTabs.length - 1)
     }
-  }, [tabIdx, idx, batch])
+  }, [tabIdx, idx, batch, navigateTo])
 
   useEffect(() => {
     if (phase !== 'study' || batch.length === 0) return
@@ -118,12 +146,12 @@ export function LessonSession({
         e.preventDefault()
         stepBack()
       } else if (e.key === 'Escape') {
-        onExit()
+        handleExit()
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [phase, batch.length, stepForward, stepBack, onExit])
+  }, [phase, batch.length, stepForward, stepBack, handleExit])
 
   if (batch.length === 0 || !item) {
     return (
@@ -167,7 +195,7 @@ export function LessonSession({
     <div className="stage-page">
       <div className={`stage-banner ${item.kind}`}>
         <div className="stage-top">
-          <button type="button" className="stage-exit" onClick={onExit}>
+          <button type="button" className="stage-exit" onClick={handleExit}>
             ← Home
           </button>
           <span style={{ fontSize: '0.8rem' }}>
@@ -204,7 +232,7 @@ export function LessonSession({
               type="button"
               key={t.id}
               className={`tab-btn ${i === tabIdx ? 'active' : ''}`}
-              onClick={() => setTabIdx(i)}
+              onClick={() => navigateTo(idx, i)}
             >
               {t.label}
             </button>
@@ -254,10 +282,7 @@ export function LessonSession({
                 type="button"
                 key={b.key}
                 className={`batch-dot ${b.kind} ${i === idx ? 'active' : ''}`}
-                onClick={() => {
-                  setIdx(i)
-                  setTabIdx(0)
-                }}
+                onClick={() => navigateTo(i, 0)}
               >
                 {getItemDisplayTerm(b)}
               </button>
@@ -274,7 +299,10 @@ export function LessonSession({
               <button
                 type="button"
                 className="btn btn-dark btn-sm lesson-next-btn"
-                onClick={() => setPhase('quiz')}
+                onClick={() => {
+                  stopSpeaking()
+                  setPhase('quiz')
+                }}
               >
                 Start Quiz →
               </button>
