@@ -103,6 +103,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   showExamplePinyin: true,
   autoPlayAudio: true,
   theme: "system",
+  fontWeight: "regular",
 };
 
 export function loadSettings(): UserSettings {
@@ -165,10 +166,9 @@ export function recordReviewOutcome(
   if (wrongAttempts === 0) {
     nextStage = Math.min(9, prevStage + 1);
   } else {
-    // WaniKani formula: penaltyFactor = 2 for Guru+, 1 for Apprentice
+    // Treat any number of mistakes on a single card as a single failure
     const penaltyFactor = prevStage >= 5 ? 2 : 1;
-    const incorrectAdj = Math.ceil(wrongAttempts / 2);
-    nextStage = Math.max(1, prevStage - incorrectAdj * penaltyFactor);
+    nextStage = Math.max(1, prevStage - penaltyFactor);
   }
 
   const interval = SRS_STAGES[nextStage].intervalMs;
@@ -181,7 +181,7 @@ export function recordReviewOutcome(
       stage: nextStage,
       nextReviewAt,
       correctCount: existing.correctCount + (wrongAttempts === 0 ? 1 : 0),
-      incorrectCount: existing.incorrectCount + wrongAttempts,
+      incorrectCount: existing.incorrectCount + (wrongAttempts > 0 ? 1 : 0),
     },
   };
 

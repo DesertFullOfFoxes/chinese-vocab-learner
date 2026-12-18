@@ -7,11 +7,15 @@ export const metadata: Metadata = {
   description: 'Progressive HSK 3.0 Hanzi & Vocabulary trainer with day-based FSRS and Figma Cloud sync.',
   icons: {
     icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/favicon-32x32.png?v=2', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon-16x16.png?v=2', type: 'image/png', sizes: '16x16' },
+      { url: '/favicon-48x48.png?v=2', type: 'image/png', sizes: '48x48' },
+      { url: '/icon-192.png?v=2', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon.ico?v=2', type: 'image/x-icon' },
     ],
-    shortcut: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    shortcut: '/favicon.ico?v=2',
+    apple: [{ url: '/apple-touch-icon.png?v=2', sizes: '180x180', type: 'image/png' }],
+    other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg?v=2', color: '#b8292f' }],
   },
   appleWebApp: {
     capable: true,

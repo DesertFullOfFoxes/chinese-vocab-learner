@@ -52,6 +52,7 @@ export async function POST(request: Request) {
               showExamplePinyin: body.settings.showExamplePinyin,
               autoPlayAudio: body.settings.autoPlayAudio,
               theme: body.settings.theme,
+              fontWeight: body.settings.fontWeight,
             }
           : {}),
         ...(body.stats

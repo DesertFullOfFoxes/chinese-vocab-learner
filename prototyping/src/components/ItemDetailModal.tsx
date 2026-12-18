@@ -88,7 +88,7 @@ export function ItemDetailModal({
             </span>
             <div style={{ minWidth: 0 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span style={{ fontWeight: 500, fontSize: "1rem" }}>
+                <span style={{ fontWeight: "var(--fw-ui-strong)", fontSize: "1rem" }}>
                   {primaryPinyin}
                 </span>
                 <AudioButton text={getItemDisplayTerm(item)} />

@@ -88,6 +88,16 @@ export const LearnerProfiles: CollectionConfig = {
       ],
     },
     {
+      name: 'fontWeight',
+      type: 'select',
+      defaultValue: 'regular',
+      options: [
+        { label: 'Light', value: 'light' },
+        { label: 'Regular', value: 'regular' },
+        { label: 'Medium', value: 'medium' },
+      ],
+    },
+    {
       name: 'learnedCount',
       type: 'number',
       defaultValue: 0,

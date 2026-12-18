@@ -69,6 +69,8 @@ export async function GET(request: Request) {
           showExamplePinyin: profile.showExamplePinyin ?? DEFAULT_SETTINGS.showExamplePinyin,
           autoPlayAudio: profile.autoPlayAudio ?? DEFAULT_SETTINGS.autoPlayAudio,
           theme: (profile.theme as UserSettings['theme']) ?? DEFAULT_SETTINGS.theme,
+          fontWeight:
+            (profile.fontWeight as UserSettings['fontWeight']) ?? DEFAULT_SETTINGS.fontWeight,
         }
       : { ...DEFAULT_SETTINGS }
 

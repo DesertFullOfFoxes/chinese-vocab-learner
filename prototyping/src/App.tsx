@@ -71,6 +71,10 @@ export function App() {
   }, [settings.theme]);
 
   useEffect(() => {
+    document.documentElement.dataset.fontWeight = settings.fontWeight || "regular";
+  }, [settings.fontWeight]);
+
+  useEffect(() => {
     loadCurriculum()
       .then(setCurriculum)
       .catch((err) => setLoadError(err instanceof Error ? err.message : String(err)));

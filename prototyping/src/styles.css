@@ -32,6 +32,26 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Dynamic font weights (default: Regular) */
+  --fw-cjk-display: 400;
+  --fw-cjk-chip: 400;
+  --fw-ui-medium: 500;
+  --fw-ui-strong: 600;
+}
+
+[data-font-weight="light"] {
+  --fw-cjk-display: 300;
+  --fw-cjk-chip: 400;
+  --fw-ui-medium: 400;
+  --fw-ui-strong: 500;
+}
+
+[data-font-weight="medium"] {
+  --fw-cjk-display: 500;
+  --fw-cjk-chip: 500;
+  --fw-ui-medium: 600;
+  --fw-ui-strong: 700;
 }
 
 [data-theme="dark"] {
@@ -90,7 +110,7 @@ h3,
 h4,
 strong,
 b {
-  font-weight: 500;
+  font-weight: var(--fw-ui-strong);
 }
 
 button,
@@ -143,7 +163,7 @@ button {
   background: none;
   border: none;
   padding: 0;
-  font-weight: 500;
+  font-weight: var(--fw-ui-medium);
   font-size: 0.92rem;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -170,7 +190,7 @@ button {
 }
 
 .nav-link.active {
-  font-weight: 500;
+  font-weight: var(--fw-ui-medium);
 }
 
 .main-container {
@@ -193,7 +213,7 @@ button {
   background: var(--surface);
   color: var(--text);
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: var(--fw-ui-medium);
   white-space: nowrap;
   flex-shrink: 0;
   transition: background 0.12s ease, opacity 0.12s ease;
@@ -314,13 +334,13 @@ button {
 
 .hero-label {
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: var(--fw-ui-medium);
   color: var(--text-muted);
 }
 
 .hero-count {
   font-size: 2.4rem;
-  font-weight: 500;
+  font-weight: var(--fw-ui-strong);
   line-height: 1;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
@@ -336,7 +356,7 @@ button {
   gap: 6px;
   font-family: var(--font-cjk);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: var(--fw-cjk-chip);
   min-height: 30px;
 }
 
@@ -702,7 +722,7 @@ button {
 
 .stage-kicker {
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: var(--fw-ui-strong);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.82;
@@ -711,7 +731,7 @@ button {
 
 .stage-term {
   font-family: var(--font-cjk);
-  font-weight: 300;
+  font-weight: var(--fw-cjk-display);
   line-height: 1.1;
 }
 
@@ -802,7 +822,7 @@ button {
   padding: 13px 20px;
   text-align: center;
   font-size: 0.92rem;
-  font-weight: 500;
+  font-weight: var(--fw-ui-medium);
   letter-spacing: 0.01em;
   border-bottom: 1px solid var(--border);
 }
@@ -858,14 +878,14 @@ button {
   background: var(--correct);
   border-color: var(--correct);
   color: #fff;
-  font-weight: 500;
+  font-weight: var(--fw-ui-medium);
 }
 
 .answer-input.incorrect {
   background: var(--incorrect);
   border-color: var(--incorrect);
   color: #fff;
-  font-weight: 500;
+  font-weight: var(--fw-ui-medium);
 }
 
 .answer-go {
@@ -1142,7 +1162,7 @@ button {
 
 .info-heading {
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: var(--fw-ui-strong);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-faint);
@@ -1489,7 +1509,7 @@ button {
   border-radius: 5px;
   font-family: var(--font-cjk);
   font-size: 1.05rem;
-  font-weight: 400;
+  font-weight: var(--fw-cjk-chip);
   color: #fff;
   line-height: 1.35;
   white-space: nowrap;
@@ -1619,7 +1639,7 @@ button {
 
 .setting-title {
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: var(--fw-ui-medium);
 }
 
 .setting-desc {

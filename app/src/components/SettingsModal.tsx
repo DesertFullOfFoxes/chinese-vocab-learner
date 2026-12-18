@@ -139,12 +139,7 @@ export function SettingsModal({
           {activeTab === 'study' && (
             <div>
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Target retention (FSRS)</div>
-                  <div className="setting-desc">
-                    Higher retention schedules reviews closer together
-                  </div>
-                </div>
+                <div className="setting-title">Target retention (FSRS)</div>
                 <select
                   className="input-field"
                   value={settings.desiredRetention}
@@ -164,10 +159,7 @@ export function SettingsModal({
               </div>
 
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Lesson batch size</div>
-                  <div className="setting-desc">Items per lesson before quiz</div>
-                </div>
+                <div className="setting-title">Lesson batch size</div>
                 <select
                   className="input-field"
                   value={settings.lessonBatchSize}
@@ -187,10 +179,7 @@ export function SettingsModal({
               </div>
 
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Live Pinyin conversion</div>
-                  <div className="setting-desc">Convert ni3 → nǐ as you type</div>
-                </div>
+                <div className="setting-title">Live Pinyin conversion</div>
                 <input
                   type="checkbox"
                   checked={settings.livePinyinConvert}
@@ -204,10 +193,7 @@ export function SettingsModal({
               </div>
 
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Auto-play pronunciation</div>
-                  <div className="setting-desc">Play audio after a correct reading review</div>
-                </div>
+                <div className="setting-title">Auto-play pronunciation</div>
                 <input
                   type="checkbox"
                   checked={settings.autoPlayAudio}
@@ -225,10 +211,7 @@ export function SettingsModal({
           {activeTab === 'display' && (
             <div>
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Theme</div>
-                  <div className="setting-desc">Match OS appearance or choose light/dark</div>
-                </div>
+                <div className="setting-title">Theme</div>
                 <select
                   className="input-field"
                   value={settings.theme}
@@ -246,10 +229,25 @@ export function SettingsModal({
               </div>
 
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Show Traditional variants</div>
-                  <div className="setting-desc">Display Traditional alongside Simplified</div>
-                </div>
+                <div className="setting-title">Font weight</div>
+                <select
+                  className="input-field"
+                  value={settings.fontWeight ?? 'regular'}
+                  onChange={(e) =>
+                    onUpdateSettings({
+                      ...settings,
+                      fontWeight: e.target.value as UserSettings['fontWeight'],
+                    })
+                  }
+                >
+                  <option value="light">Light</option>
+                  <option value="regular">Regular</option>
+                  <option value="medium">Medium</option>
+                </select>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-title">Show Traditional variants</div>
                 <input
                   type="checkbox"
                   checked={settings.showTraditional}
@@ -263,10 +261,7 @@ export function SettingsModal({
               </div>
 
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Show Pinyin on examples</div>
-                  <div className="setting-desc">Display Pinyin under example sentences</div>
-                </div>
+                <div className="setting-title">Show Pinyin on examples</div>
                 <input
                   type="checkbox"
                   checked={settings.showExamplePinyin}
@@ -345,9 +340,6 @@ export function SettingsModal({
               <div className="setting-row">
                 <div>
                   <div className="setting-title">Backup &amp; restore</div>
-                  <div className="setting-desc">
-                    Export or import progress &amp; custom definitions (JSON)
-                  </div>
                   {transferMsg && (
                     <div
                       className="setting-desc"
@@ -414,24 +406,14 @@ export function SettingsModal({
           {activeTab === 'feedback' && (
             <div>
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Send feedback</div>
-                  <div className="setting-desc">
-                    Report a wrong definition, bug, or feature idea
-                  </div>
-                </div>
+                <div className="setting-title">Send feedback</div>
                 <button type="button" className="btn btn-sm btn-dark" onClick={onOpenFeedback}>
                   Send Feedback
                 </button>
               </div>
 
               <div className="setting-row">
-                <div>
-                  <div className="setting-title">Manage submissions</div>
-                  <div className="setting-desc">
-                    View submitted feedback and mark items completed in Admin
-                  </div>
-                </div>
+                <div className="setting-title">Manage submissions</div>
                 <a
                   href="/admin/collections/feedback"
                   className="btn btn-sm"

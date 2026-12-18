@@ -210,6 +210,9 @@ export function parseBackupJson(rawText: string): ParsedBackupImport {
       ...(s.theme === 'system' || s.theme === 'light' || s.theme === 'dark'
         ? { theme: s.theme }
         : {}),
+      ...(s.fontWeight === 'light' || s.fontWeight === 'regular' || s.fontWeight === 'medium'
+        ? { fontWeight: s.fontWeight }
+        : {}),
     }
   }
 

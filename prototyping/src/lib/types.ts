@@ -163,6 +163,7 @@ export interface UserSettings {
   showExamplePinyin: boolean;
   autoPlayAudio: boolean;
   theme: "system" | "light" | "dark";
+  fontWeight: "light" | "regular" | "medium";
 }
 
 export type QuestionKind = "meaning" | "reading";

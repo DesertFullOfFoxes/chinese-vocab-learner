@@ -94,7 +94,9 @@ export function ItemDetailModal({
             <span className={`modal-term-tile ${item.kind}`}>{getItemDisplayTerm(item)}</span>
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ fontWeight: 500, fontSize: '1rem' }}>{primaryPinyin}</span>
+                <span style={{ fontWeight: 'var(--fw-ui-strong)', fontSize: '1rem' }}>
+                  {primaryPinyin}
+                </span>
                 <AudioButton text={getItemDisplayTerm(item)} />
               </div>
               <div className="info-sub-text" style={{ fontSize: '0.78rem' }}>

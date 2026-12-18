@@ -127,6 +127,10 @@ export function VocabApp() {
     }
   }, [settings.theme])
 
+  useEffect(() => {
+    document.documentElement.dataset.fontWeight = settings.fontWeight || 'regular'
+  }, [settings.fontWeight])
+
   // Refresh local study day rollover periodically
   useEffect(() => {
     const id = window.setInterval(() => setDayTick(getStudyDayKey()), 60_000)

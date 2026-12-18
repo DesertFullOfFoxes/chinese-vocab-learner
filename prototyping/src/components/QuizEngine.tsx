@@ -107,8 +107,6 @@ export function QuizEngine({
   const [revealAllInfo, setRevealAllInfo] = useState(false);
 
   const [completed, setCompleted] = useState<CompletedSessionItem[]>([]);
-  const [answeredCorrect, setAnsweredCorrect] = useState(0);
-  const [answeredTotal, setAnsweredTotal] = useState(0);
   const [srsBanner, setSrsBanner] = useState<{ label: string; dir: "up" | "down" } | null>(
     null
   );
@@ -142,8 +140,6 @@ export function QuizEngine({
     setCurrent(shuffledQs[0] ?? null);
     setPool(shuffledQs.slice(1));
     setCompleted([]);
-    setAnsweredCorrect(0);
-    setAnsweredTotal(0);
     setAnswer("");
     setGrade(null);
     setShowInfo(false);
@@ -202,8 +198,6 @@ export function QuizEngine({
     const nextProgress = new Map(progressMap);
     const entry = nextProgress.get(current.item.key);
 
-    setAnsweredTotal((n) => n + 1);
-
     if (grade.status === "incorrect") {
       if (entry) {
         nextProgress.set(current.item.key, {
@@ -214,7 +208,6 @@ export function QuizEngine({
       const insertAt = Math.min(nextPool.length, 2 + Math.floor(Math.random() * 4));
       nextPool.splice(insertAt, 0, current);
     } else {
-      setAnsweredCorrect((n) => n + 1);
       if (entry) {
         const updated: ItemSessionProgress = {
           ...entry,
@@ -604,10 +597,10 @@ export function QuizEngine({
   };
 
   if (!current) {
-    const accuracy =
-      answeredTotal > 0 ? Math.round((answeredCorrect / answeredTotal) * 100) : 100;
     const passed = completed.filter((c) => c.wrongCount === 0);
     const missed = completed.filter((c) => c.wrongCount > 0);
+    const accuracy =
+      completed.length > 0 ? Math.round((passed.length / completed.length) * 100) : 100;
 
     return (
       <div className="stage-page">
@@ -626,17 +619,17 @@ export function QuizEngine({
 
           <div className="summary-nums">
             <div>
-              <div style={{ fontSize: "1.5rem", fontWeight: 500 }}>{accuracy}%</div>
+              <div style={{ fontSize: "1.5rem", fontWeight: "var(--fw-ui-strong)" }}>{accuracy}%</div>
               <div className="info-sub-text">Accuracy</div>
             </div>
             <div>
-              <div style={{ fontSize: "1.5rem", fontWeight: 500, color: "var(--correct)" }}>
+              <div style={{ fontSize: "1.5rem", fontWeight: "var(--fw-ui-strong)", color: "var(--correct)" }}>
                 {passed.length}
               </div>
               <div className="info-sub-text">Passed</div>
             </div>
             <div>
-              <div style={{ fontSize: "1.5rem", fontWeight: 500, color: missed.length ? "var(--incorrect)" : "var(--text-faint)" }}>
+              <div style={{ fontSize: "1.5rem", fontWeight: "var(--fw-ui-strong)", color: missed.length ? "var(--incorrect)" : "var(--text-faint)" }}>
                 {missed.length}
               </div>
               <div className="info-sub-text">Missed</div>

@@ -52,6 +52,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   showExamplePinyin: true,
   autoPlayAudio: true,
   theme: 'system',
+  fontWeight: 'regular',
 }
 
 export const DEFAULT_STATS: LearnerStats = {
