@@ -229,6 +229,24 @@ export function SettingsModal({
               </div>
 
               <div className="setting-row">
+                <div className="setting-title">Chinese font</div>
+                <select
+                  className="input-field"
+                  value={settings.fontFamily ?? 'sans'}
+                  onChange={(e) =>
+                    onUpdateSettings({
+                      ...settings,
+                      fontFamily: e.target.value as UserSettings['fontFamily'],
+                    })
+                  }
+                >
+                  <option value="sans">Sans</option>
+                  <option value="serif">Serif</option>
+                  <option value="kai">Kai</option>
+                </select>
+              </div>
+
+              <div className="setting-row">
                 <div className="setting-title">Font weight</div>
                 <select
                   className="input-field"
@@ -242,7 +260,7 @@ export function SettingsModal({
                 >
                   <option value="light">Light</option>
                   <option value="regular">Regular</option>
-                  <option value="medium">Medium</option>
+                  <option value="bold">Bold</option>
                 </select>
               </div>
 

@@ -272,7 +272,8 @@ export interface LearnerProfile {
   showExamplePinyin?: boolean | null;
   autoPlayAudio?: boolean | null;
   theme?: ('system' | 'light' | 'dark') | null;
-  fontWeight?: ('light' | 'regular' | 'medium') | null;
+  fontFamily?: ('sans' | 'serif' | 'kai') | null;
+  fontWeight?: ('light' | 'regular' | 'bold') | null;
   learnedCount?: number | null;
   totalReviews?: number | null;
   streakDays?: number | null;
@@ -657,6 +658,7 @@ export interface LearnerProfilesSelect<T extends boolean = true> {
   showExamplePinyin?: T;
   autoPlayAudio?: T;
   theme?: T;
+  fontFamily?: T;
   fontWeight?: T;
   learnedCount?: T;
   totalReviews?: T;

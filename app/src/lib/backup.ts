@@ -4,6 +4,8 @@ import {
   DEFAULT_SETTINGS,
   DEFAULT_STATS,
   getStudyDayKey,
+  normalizeFontFamily,
+  normalizeFontWeight,
 } from './fsrs'
 import type {
   AnkiProgressData,
@@ -210,8 +212,14 @@ export function parseBackupJson(rawText: string): ParsedBackupImport {
       ...(s.theme === 'system' || s.theme === 'light' || s.theme === 'dark'
         ? { theme: s.theme }
         : {}),
-      ...(s.fontWeight === 'light' || s.fontWeight === 'regular' || s.fontWeight === 'medium'
-        ? { fontWeight: s.fontWeight }
+      ...(s.fontWeight === 'light' ||
+      s.fontWeight === 'regular' ||
+      s.fontWeight === 'bold' ||
+      s.fontWeight === 'medium'
+        ? { fontWeight: normalizeFontWeight(s.fontWeight) }
+        : {}),
+      ...(s.fontFamily === 'sans' || s.fontFamily === 'serif' || s.fontFamily === 'kai'
+        ? { fontFamily: normalizeFontFamily(s.fontFamily) }
         : {}),
     }
   }

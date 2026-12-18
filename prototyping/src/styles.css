@@ -40,6 +40,14 @@
   --fw-ui-strong: 600;
 }
 
+[data-font-family="serif"] {
+  --font-cjk: "Songti SC", "Noto Serif SC", "STSong", "SimSun", serif;
+}
+
+[data-font-family="kai"] {
+  --font-cjk: "Kaiti SC", "STKaiti", "KaiTi", "LXGW WenKai Screen", "BiauKai", serif;
+}
+
 [data-font-weight="light"] {
   --fw-cjk-display: 300;
   --fw-cjk-chip: 400;
@@ -47,9 +55,10 @@
   --fw-ui-strong: 500;
 }
 
+[data-font-weight="bold"],
 [data-font-weight="medium"] {
-  --fw-cjk-display: 500;
-  --fw-cjk-chip: 500;
+  --fw-cjk-display: 600;
+  --fw-cjk-chip: 600;
   --fw-ui-medium: 600;
   --fw-ui-strong: 700;
 }
@@ -167,6 +176,11 @@ button {
   font-size: 0.92rem;
   letter-spacing: -0.01em;
   color: var(--text);
+  transition: opacity 0.14s ease;
+}
+
+.brand:hover {
+  opacity: 0.72;
 }
 
 .nav-links {

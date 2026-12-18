@@ -22,6 +22,8 @@ import {
   graduateLessonItem,
   isItemDueToday,
   loadAnkiProgress,
+  normalizeFontFamily,
+  normalizeFontWeight,
   recordReviewOutcome,
   saveLocalNotes,
   saveLocalSettings,
@@ -102,6 +104,7 @@ export function VocabApp() {
   const [activeLessonBatch, setActiveLessonBatch] = useState<StudyItem[]>([])
   const [activeReviewBatch, setActiveReviewBatch] = useState<StudyItem[]>([])
   const [dayTick, setDayTick] = useState(() => getStudyDayKey())
+  const [isRefreshing, setIsRefreshing] = useState(false)
 
   const srsMapRef = useRef(srsMap)
   srsMapRef.current = srsMap
@@ -111,6 +114,8 @@ export function VocabApp() {
   statsRef.current = stats
   const userRef = useRef(user)
   userRef.current = user
+  const pendingSyncRef = useRef<Promise<void>>(Promise.resolve())
+  const refreshingRef = useRef(false)
 
   // Apply system / light / dark theme
   useEffect(() => {
@@ -128,8 +133,35 @@ export function VocabApp() {
   }, [settings.theme])
 
   useEffect(() => {
-    document.documentElement.dataset.fontWeight = settings.fontWeight || 'regular'
+    document.documentElement.dataset.fontWeight = normalizeFontWeight(settings.fontWeight)
   }, [settings.fontWeight])
+
+  useEffect(() => {
+    const family = normalizeFontFamily(settings.fontFamily)
+    document.documentElement.dataset.fontFamily = family
+
+    // Lazily load CJK webfont fallback stylesheets only when Serif or Kai is selected
+    const loadStylesheet = (id: string, href: string) => {
+      if (document.getElementById(id)) return
+      const link = document.createElement('link')
+      link.id = id
+      link.rel = 'stylesheet'
+      link.href = href
+      document.head.appendChild(link)
+    }
+
+    if (family === 'serif') {
+      loadStylesheet(
+        'cjk-font-serif',
+        'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap',
+      )
+    } else if (family === 'kai') {
+      loadStylesheet(
+        'cjk-font-kai',
+        'https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css',
+      )
+    }
+  }, [settings.fontFamily])
 
   // Refresh local study day rollover periodically
   useEffect(() => {
@@ -139,27 +171,95 @@ export function VocabApp() {
 
   // Helper to push touched buckets + settings/stats to Payload (Figma Cloud) when signed in
   const syncToCloud = useCallback(
-    async (payload: {
+    (payload: {
       settings?: UserSettings
       stats?: LearnerStats
       learnedCount?: number
       buckets?: Partial<Record<HskBucket, Record<string, FsrsRecord>>>
     }) => {
-      if (!user) return
+      if (!user) return Promise.resolve()
       setSyncStatus('syncing')
-      try {
-        const res = await fetch('/study-api/sync', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+      const req = fetch('/study-api/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+        .then((res) => {
+          setSyncStatus(res.ok ? 'saved' : 'error')
         })
-        setSyncStatus(res.ok ? 'saved' : 'error')
-      } catch {
-        setSyncStatus('error')
-      }
+        .catch(() => {
+          setSyncStatus('error')
+        })
+      pendingSyncRef.current = pendingSyncRef.current.then(() => req, () => req)
+      return req
     },
     [user],
   )
+
+  const refreshCloudState = useCallback(async () => {
+    setDayTick(getStudyDayKey())
+    if (!userRef.current || refreshingRef.current) return
+    refreshingRef.current = true
+    setIsRefreshing(true)
+    setSyncStatus('syncing')
+
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000)
+
+    try {
+      // Wait for any in-flight write so we never read stale pre-write state
+      await pendingSyncRef.current.catch(() => undefined)
+
+      const res = await fetch('/study-api/state', {
+        signal: controller.signal,
+        cache: 'no-store',
+      })
+      if (!res.ok) {
+        setSyncStatus('error')
+        return
+      }
+      const cloud = await res.json()
+      if (!cloud?.authenticated || !cloud.user) {
+        setUser(null)
+        setSrsMap({})
+        setNotesMap({})
+        setStats({ ...DEFAULT_STATS })
+        setSettings({ ...DEFAULT_SETTINGS })
+        setAuthStatus('unauthenticated')
+        return
+      }
+
+      const authedUser = cloud.user as CloudUserInfo
+      const userId = authedUser.id
+      const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
+      const cloudSettings = (cloud.settings ?? { ...DEFAULT_SETTINGS }) as UserSettings
+      const cloudStats = (cloud.stats ?? { ...DEFAULT_STATS }) as LearnerStats
+      const cloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
+
+      setUser(authedUser)
+      setSrsMap(cloudSrs)
+      setSettings(cloudSettings)
+      setStats(cloudStats)
+      setNotesMap(cloudNotes)
+      saveLocalSrs(userId, cloudSrs)
+      saveLocalSettings(userId, cloudSettings)
+      saveLocalStats(userId, cloudStats)
+      saveLocalNotes(userId, cloudNotes)
+      setDayTick(getStudyDayKey())
+      setSyncStatus('saved')
+    } catch {
+      setSyncStatus('error')
+    } finally {
+      window.clearTimeout(timeoutId)
+      refreshingRef.current = false
+      setIsRefreshing(false)
+    }
+  }, [])
+
+  const handleBrandClick = useCallback(() => {
+    setView('dashboard')
+    void refreshCloudState()
+  }, [refreshCloudState])
 
   // Initial auth check: require Figma login before loading curriculum or accessing any study views
   useEffect(() => {
@@ -435,7 +535,7 @@ export function VocabApp() {
 
       if (user) {
         setSyncStatus('syncing')
-        fetch('/study-api/note', {
+        const req = fetch('/study-api/note', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -447,6 +547,7 @@ export function VocabApp() {
         })
           .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
           .catch(() => setSyncStatus('error'))
+        pendingSyncRef.current = pendingSyncRef.current.then(() => req, () => req)
       }
     },
     [user],
@@ -568,9 +669,10 @@ export function VocabApp() {
     setView('dashboard')
     if (user) {
       setSyncStatus('syncing')
-      fetch('/study-api/reset', { method: 'POST' })
+      const req = fetch('/study-api/reset', { method: 'POST' })
         .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
         .catch(() => setSyncStatus('error'))
+      pendingSyncRef.current = pendingSyncRef.current.then(() => req, () => req)
     }
   }, [user])
 
@@ -607,7 +709,13 @@ export function VocabApp() {
       {!inSession && (
         <header className="topbar">
           <div className="topbar-inner">
-            <button type="button" className="brand" onClick={() => setView('dashboard')}>
+            <button
+              type="button"
+              className={`brand ${isRefreshing ? 'refreshing' : ''}`}
+              aria-busy={isRefreshing}
+              title="Dashboard — click to refresh reviews"
+              onClick={handleBrandClick}
+            >
               Chinese Vocab
             </button>
             <nav className="nav-links">
@@ -682,6 +790,8 @@ export function VocabApp() {
           <Dashboard
             curriculum={curriculum}
             srsMap={srsMap}
+            dayTick={dayTick}
+            isRefreshing={isRefreshing}
             batchSize={settings.lessonBatchSize}
             nextLessonBatch={nextLessonBatch}
             dueReviews={dueReviews}

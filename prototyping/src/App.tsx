@@ -19,6 +19,8 @@ import {
   loadSettings,
   loadSrsMap,
   makeAllLearnedDueNow,
+  normalizeFontFamily,
+  normalizeFontWeight,
   recordReviewOutcome,
   saveSettings,
   saveSrsMap,
@@ -71,8 +73,34 @@ export function App() {
   }, [settings.theme]);
 
   useEffect(() => {
-    document.documentElement.dataset.fontWeight = settings.fontWeight || "regular";
+    document.documentElement.dataset.fontWeight = normalizeFontWeight(settings.fontWeight);
   }, [settings.fontWeight]);
+
+  useEffect(() => {
+    const family = normalizeFontFamily(settings.fontFamily);
+    document.documentElement.dataset.fontFamily = family;
+
+    const loadStylesheet = (id: string, href: string) => {
+      if (document.getElementById(id)) return;
+      const link = document.createElement("link");
+      link.id = id;
+      link.rel = "stylesheet";
+      link.href = href;
+      document.head.appendChild(link);
+    };
+
+    if (family === "serif") {
+      loadStylesheet(
+        "cjk-font-serif",
+        "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
+      );
+    } else if (family === "kai") {
+      loadStylesheet(
+        "cjk-font-kai",
+        "https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/style.css"
+      );
+    }
+  }, [settings.fontFamily]);
 
   useEffect(() => {
     loadCurriculum()
@@ -313,7 +341,16 @@ export function App() {
       {!inSession && (
         <header className="topbar">
           <div className="topbar-inner">
-            <button type="button" className="brand" onClick={() => setView("dashboard")}>
+            <button
+              type="button"
+              className="brand"
+              title="Dashboard — click to refresh reviews"
+              onClick={() => {
+                setSrsMap(loadSrsMap());
+                setNowTick(Date.now());
+                setView("dashboard");
+              }}
+            >
               Chinese Vocab
             </button>
             <nav className="nav-links">

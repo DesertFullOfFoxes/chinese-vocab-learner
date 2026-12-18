@@ -88,13 +88,23 @@ export const LearnerProfiles: CollectionConfig = {
       ],
     },
     {
+      name: 'fontFamily',
+      type: 'select',
+      defaultValue: 'sans',
+      options: [
+        { label: 'Sans', value: 'sans' },
+        { label: 'Serif', value: 'serif' },
+        { label: 'Kai', value: 'kai' },
+      ],
+    },
+    {
       name: 'fontWeight',
       type: 'select',
       defaultValue: 'regular',
       options: [
         { label: 'Light', value: 'light' },
         { label: 'Regular', value: 'regular' },
-        { label: 'Medium', value: 'medium' },
+        { label: 'Bold', value: 'bold' },
       ],
     },
     {

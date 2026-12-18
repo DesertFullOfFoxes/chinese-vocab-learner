@@ -1,5 +1,6 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
+import { normalizeFontFamily, normalizeFontWeight } from '@/lib/fsrs'
 import type { FsrsRecord, HskBucket, LearnerStats, UserSettings } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -52,7 +53,8 @@ export async function POST(request: Request) {
               showExamplePinyin: body.settings.showExamplePinyin,
               autoPlayAudio: body.settings.autoPlayAudio,
               theme: body.settings.theme,
-              fontWeight: body.settings.fontWeight,
+              fontWeight: normalizeFontWeight(body.settings.fontWeight),
+              fontFamily: normalizeFontFamily(body.settings.fontFamily),
             }
           : {}),
         ...(body.stats

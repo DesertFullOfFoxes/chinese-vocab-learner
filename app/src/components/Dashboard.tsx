@@ -8,6 +8,8 @@ import type { FsrsRecord, StudyItem } from '@/lib/types'
 interface DashboardProps {
   curriculum: CurriculumData
   srsMap: Record<string, FsrsRecord>
+  dayTick: string
+  isRefreshing?: boolean
   batchSize: number
   nextLessonBatch: StudyItem[]
   dueReviews: StudyItem[]
@@ -23,6 +25,8 @@ const BATCH_OPTIONS = [3, 5, 10, 15, 20] as const
 export function Dashboard({
   curriculum,
   srsMap,
+  dayTick,
+  isRefreshing = false,
   batchSize,
   nextLessonBatch,
   dueReviews,
@@ -33,7 +37,7 @@ export function Dashboard({
   onBrowseLevel,
 }: DashboardProps) {
   const stats = useMemo(() => {
-    const today = getStudyDayKey()
+    const today = dayTick || getStudyDayKey()
     let learnedTotal = 0
     let activeTotal = 0
     let burnedTotal = 0
@@ -80,7 +84,7 @@ export function Dashboard({
       maxForecastCount,
       totalUpcoming7d,
     }
-  }, [curriculum.queue, srsMap])
+  }, [curriculum.queue, srsMap, dayTick])
 
   const previewSlice = nextLessonBatch.slice(0, 8)
   const extraPreview = nextLessonBatch.length - previewSlice.length
@@ -148,7 +152,9 @@ export function Dashboard({
         <div className="hero-card">
           <div className="hero-top">
             <span className="hero-label">Reviews</span>
-            <span className={`hero-count ${dueReviews.length === 0 ? 'zero' : ''}`}>
+            <span
+              className={`hero-count ${dueReviews.length === 0 ? 'zero' : ''} ${isRefreshing ? 'refreshing' : ''}`}
+            >
               {dueReviews.length}
             </span>
           </div>

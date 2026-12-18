@@ -1,6 +1,11 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
-import { DEFAULT_SETTINGS, DEFAULT_STATS } from '@/lib/fsrs'
+import {
+  DEFAULT_SETTINGS,
+  DEFAULT_STATS,
+  normalizeFontFamily,
+  normalizeFontWeight,
+} from '@/lib/fsrs'
 import type { CloudUserInfo, FsrsRecord, LearnerStats, StudyNoteRecord, UserSettings } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -11,14 +16,17 @@ export async function GET(request: Request) {
     const { user } = await payload.auth({ headers: request.headers })
 
     if (!user) {
-      return Response.json({
-        authenticated: false,
-        user: null,
-        settings: DEFAULT_SETTINGS,
-        stats: DEFAULT_STATS,
-        srsMap: {},
-        notes: {},
-      })
+      return Response.json(
+        {
+          authenticated: false,
+          user: null,
+          settings: DEFAULT_SETTINGS,
+          stats: DEFAULT_STATS,
+          srsMap: {},
+          notes: {},
+        },
+        { headers: { 'Cache-Control': 'no-store' } },
+      )
     }
 
     const userInfo: CloudUserInfo = {
@@ -69,8 +77,8 @@ export async function GET(request: Request) {
           showExamplePinyin: profile.showExamplePinyin ?? DEFAULT_SETTINGS.showExamplePinyin,
           autoPlayAudio: profile.autoPlayAudio ?? DEFAULT_SETTINGS.autoPlayAudio,
           theme: (profile.theme as UserSettings['theme']) ?? DEFAULT_SETTINGS.theme,
-          fontWeight:
-            (profile.fontWeight as UserSettings['fontWeight']) ?? DEFAULT_SETTINGS.fontWeight,
+          fontWeight: normalizeFontWeight(profile.fontWeight),
+          fontFamily: normalizeFontFamily(profile.fontFamily),
         }
       : { ...DEFAULT_SETTINGS }
 
@@ -107,15 +115,18 @@ export async function GET(request: Request) {
       }
     }
 
-    return Response.json({
-      authenticated: true,
-      user: userInfo,
-      hasCloudProfile: Boolean(profile),
-      settings,
-      stats,
-      srsMap,
-      notes,
-    })
+    return Response.json(
+      {
+        authenticated: true,
+        user: userInfo,
+        hasCloudProfile: Boolean(profile),
+        settings,
+        stats,
+        srsMap,
+        notes,
+      },
+      { headers: { 'Cache-Control': 'no-store' } },
+    )
   } catch (err) {
     console.error('[study-api/state] Error:', err)
     return Response.json(

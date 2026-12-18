@@ -191,7 +191,8 @@ export interface UserSettings {
   showExamplePinyin: boolean;
   autoPlayAudio: boolean;
   theme: 'system' | 'light' | 'dark';
-  fontWeight: 'light' | 'regular' | 'medium';
+  fontWeight: 'light' | 'regular' | 'bold';
+  fontFamily: 'sans' | 'serif' | 'kai';
 }
 
 export interface LearnerStats {

@@ -53,6 +53,18 @@ export const DEFAULT_SETTINGS: UserSettings = {
   autoPlayAudio: true,
   theme: 'system',
   fontWeight: 'regular',
+  fontFamily: 'sans',
+}
+
+export function normalizeFontWeight(val: unknown): UserSettings['fontWeight'] {
+  if (val === 'light') return 'light'
+  if (val === 'bold' || val === 'medium') return 'bold'
+  return 'regular'
+}
+
+export function normalizeFontFamily(val: unknown): UserSettings['fontFamily'] {
+  if (val === 'serif' || val === 'kai') return val
+  return 'sans'
 }
 
 export const DEFAULT_STATS: LearnerStats = {
@@ -514,7 +526,14 @@ export function loadLocalSettings(userId: string): UserSettings {
   if (typeof window === 'undefined' || !userId) return { ...DEFAULT_SETTINGS }
   try {
     const raw = localStorage.getItem(`${LOCAL_SETTINGS_PREFIX}${userId}`)
-    return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS }
+    if (!raw) return { ...DEFAULT_SETTINGS }
+    const parsed = JSON.parse(raw) as Partial<UserSettings>
+    return {
+      ...DEFAULT_SETTINGS,
+      ...parsed,
+      fontWeight: normalizeFontWeight(parsed.fontWeight),
+      fontFamily: normalizeFontFamily(parsed.fontFamily),
+    }
   } catch {
     return { ...DEFAULT_SETTINGS }
   }

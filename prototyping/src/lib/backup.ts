@@ -1,4 +1,9 @@
-import { buildSrsMapFromAnki, DEFAULT_SETTINGS } from "./srs";
+import {
+  buildSrsMapFromAnki,
+  DEFAULT_SETTINGS,
+  normalizeFontFamily,
+  normalizeFontWeight,
+} from "./srs";
 import type { AnkiProgressData, SrsRecord, UserSettings } from "./types";
 import { parseDefinitionInput, type UserDefinitionsMap } from "./userDefinitions";
 
@@ -175,6 +180,15 @@ export function parsePrototypeBackupJson(rawText: string): ParsedPrototypeImport
       ...(typeof s.showExamplePinyin === "boolean" ? { showExamplePinyin: s.showExamplePinyin } : {}),
       ...(typeof s.autoPlayAudio === "boolean" ? { autoPlayAudio: s.autoPlayAudio } : {}),
       ...(s.theme === "system" || s.theme === "light" || s.theme === "dark" ? { theme: s.theme } : {}),
+      ...(s.fontWeight === "light" ||
+      s.fontWeight === "regular" ||
+      s.fontWeight === "bold" ||
+      s.fontWeight === "medium"
+        ? { fontWeight: normalizeFontWeight(s.fontWeight) }
+        : {}),
+      ...(s.fontFamily === "sans" || s.fontFamily === "serif" || s.fontFamily === "kai"
+        ? { fontFamily: normalizeFontFamily(s.fontFamily) }
+        : {}),
     };
   }
 
