@@ -16,12 +16,15 @@ import {
 import {
   buildFsrsMapFromAnki,
   bumpDailyStreak,
+  clearPendingSync,
   DEFAULT_SETTINGS,
   DEFAULT_STATS,
   getStudyDayKey,
   graduateLessonItem,
   isItemDueToday,
   loadAnkiProgress,
+  loadPendingSync,
+  mergeBucketRecords,
   normalizeFontFamily,
   normalizeFontWeight,
   recordReviewOutcome,
@@ -29,8 +32,10 @@ import {
   saveLocalSettings,
   saveLocalSrs,
   saveLocalStats,
+  savePendingSync,
   toggleRetireItem,
   unburnItem,
+  type PendingSyncQueue,
 } from '@/lib/fsrs'
 import type {
   AnkiProgressData,
@@ -75,6 +80,25 @@ function groupRecordsByBucket(
   return result
 }
 
+function hasPendingItems(q: PendingSyncQueue): boolean {
+  return Object.keys(q.records).length > 0 || Boolean(q.settings) || Boolean(q.stats)
+}
+
+function groupDeltaRecordsByBucket(
+  records: Record<string, FsrsRecord>,
+  curriculum: CurriculumData,
+): Partial<Record<HskBucket, Record<string, FsrsRecord>>> {
+  const result: Partial<Record<HskBucket, Record<string, FsrsRecord>>> = {}
+  for (const [key, rec] of Object.entries(records)) {
+    const item = curriculum.itemsByKey.get(key)
+    if (!item) continue
+    const b = getBucketForItem(item)
+    if (!result[b]) result[b] = {}
+    result[b]![key] = rec
+  }
+  return result
+}
+
 export function VocabApp() {
   const [curriculum, setCurriculum] = useState<CurriculumData | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -86,6 +110,9 @@ export function VocabApp() {
   const [user, setUser] = useState<CloudUserInfo | null>(null)
   const [avatarFailed, setAvatarFailed] = useState(false)
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'saved' | 'error'>('idle')
+  const [syncErrorMessage, setSyncErrorMessage] = useState<string | null>(null)
+  const [sessionExpired, setSessionExpired] = useState(false)
+  const [pendingCount, setPendingCount] = useState(0)
 
   const [srsMap, setSrsMap] = useState<Record<string, FsrsRecord>>({})
   const [notesMap, setNotesMap] = useState<Record<string, StudyNoteRecord>>({})
@@ -114,7 +141,16 @@ export function VocabApp() {
   statsRef.current = stats
   const userRef = useRef(user)
   userRef.current = user
-  const pendingSyncRef = useRef<Promise<void>>(Promise.resolve())
+  const curriculumRef = useRef(curriculum)
+  curriculumRef.current = curriculum
+  const viewRef = useRef(view)
+  viewRef.current = view
+
+  const pendingQueueRef = useRef<PendingSyncQueue>({ records: {} })
+  const flushingPromiseRef = useRef<Promise<void> | null>(null)
+  const pendingMiscRef = useRef<Promise<void>>(Promise.resolve())
+  const retryTimerRef = useRef<number | null>(null)
+  const lastRefreshAtRef = useRef<number>(0)
   const refreshingRef = useRef(false)
 
   // Apply system / light / dark theme
@@ -169,32 +205,218 @@ export function VocabApp() {
     return () => window.clearInterval(id)
   }, [])
 
-  // Helper to push touched buckets + settings/stats to Payload (Figma Cloud) when signed in
-  const syncToCloud = useCallback(
-    (payload: {
+  const clearRetryTimer = useCallback(() => {
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current)
+      retryTimerRef.current = null
+    }
+  }, [])
+
+  // Single-flight serialized sync drain loop: pushes only dirty item deltas in 'merge' mode
+  // so multi-device reviews never clobber each other and failed saves stay queued locally.
+  const flushPendingSync = useCallback((): Promise<void> => {
+    if (flushingPromiseRef.current) return flushingPromiseRef.current
+
+    const run = (async () => {
+      clearRetryTimer()
+      while (true) {
+        const activeUser = userRef.current
+        if (!activeUser) return
+        const q = pendingQueueRef.current
+        if (!hasPendingItems(q)) {
+          setSyncStatus('saved')
+          setSyncErrorMessage(null)
+          setSessionExpired(false)
+          return
+        }
+
+        const recordEntries = Object.entries(q.records)
+        const curr = curriculumRef.current
+        if (recordEntries.length > 0 && !curr) {
+          // Wait until curriculum loads so we know each item's HSK bucket
+          return
+        }
+
+        const sentRecords: Record<string, FsrsRecord> = { ...q.records }
+        const sentSettings = q.settings
+        const sentStats = q.stats
+        const buckets =
+          recordEntries.length > 0 && curr
+            ? groupDeltaRecordsByBucket(sentRecords, curr)
+            : undefined
+
+        setSyncStatus('syncing')
+
+        try {
+          const res = await fetch('/study-api/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              mode: 'merge',
+              ...(sentSettings ? { settings: sentSettings } : {}),
+              ...(sentStats ? { stats: sentStats } : {}),
+              ...(buckets && Object.keys(buckets).length > 0 ? { buckets } : {}),
+            }),
+          })
+
+          if (res.status === 401) {
+            setSessionExpired(true)
+            setSyncErrorMessage('Session expired — your reviews are saved locally.')
+            setSyncStatus('error')
+            return
+          }
+
+          if (!res.ok) {
+            let errText = `Sync failed (HTTP ${res.status}).`
+            try {
+              const errBody = (await res.json()) as { error?: string }
+              if (errBody?.error) errText = `Sync failed: ${errBody.error}`
+            } catch {
+              // Ignore non-JSON error body
+            }
+            setSessionExpired(false)
+            setSyncErrorMessage(errText)
+            setSyncStatus('error')
+            retryTimerRef.current = window.setTimeout(() => {
+              retryTimerRef.current = null
+              if (userRef.current && hasPendingItems(pendingQueueRef.current)) {
+                void flushPendingSync()
+              }
+            }, 6_000)
+            return
+          }
+
+          // Clear only the exact snapshots that were just acknowledged by the server
+          const nextQueue = pendingQueueRef.current
+          for (const [k, sentRec] of Object.entries(sentRecords)) {
+            if (nextQueue.records[k] === sentRec) {
+              delete nextQueue.records[k]
+            }
+          }
+          if (sentSettings && nextQueue.settings === sentSettings) {
+            delete nextQueue.settings
+          }
+          if (sentStats && nextQueue.stats === sentStats) {
+            delete nextQueue.stats
+          }
+          savePendingSync(activeUser.id, nextQueue)
+          setPendingCount(Object.keys(nextQueue.records).length)
+          setSessionExpired(false)
+          setSyncErrorMessage(null)
+        } catch {
+          setSessionExpired(false)
+          setSyncErrorMessage('Network error — progress is saved on this device.')
+          setSyncStatus('error')
+          retryTimerRef.current = window.setTimeout(() => {
+            retryTimerRef.current = null
+            if (userRef.current && hasPendingItems(pendingQueueRef.current)) {
+              void flushPendingSync()
+            }
+          }, 6_000)
+          return
+        }
+      }
+    })().finally(() => {
+      flushingPromiseRef.current = null
+    })
+
+    flushingPromiseRef.current = run
+    return run
+  }, [clearRetryTimer])
+
+  const enqueueDeltaSync = useCallback(
+    (delta: { record?: FsrsRecord; settings?: UserSettings; stats?: LearnerStats }) => {
+      const activeUser = userRef.current
+      if (!activeUser) return
+      const q = pendingQueueRef.current
+      if (delta.record) {
+        q.records[delta.record.key] = delta.record
+      }
+      if (delta.settings) {
+        q.settings = delta.settings
+      }
+      if (delta.stats) {
+        q.stats = delta.stats
+      }
+      savePendingSync(activeUser.id, q)
+      setPendingCount(Object.keys(q.records).length)
+      void flushPendingSync()
+    },
+    [flushPendingSync],
+  )
+
+  // Full bucket replacement sync (ONLY for Anki reload & JSON backup import)
+  const syncReplaceToCloud = useCallback(
+    async (payload: {
       settings?: UserSettings
       stats?: LearnerStats
       learnedCount?: number
       buckets?: Partial<Record<HskBucket, Record<string, FsrsRecord>>>
     }) => {
-      if (!user) return Promise.resolve()
+      const activeUser = userRef.current
+      if (!activeUser) return
+      clearRetryTimer()
+      pendingQueueRef.current = { records: {} }
+      clearPendingSync(activeUser.id)
+      setPendingCount(0)
+
+      if (flushingPromiseRef.current) {
+        await flushingPromiseRef.current.catch(() => undefined)
+      }
+
       setSyncStatus('syncing')
       const req = fetch('/study-api/sync', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ mode: 'replace', ...payload }),
       })
-        .then((res) => {
-          setSyncStatus(res.ok ? 'saved' : 'error')
+        .then(async (res) => {
+          if (res.status === 401) {
+            setSessionExpired(true)
+            setSyncErrorMessage('Session expired — sign in again to sync.')
+            setSyncStatus('error')
+            return
+          }
+          if (!res.ok) {
+            setSessionExpired(false)
+            setSyncErrorMessage(`Could not sync import (HTTP ${res.status}).`)
+            setSyncStatus('error')
+            return
+          }
+          setSessionExpired(false)
+          setSyncErrorMessage(null)
+          setSyncStatus('saved')
         })
         .catch(() => {
+          setSessionExpired(false)
+          setSyncErrorMessage('Network error while syncing import.')
           setSyncStatus('error')
         })
-      pendingSyncRef.current = pendingSyncRef.current.then(() => req, () => req)
-      return req
+      pendingMiscRef.current = pendingMiscRef.current.then(() => req, () => req)
+      await req
     },
-    [user],
+    [clearRetryTimer],
   )
+
+  const handleReSignIn = useCallback(async () => {
+    try {
+      const origin = window.location.origin
+      const res = await fetch(
+        `/api/users/sso/meta?serverURL=${encodeURIComponent(origin)}&redirect=${encodeURIComponent(`${origin}/`)}&failedRedirect=${encodeURIComponent(`${origin}/?authError=1`)}`,
+        { cache: 'no-store' },
+      )
+      if (res.ok) {
+        const data = (await res.json()) as { authorizeURL?: string }
+        if (typeof data.authorizeURL === 'string' && data.authorizeURL) {
+          window.location.href = data.authorizeURL
+          return
+        }
+      }
+    } catch {
+      // Fall back to reload -> LoggedOutView
+    }
+    window.location.reload()
+  }, [])
 
   const refreshCloudState = useCallback(async () => {
     setDayTick(getStudyDayKey())
@@ -207,8 +429,11 @@ export function VocabApp() {
     const timeoutId = window.setTimeout(() => controller.abort(), 15_000)
 
     try {
-      // Wait for any in-flight write so we never read stale pre-write state
-      await pendingSyncRef.current.catch(() => undefined)
+      // Flush any unsynced local reviews first so we never drop local work
+      if (hasPendingItems(pendingQueueRef.current)) {
+        await flushPendingSync().catch(() => undefined)
+      }
+      await pendingMiscRef.current.catch(() => undefined)
 
       const res = await fetch('/study-api/state', {
         signal: controller.signal,
@@ -216,16 +441,23 @@ export function VocabApp() {
       })
       if (!res.ok) {
         setSyncStatus('error')
+        setSyncErrorMessage(`Could not refresh from cloud (HTTP ${res.status}).`)
         return
       }
       const cloud = await res.json()
       if (!cloud?.authenticated || !cloud.user) {
-        setUser(null)
-        setSrsMap({})
-        setNotesMap({})
-        setStats({ ...DEFAULT_STATS })
-        setSettings({ ...DEFAULT_SETTINGS })
-        setAuthStatus('unauthenticated')
+        if (hasPendingItems(pendingQueueRef.current)) {
+          setSessionExpired(true)
+          setSyncErrorMessage('Session expired — your reviews are saved locally.')
+          setSyncStatus('error')
+        } else {
+          setUser(null)
+          setSrsMap({})
+          setNotesMap({})
+          setStats({ ...DEFAULT_STATS })
+          setSettings({ ...DEFAULT_SETTINGS })
+          setAuthStatus('unauthenticated')
+        }
         return
       }
 
@@ -236,30 +468,96 @@ export function VocabApp() {
       const cloudStats = (cloud.stats ?? { ...DEFAULT_STATS }) as LearnerStats
       const cloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
 
+      // Preserve any still-unsynced local deltas on top of cloud state
+      const pending = pendingQueueRef.current
+      const mergedSrs =
+        Object.keys(pending.records).length > 0
+          ? mergeBucketRecords(cloudSrs, pending.records)
+          : cloudSrs
+      const mergedSettings = pending.settings ?? cloudSettings
+      const mergedStats = pending.stats ?? cloudStats
+
+      userRef.current = authedUser
+      srsMapRef.current = mergedSrs
+      statsRef.current = mergedStats
+      notesMapRef.current = cloudNotes
+
       setUser(authedUser)
-      setSrsMap(cloudSrs)
-      setSettings(cloudSettings)
-      setStats(cloudStats)
+      setSrsMap(mergedSrs)
+      setSettings(mergedSettings)
+      setStats(mergedStats)
       setNotesMap(cloudNotes)
-      saveLocalSrs(userId, cloudSrs)
-      saveLocalSettings(userId, cloudSettings)
-      saveLocalStats(userId, cloudStats)
+      saveLocalSrs(userId, mergedSrs)
+      saveLocalSettings(userId, mergedSettings)
+      saveLocalStats(userId, mergedStats)
       saveLocalNotes(userId, cloudNotes)
       setDayTick(getStudyDayKey())
-      setSyncStatus('saved')
+      lastRefreshAtRef.current = Date.now()
+
+      if (hasPendingItems(pending)) {
+        void flushPendingSync()
+      } else {
+        setSessionExpired(false)
+        setSyncErrorMessage(null)
+        setSyncStatus('saved')
+      }
     } catch {
       setSyncStatus('error')
+      setSyncErrorMessage('Could not refresh from cloud — check your connection.')
     } finally {
       window.clearTimeout(timeoutId)
       refreshingRef.current = false
       setIsRefreshing(false)
     }
-  }, [])
+  }, [flushPendingSync])
 
   const handleBrandClick = useCallback(() => {
     setView('dashboard')
     void refreshCloudState()
   }, [refreshCloudState])
+
+  // Flush any restored local pending queue as soon as curriculum finishes loading
+  useEffect(() => {
+    if (curriculum && userRef.current && hasPendingItems(pendingQueueRef.current)) {
+      void flushPendingSync()
+    }
+  }, [curriculum, flushPendingSync])
+
+  // Auto-retry pending writes on reconnect and keep idle dashboard fresh across devices
+  useEffect(() => {
+    const onOnline = () => {
+      if (userRef.current && hasPendingItems(pendingQueueRef.current)) {
+        void flushPendingSync()
+      }
+    }
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible' || !userRef.current) return
+      if (hasPendingItems(pendingQueueRef.current)) {
+        void flushPendingSync()
+      } else if (
+        viewRef.current === 'dashboard' &&
+        Date.now() - lastRefreshAtRef.current > 5_000
+      ) {
+        void refreshCloudState()
+      }
+    }
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (Object.keys(pendingQueueRef.current.records).length > 0) {
+        e.preventDefault()
+      }
+    }
+
+    window.addEventListener('online', onOnline)
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => {
+      window.removeEventListener('online', onOnline)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('beforeunload', onBeforeUnload)
+    }
+  }, [flushPendingSync, refreshCloudState])
+
+  useEffect(() => () => clearRetryTimer(), [clearRetryTimer])
 
   // Initial auth check: require Figma login before loading curriculum or accessing any study views
   useEffect(() => {
@@ -298,16 +596,33 @@ export function VocabApp() {
         const cloudStats = (cloud.stats ?? { ...DEFAULT_STATS }) as LearnerStats
         const cloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
 
+        // Recover any unsynced local reviews saved before a reload / session expiry
+        const restoredPending = loadPendingSync(userId)
+        pendingQueueRef.current = restoredPending
+        const restoredCount = Object.keys(restoredPending.records).length
+        setPendingCount(restoredCount)
+
+        const mergedSrs =
+          restoredCount > 0 ? mergeBucketRecords(cloudSrs, restoredPending.records) : cloudSrs
+        const mergedSettings = restoredPending.settings ?? cloudSettings
+        const mergedStats = restoredPending.stats ?? cloudStats
+
+        userRef.current = authedUser
+        srsMapRef.current = mergedSrs
+        statsRef.current = mergedStats
+        notesMapRef.current = cloudNotes
+        lastRefreshAtRef.current = Date.now()
+
         setUser(authedUser)
-        setSrsMap(cloudSrs)
-        setSettings(cloudSettings)
-        setStats(cloudStats)
+        setSrsMap(mergedSrs)
+        setSettings(mergedSettings)
+        setStats(mergedStats)
         setNotesMap(cloudNotes)
-        saveLocalSrs(userId, cloudSrs)
-        saveLocalSettings(userId, cloudSettings)
-        saveLocalStats(userId, cloudStats)
+        saveLocalSrs(userId, mergedSrs)
+        saveLocalSettings(userId, mergedSettings)
+        saveLocalStats(userId, mergedStats)
         saveLocalNotes(userId, cloudNotes)
-        setSyncStatus('saved')
+        setSyncStatus(hasPendingItems(restoredPending) ? 'syncing' : 'saved')
         setAuthStatus('authenticated')
 
         // Clean any leftover ?authError=1 from the URL after a successful login
@@ -358,9 +673,9 @@ export function VocabApp() {
     (next: UserSettings) => {
       setSettings(next)
       if (userRef.current) saveLocalSettings(userRef.current.id, next)
-      void syncToCloud({ settings: next })
+      enqueueDeltaSync({ settings: next })
     },
-    [syncToCloud],
+    [enqueueDeltaSync],
   )
 
   const nextLessonBatch = useMemo(() => {
@@ -409,24 +724,22 @@ export function VocabApp() {
   const handleGraduateItem = useCallback(
     (item: StudyItem) => {
       const outcome = graduateLessonItem(srsMapRef.current, item.key)
+      srsMapRef.current = outcome.nextMap
       setSrsMap(outcome.nextMap)
       if (userRef.current) saveLocalSrs(userRef.current.id, outcome.nextMap)
 
       const nextStats = bumpDailyStreak(statsRef.current)
+      statsRef.current = nextStats
       setStats(nextStats)
       if (userRef.current) saveLocalStats(userRef.current.id, nextStats)
 
-      if (curriculum) {
-        const bucket = getBucketForItem(item)
-        void syncToCloud({
-          stats: nextStats,
-          learnedCount: Object.keys(outcome.nextMap).length,
-          buckets: groupRecordsByBucket(outcome.nextMap, curriculum, new Set([bucket])),
-        })
-      }
+      enqueueDeltaSync({
+        record: outcome.record,
+        stats: nextStats,
+      })
       return { intervalDays: outcome.intervalDays, passed: true }
     },
-    [curriculum, syncToCloud],
+    [enqueueDeltaSync],
   )
 
   const previewReviewOutcome = useCallback(
@@ -454,60 +767,54 @@ export function VocabApp() {
         wrongCount,
         settings.desiredRetention,
       )
+      srsMapRef.current = outcome.nextMap
       setSrsMap(outcome.nextMap)
       if (userRef.current) saveLocalSrs(userRef.current.id, outcome.nextMap)
 
       const nextStats = bumpDailyStreak(statsRef.current)
+      statsRef.current = nextStats
       setStats(nextStats)
       if (userRef.current) saveLocalStats(userRef.current.id, nextStats)
 
-      if (curriculum) {
-        const bucket = getBucketForItem(item)
-        void syncToCloud({
-          stats: nextStats,
-          learnedCount: Object.keys(outcome.nextMap).length,
-          buckets: groupRecordsByBucket(outcome.nextMap, curriculum, new Set([bucket])),
-        })
-      }
+      enqueueDeltaSync({
+        record: outcome.record,
+        stats: nextStats,
+      })
       return {
         intervalDays: outcome.intervalDays,
         passed: outcome.passed,
         burned: outcome.burned,
       }
     },
-    [curriculum, settings.desiredRetention, syncToCloud],
+    [settings.desiredRetention, enqueueDeltaSync],
   )
 
   const handleToggleRetire = useCallback(
     (item: StudyItem, retired: boolean) => {
       const next = toggleRetireItem(srsMapRef.current, item.key, retired)
+      srsMapRef.current = next
       setSrsMap(next)
       if (userRef.current) saveLocalSrs(userRef.current.id, next)
-      if (curriculum) {
-        const bucket = getBucketForItem(item)
-        void syncToCloud({
-          learnedCount: Object.keys(next).length,
-          buckets: groupRecordsByBucket(next, curriculum, new Set([bucket])),
-        })
+      const updatedRec = next[item.key]
+      if (updatedRec) {
+        enqueueDeltaSync({ record: updatedRec })
       }
     },
-    [curriculum, syncToCloud],
+    [enqueueDeltaSync],
   )
 
   const handleUnburn = useCallback(
     (item: StudyItem) => {
       const next = unburnItem(srsMapRef.current, item.key)
+      srsMapRef.current = next
       setSrsMap(next)
       if (userRef.current) saveLocalSrs(userRef.current.id, next)
-      if (curriculum) {
-        const bucket = getBucketForItem(item)
-        void syncToCloud({
-          learnedCount: Object.keys(next).length,
-          buckets: groupRecordsByBucket(next, curriculum, new Set([bucket])),
-        })
+      const updatedRec = next[item.key]
+      if (updatedRec) {
+        enqueueDeltaSync({ record: updatedRec })
       }
     },
-    [curriculum, syncToCloud],
+    [enqueueDeltaSync],
   )
 
   const handleSaveNote = useCallback(
@@ -547,7 +854,7 @@ export function VocabApp() {
         })
           .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
           .catch(() => setSyncStatus('error'))
-        pendingSyncRef.current = pendingSyncRef.current.then(() => req, () => req)
+        pendingMiscRef.current = pendingMiscRef.current.then(() => req, () => req)
       }
     },
     [user],
@@ -577,16 +884,17 @@ export function VocabApp() {
     (includeHanzi: boolean) => {
       if (!ankiProgress || !curriculum) return
       const imported = buildFsrsMapFromAnki(ankiProgress, includeHanzi)
+      srsMapRef.current = imported
       setSrsMap(imported)
       if (userRef.current) saveLocalSrs(userRef.current.id, imported)
       setDayTick(getStudyDayKey())
       setView('dashboard')
-      void syncToCloud({
+      void syncReplaceToCloud({
         learnedCount: Object.keys(imported).length,
         buckets: groupRecordsByBucket(imported, curriculum),
       })
     },
-    [ankiProgress, curriculum, syncToCloud],
+    [ankiProgress, curriculum, syncReplaceToCloud],
   )
 
   const handleExportProgress = useCallback(() => {
@@ -600,6 +908,7 @@ export function VocabApp() {
       if (!curriculum) throw new Error('Curriculum still loading.')
       const imported = parseBackupJson(rawText)
 
+      srsMapRef.current = imported.srsMap
       setSrsMap(imported.srsMap)
       if (userRef.current) saveLocalSrs(userRef.current.id, imported.srsMap)
 
@@ -611,6 +920,7 @@ export function VocabApp() {
 
       const nextStats = imported.stats ?? statsRef.current
       if (imported.stats) {
+        statsRef.current = imported.stats
         setStats(imported.stats)
         if (userRef.current) saveLocalStats(userRef.current.id, imported.stats)
       }
@@ -623,6 +933,7 @@ export function VocabApp() {
           const term = note.term || (item ? getItemDisplayTerm(item) : key)
           hydratedNotes[key] = { ...note, itemKey: key, term }
         }
+        notesMapRef.current = hydratedNotes
         setNotesMap(hydratedNotes)
         if (userRef.current) saveLocalNotes(userRef.current.id, hydratedNotes)
       }
@@ -630,7 +941,7 @@ export function VocabApp() {
       setDayTick(getStudyDayKey())
       setView('dashboard')
 
-      void syncToCloud({
+      void syncReplaceToCloud({
         settings: imported.settings ? nextSettings : undefined,
         stats: imported.stats ? nextStats : undefined,
         learnedCount: imported.itemCount,
@@ -658,23 +969,33 @@ export function VocabApp() {
           : ''
       return `Imported ${imported.itemCount.toLocaleString()} items${noteSuffix}.`
     },
-    [curriculum, settings, syncToCloud, user],
+    [curriculum, settings, syncReplaceToCloud, user],
   )
 
   const handleResetProgress = useCallback(() => {
+    clearRetryTimer()
+    pendingQueueRef.current = { records: {} }
+    setPendingCount(0)
+    setSessionExpired(false)
+    setSyncErrorMessage(null)
+    srsMapRef.current = {}
+    statsRef.current = { ...DEFAULT_STATS }
     setSrsMap({})
-    if (userRef.current) saveLocalSrs(userRef.current.id, {})
+    if (userRef.current) {
+      clearPendingSync(userRef.current.id)
+      saveLocalSrs(userRef.current.id, {})
+      saveLocalStats(userRef.current.id, { ...DEFAULT_STATS })
+    }
     setStats({ ...DEFAULT_STATS })
-    if (userRef.current) saveLocalStats(userRef.current.id, { ...DEFAULT_STATS })
     setView('dashboard')
     if (user) {
       setSyncStatus('syncing')
       const req = fetch('/study-api/reset', { method: 'POST' })
         .then((r) => setSyncStatus(r.ok ? 'saved' : 'error'))
         .catch(() => setSyncStatus('error'))
-      pendingSyncRef.current = pendingSyncRef.current.then(() => req, () => req)
+      pendingMiscRef.current = pendingMiscRef.current.then(() => req, () => req)
     }
-  }, [user])
+  }, [clearRetryTimer, user])
 
   const handleInspectChar = useCallback(
     (hanziChar: string) => {
@@ -706,6 +1027,38 @@ export function VocabApp() {
 
   return (
     <div className="app-shell">
+      {syncStatus === 'error' && (
+        <div className="sync-error-banner" role="alert">
+          <div className="sync-error-banner-inner">
+            <span>
+              {syncErrorMessage || 'Could not sync progress to cloud.'}
+              {pendingCount > 0
+                ? ` (${pendingCount} ${pendingCount === 1 ? 'review' : 'reviews'} queued locally)`
+                : ''}
+            </span>
+            {sessionExpired ? (
+              <button type="button" className="sync-error-action" onClick={handleReSignIn}>
+                Sign in to sync
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="sync-error-action"
+                onClick={() => {
+                  if (hasPendingItems(pendingQueueRef.current)) {
+                    void flushPendingSync()
+                  } else {
+                    void refreshCloudState()
+                  }
+                }}
+              >
+                Retry now
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {!inSession && (
         <header className="topbar">
           <div className="topbar-inner">

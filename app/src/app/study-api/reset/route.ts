@@ -1,15 +1,19 @@
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
+import { normalizeFontFamily, normalizeFontWeight, normalizeTheme } from '@/lib/fsrs'
+import { authenticateStudyRequest, jsonWithAuthHeaders } from '@/lib/studyApiAuth'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(request: Request) {
+  let responseHeaders: Headers | undefined
   try {
-    const payload = await getPayload({ config: configPromise })
-    const { user } = await payload.auth({ headers: request.headers })
+    const auth = await authenticateStudyRequest(request)
+    const { payload, user } = auth
+    responseHeaders = auth.responseHeaders
 
     if (!user) {
-      return Response.json({ ok: false, error: 'Not authenticated' }, { status: 401 })
+      return jsonWithAuthHeaders({ ok: false, error: 'Not authenticated' }, responseHeaders, {
+        status: 401,
+      })
     }
 
     const existingBuckets = await payload.find({
@@ -41,12 +45,16 @@ export async function POST(request: Request) {
       depth: 0,
     })
     if (profiles.docs[0]) {
+      const prev = profiles.docs[0]
       await payload.update({
         collection: 'learner-profiles',
-        id: profiles.docs[0].id,
+        id: prev.id,
         user,
         overrideAccess: false,
         data: {
+          theme: normalizeTheme(prev.theme),
+          fontWeight: normalizeFontWeight(prev.fontWeight),
+          fontFamily: normalizeFontFamily(prev.fontFamily),
           learnedCount: 0,
           totalReviews: 0,
           streakDays: 0,
@@ -55,11 +63,12 @@ export async function POST(request: Request) {
       })
     }
 
-    return Response.json({ ok: true })
+    return jsonWithAuthHeaders({ ok: true }, responseHeaders)
   } catch (err) {
     console.error('[study-api/reset] Error:', err)
-    return Response.json(
+    return jsonWithAuthHeaders(
       { ok: false, error: err instanceof Error ? err.message : 'Reset failed' },
+      responseHeaders,
       { status: 500 },
     )
   }

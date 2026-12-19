@@ -1,5 +1,4 @@
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
+import { authenticateStudyRequest, jsonWithAuthHeaders } from '@/lib/studyApiAuth'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,22 +12,31 @@ interface FeedbackPayload {
 }
 
 export async function POST(request: Request) {
+  let responseHeaders: Headers | undefined
   try {
-    const payload = await getPayload({ config: configPromise })
-    const { user } = await payload.auth({ headers: request.headers })
+    const auth = await authenticateStudyRequest(request)
+    const { payload, user } = auth
+    responseHeaders = auth.responseHeaders
 
     if (!user) {
-      return Response.json({ ok: false, error: 'Not authenticated' }, { status: 401 })
+      return jsonWithAuthHeaders({ ok: false, error: 'Not authenticated' }, responseHeaders, {
+        status: 401,
+      })
     }
 
     const body = (await request.json()) as FeedbackPayload
     const message = (body.message || '').trim()
     if (!message) {
-      return Response.json({ ok: false, error: 'Please enter a feedback message.' }, { status: 400 })
+      return jsonWithAuthHeaders(
+        { ok: false, error: 'Please enter a feedback message.' },
+        responseHeaders,
+        { status: 400 },
+      )
     }
     if (message.length > 4000) {
-      return Response.json(
+      return jsonWithAuthHeaders(
         { ok: false, error: 'Feedback message is too long (max 4,000 characters).' },
+        responseHeaders,
         { status: 400 },
       )
     }
@@ -64,11 +72,12 @@ export async function POST(request: Request) {
       },
     })
 
-    return Response.json({ ok: true, id: String(created.id) })
+    return jsonWithAuthHeaders({ ok: true, id: String(created.id) }, responseHeaders)
   } catch (err) {
     console.error('[study-api/feedback] Error:', err)
-    return Response.json(
+    return jsonWithAuthHeaders(
       { ok: false, error: err instanceof Error ? err.message : 'Failed to submit feedback' },
+      responseHeaders,
       { status: 500 },
     )
   }

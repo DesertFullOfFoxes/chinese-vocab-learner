@@ -1,5 +1,4 @@
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
+import { authenticateStudyRequest, jsonWithAuthHeaders } from '@/lib/studyApiAuth'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,19 +10,27 @@ interface NotePayload {
 }
 
 export async function POST(request: Request) {
+  let responseHeaders: Headers | undefined
   try {
-    const payload = await getPayload({ config: configPromise })
-    const { user } = await payload.auth({ headers: request.headers })
+    const auth = await authenticateStudyRequest(request)
+    const { payload, user } = auth
+    responseHeaders = auth.responseHeaders
 
     if (!user) {
-      return Response.json({ ok: false, error: 'Not authenticated' }, { status: 401 })
+      return jsonWithAuthHeaders({ ok: false, error: 'Not authenticated' }, responseHeaders, {
+        status: 401,
+      })
     }
 
     const body = (await request.json()) as NotePayload
     const itemKey = (body.itemKey || '').trim()
     const term = (body.term || '').trim()
     if (!itemKey || !term) {
-      return Response.json({ ok: false, error: 'Missing itemKey or term' }, { status: 400 })
+      return jsonWithAuthHeaders(
+        { ok: false, error: 'Missing itemKey or term' },
+        responseHeaders,
+        { status: 400 },
+      )
     }
 
     const customSynonyms = (body.customSynonyms || '').trim()
@@ -49,7 +56,7 @@ export async function POST(request: Request) {
           overrideAccess: false,
         })
       }
-      return Response.json({ ok: true, deleted: true })
+      return jsonWithAuthHeaders({ ok: true, deleted: true }, responseHeaders)
     }
 
     if (existing.docs[0]) {
@@ -60,7 +67,7 @@ export async function POST(request: Request) {
         overrideAccess: false,
         data: { term, customSynonyms, mnemonic },
       })
-      return Response.json({ ok: true, id: String(updated.id) })
+      return jsonWithAuthHeaders({ ok: true, id: String(updated.id) }, responseHeaders)
     }
 
     const created = await payload.create({
@@ -75,11 +82,12 @@ export async function POST(request: Request) {
         mnemonic,
       },
     })
-    return Response.json({ ok: true, id: String(created.id) })
+    return jsonWithAuthHeaders({ ok: true, id: String(created.id) }, responseHeaders)
   } catch (err) {
     console.error('[study-api/note] Error:', err)
-    return Response.json(
+    return jsonWithAuthHeaders(
       { ok: false, error: err instanceof Error ? err.message : 'Failed to save note' },
+      responseHeaders,
       { status: 500 },
     )
   }

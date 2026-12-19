@@ -36,6 +36,7 @@ const LOCAL_SRS_PREFIX = 'cvl_payload_fsrs_v3_'
 const LOCAL_SETTINGS_PREFIX = 'cvl_payload_settings_v3_'
 const LOCAL_NOTES_PREFIX = 'cvl_payload_notes_v3_'
 const LOCAL_STATS_PREFIX = 'cvl_payload_stats_v3_'
+const LOCAL_PENDING_SYNC_PREFIX = 'cvl_payload_pending_sync_v1_'
 
 export const RETENTION_OPTIONS = [
   { value: 0.8, label: '80% (Lighter workload)' },
@@ -56,6 +57,11 @@ export const DEFAULT_SETTINGS: UserSettings = {
   fontFamily: 'sans',
 }
 
+export function normalizeTheme(val: unknown): UserSettings['theme'] {
+  if (val === 'light' || val === 'dark') return val
+  return 'system'
+}
+
 export function normalizeFontWeight(val: unknown): UserSettings['fontWeight'] {
   if (val === 'light') return 'light'
   if (val === 'bold' || val === 'medium') return 'bold'
@@ -65,6 +71,33 @@ export function normalizeFontWeight(val: unknown): UserSettings['fontWeight'] {
 export function normalizeFontFamily(val: unknown): UserSettings['fontFamily'] {
   if (val === 'serif' || val === 'kai') return val
   return 'sans'
+}
+
+/**
+ * Merge incoming changed FSRS records into an existing bucket map without
+ * overwriting unrelated items reviewed on another device or regressing newer reviews.
+ */
+export function mergeBucketRecords(
+  existing: Record<string, FsrsRecord>,
+  incoming: Record<string, FsrsRecord>,
+): Record<string, FsrsRecord> {
+  const merged: Record<string, FsrsRecord> = { ...existing }
+  for (const [k, inc] of Object.entries(incoming)) {
+    if (!inc || typeof inc !== 'object' || typeof inc.key !== 'string') continue
+    const prev = merged[k]
+    if (!prev) {
+      merged[k] = inc
+      continue
+    }
+    const statusChanged =
+      Boolean(prev.burned) !== Boolean(inc.burned) ||
+      Boolean(prev.retired) !== Boolean(inc.retired)
+    if (!statusChanged && prev.reps > inc.reps) {
+      continue
+    }
+    merged[k] = inc
+  }
+  return merged
 }
 
 export const DEFAULT_STATS: LearnerStats = {
@@ -581,6 +614,56 @@ export function saveLocalStats(userId: string, stats: LearnerStats): void {
   if (typeof window === 'undefined' || !userId) return
   try {
     localStorage.setItem(`${LOCAL_STATS_PREFIX}${userId}`, JSON.stringify(stats))
+  } catch {
+    // Ignore
+  }
+}
+
+export interface PendingSyncQueue {
+  records: Record<string, FsrsRecord>
+  settings?: UserSettings
+  stats?: LearnerStats
+}
+
+export function loadPendingSync(userId: string): PendingSyncQueue {
+  if (typeof window === 'undefined' || !userId) return { records: {} }
+  try {
+    const raw = localStorage.getItem(`${LOCAL_PENDING_SYNC_PREFIX}${userId}`)
+    if (!raw) return { records: {} }
+    const parsed = JSON.parse(raw) as Partial<PendingSyncQueue>
+    const records =
+      parsed.records && typeof parsed.records === 'object' && !Array.isArray(parsed.records)
+        ? parsed.records
+        : {}
+    return {
+      records,
+      ...(parsed.settings ? { settings: parsed.settings } : {}),
+      ...(parsed.stats ? { stats: parsed.stats } : {}),
+    }
+  } catch {
+    return { records: {} }
+  }
+}
+
+export function savePendingSync(userId: string, queue: PendingSyncQueue): void {
+  if (typeof window === 'undefined' || !userId) return
+  try {
+    const hasData =
+      Object.keys(queue.records).length > 0 || Boolean(queue.settings) || Boolean(queue.stats)
+    if (!hasData) {
+      localStorage.removeItem(`${LOCAL_PENDING_SYNC_PREFIX}${userId}`)
+    } else {
+      localStorage.setItem(`${LOCAL_PENDING_SYNC_PREFIX}${userId}`, JSON.stringify(queue))
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function clearPendingSync(userId: string): void {
+  if (typeof window === 'undefined' || !userId) return
+  try {
+    localStorage.removeItem(`${LOCAL_PENDING_SYNC_PREFIX}${userId}`)
   } catch {
     // Ignore
   }

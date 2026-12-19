@@ -1,22 +1,24 @@
-import configPromise from '@payload-config'
-import { getPayload } from 'payload'
 import {
   DEFAULT_SETTINGS,
   DEFAULT_STATS,
   normalizeFontFamily,
   normalizeFontWeight,
+  normalizeTheme,
 } from '@/lib/fsrs'
+import { authenticateStudyRequest, jsonWithAuthHeaders } from '@/lib/studyApiAuth'
 import type { CloudUserInfo, FsrsRecord, LearnerStats, StudyNoteRecord, UserSettings } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(request: Request) {
+  let responseHeaders: Headers | undefined
   try {
-    const payload = await getPayload({ config: configPromise })
-    const { user } = await payload.auth({ headers: request.headers })
+    const auth = await authenticateStudyRequest(request)
+    const { payload, user } = auth
+    responseHeaders = auth.responseHeaders
 
     if (!user) {
-      return Response.json(
+      return jsonWithAuthHeaders(
         {
           authenticated: false,
           user: null,
@@ -25,7 +27,7 @@ export async function GET(request: Request) {
           srsMap: {},
           notes: {},
         },
-        { headers: { 'Cache-Control': 'no-store' } },
+        responseHeaders,
       )
     }
 
@@ -76,7 +78,7 @@ export async function GET(request: Request) {
           livePinyinConvert: profile.livePinyinConvert ?? DEFAULT_SETTINGS.livePinyinConvert,
           showExamplePinyin: profile.showExamplePinyin ?? DEFAULT_SETTINGS.showExamplePinyin,
           autoPlayAudio: profile.autoPlayAudio ?? DEFAULT_SETTINGS.autoPlayAudio,
-          theme: (profile.theme as UserSettings['theme']) ?? DEFAULT_SETTINGS.theme,
+          theme: normalizeTheme(profile.theme),
           fontWeight: normalizeFontWeight(profile.fontWeight),
           fontFamily: normalizeFontFamily(profile.fontFamily),
         }
@@ -115,7 +117,7 @@ export async function GET(request: Request) {
       }
     }
 
-    return Response.json(
+    return jsonWithAuthHeaders(
       {
         authenticated: true,
         user: userInfo,
@@ -125,16 +127,17 @@ export async function GET(request: Request) {
         srsMap,
         notes,
       },
-      { headers: { 'Cache-Control': 'no-store' } },
+      responseHeaders,
     )
   } catch (err) {
     console.error('[study-api/state] Error:', err)
-    return Response.json(
+    return jsonWithAuthHeaders(
       {
         authenticated: false,
         user: null,
         error: err instanceof Error ? err.message : 'Failed to load cloud state',
       },
+      responseHeaders,
       { status: 500 },
     )
   }
