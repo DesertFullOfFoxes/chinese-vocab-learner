@@ -669,10 +669,14 @@ export function QuizEngine({
 
           {missed.length > 0 && (
             <div className="info-block">
-              <div className="info-heading">Missed (due tomorrow)</div>
+              <div className="info-heading">Missed</div>
               <div className="summary-term-list">
                 {missed.map((m) => (
-                  <span className={m.item.kind} key={m.item.key}>
+                  <span
+                    className={m.item.kind}
+                    key={m.item.key}
+                    title={`Next review in ${formatIntervalDays(m.intervalDays)}`}
+                  >
                     {getItemDisplayTerm(m.item)}
                   </span>
                 ))}
@@ -685,7 +689,11 @@ export function QuizEngine({
               <div className="info-heading">Passed</div>
               <div className="summary-term-list">
                 {passedNotBurned.map((p) => (
-                  <span className={p.item.kind} key={p.item.key}>
+                  <span
+                    className={p.item.kind}
+                    key={p.item.key}
+                    title={`Next review in ${formatIntervalDays(p.intervalDays)}`}
+                  >
                     {getItemDisplayTerm(p.item)}
                   </span>
                 ))}

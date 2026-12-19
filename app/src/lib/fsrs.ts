@@ -250,7 +250,7 @@ export interface ReviewOutcome {
 /**
  * Pure auto-graded FSRS review update:
  * - wrongAttempts === 0 -> Good (3)
- * - wrongAttempts > 0   -> Again (1) (lapse, reschedules for tomorrow 1d)
+ * - wrongAttempts > 0   -> Again (1) (lapse, scheduled via FSRS post-lapse stability like Anki FSRS-5)
  * - Auto-burns on a clean pass when post-review stability >= 180d AND elapsedDays >= 90d.
  */
 export function recordReviewOutcome(
@@ -292,7 +292,7 @@ export function recordReviewOutcome(
   const nextD = nextDifficulty(existing.difficulty, rating)
   const burned =
     passed && nextS >= BURN_MIN_STABILITY_DAYS && elapsedDays >= BURN_MIN_ELAPSED_DAYS
-  const intervalDays = burned ? 0 : passed ? fsrsNextInterval(nextS, desiredRetention) : 1
+  const intervalDays = burned ? 0 : fsrsNextInterval(nextS, desiredRetention)
   const nextDueDay = burned ? null : addDaysToDayKey(today, intervalDays)
 
   const record: FsrsRecord = {
