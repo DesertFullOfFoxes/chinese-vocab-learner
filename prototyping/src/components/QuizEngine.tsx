@@ -60,6 +60,7 @@ interface QuizEngineProps {
   ) => { prevStage?: number; nextStage?: number };
   onExit: () => void;
   onStartNextLessons?: () => void;
+  onToggleExamplePinyin?: () => void;
   onInspectChar?: (hanziChar: string) => void;
 }
 
@@ -91,6 +92,7 @@ export function QuizEngine({
   onItemComplete,
   onExit,
   onStartNextLessons,
+  onToggleExamplePinyin,
   onInspectChar,
 }: QuizEngineProps) {
   const [pool, setPool] = useState<ActiveQuestion[]>([]);
@@ -948,6 +950,7 @@ export function QuizEngine({
           userDefinitions={userDefinitions[current.item.key] ?? []}
           onAddUserDefinition={onAddUserDefinition}
           onRemoveUserDefinition={onRemoveUserDefinition}
+          onToggleExamplePinyin={onToggleExamplePinyin}
           onInspectChar={onInspectChar}
         />
       )}

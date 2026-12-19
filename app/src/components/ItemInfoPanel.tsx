@@ -30,6 +30,7 @@ interface ItemInfoPanelProps {
   onSaveNote?: (item: StudyItem, customSynonyms: string, mnemonic: string) => void
   onAddUserDefinition?: (item: StudyItem, rawInput: string) => void
   onRemoveUserDefinition?: (item: StudyItem, definition: string) => void
+  onToggleExamplePinyin?: () => void
   onInspectChar?: (hanziChar: string) => void
 }
 
@@ -251,15 +252,30 @@ export function ItemInfoPanel({
   onSaveNote,
   onAddUserDefinition,
   onRemoveUserDefinition,
+  onToggleExamplePinyin,
   onInspectChar,
 }: ItemInfoPanelProps) {
+  const [localShowPinyin, setLocalShowPinyin] = useState(settings.showExamplePinyin)
+  useEffect(() => {
+    setLocalShowPinyin(settings.showExamplePinyin)
+  }, [settings.showExamplePinyin])
+
+  const showExamplePinyin = onToggleExamplePinyin ? settings.showExamplePinyin : localShowPinyin
+  const handleToggleExamplePinyin = () => {
+    if (onToggleExamplePinyin) {
+      onToggleExamplePinyin()
+    } else {
+      setLocalShowPinyin((v) => !v)
+    }
+  }
+
   const userDefinitions = parseUserDefinitions(note?.customSynonyms)
   if (item.kind === 'hanzi') {
     const h = item.data
 
     const showComponents = section === 'all' || section === 'components'
     const showMeaning = section === 'all' || section === 'meaning' || section === 'quiz-meaning'
-    const showReading = section === 'reading' || section === 'quiz-reading'
+    const showReading = section === 'all' || section === 'reading' || section === 'quiz-reading'
     const showVocab = section === 'vocab' || section === 'additional'
     const showSimilar = section === 'similar' || section === 'additional'
 
@@ -267,11 +283,9 @@ export function ItemInfoPanel({
       <div className={`info-wrap ${compact ? 'compact' : ''}`}>
         {showMeaning && (
           <div className="info-block">
-            <div className="info-heading">
-              {section === 'all' ? 'Meaning & Reading' : 'Meaning'}
-            </div>
+            <div className="info-heading">Meaning</div>
             <div className="info-main-text" style={{ fontWeight: 'var(--fw-ui-strong)' }}>
-              {section === 'all' ? `${h.pinyin.join(' · ')} — ${h.meaning}` : h.meaning}
+              {h.meaning}
             </div>
             {onAddUserDefinition && onRemoveUserDefinition && (
               <UserDefinitionsRow
@@ -281,11 +295,17 @@ export function ItemInfoPanel({
                 onRemove={onRemoveUserDefinition}
               />
             )}
-            {section !== 'quiz-meaning' && h.pronunciations.length > 1 && (
+            {section === 'meaning' && h.pronunciations.length > 1 && (
               <div className="clean-list" style={{ marginTop: 4 }}>
                 {h.pronunciations.map((pr) => (
                   <div className="clean-row" key={pr.numbered}>
-                    <span style={{ minWidth: 52, color: 'var(--text-muted)', fontWeight: 'var(--fw-ui-strong)' }}>
+                    <span
+                      style={{
+                        minWidth: 52,
+                        color: 'var(--text-muted)',
+                        fontWeight: 'var(--fw-ui-strong)',
+                      }}
+                    >
                       {pr.pinyin}
                     </span>
                     <span>{pr.definitions.join('; ')}</span>
@@ -294,7 +314,7 @@ export function ItemInfoPanel({
               </div>
             )}
             {h.explanation && (
-              <div className="info-sub-text" style={{ marginTop: 6, lineHeight: 1.55 }}>
+              <div className="info-sub-text" style={{ marginTop: 4, lineHeight: 1.55 }}>
                 {h.explanation}
               </div>
             )}
@@ -314,13 +334,37 @@ export function ItemInfoPanel({
 
         {showReading && (
           <div className="info-block">
-            <div className="info-heading">Reading (Pinyin)</div>
+            <div className="info-heading">Reading</div>
             <div className="reading-audio-row">
-              <div className="info-main-text" style={{ fontSize: '1.35rem', fontWeight: 'var(--fw-ui-strong)' }}>
+              <div
+                className="info-main-text"
+                style={{
+                  fontSize: section === 'all' ? '1.12rem' : '1.35rem',
+                  fontWeight: 'var(--fw-ui-strong)',
+                }}
+              >
                 {h.pinyin.join(' · ')}
               </div>
               <AudioButton text={h.hanzi} />
             </div>
+            {(section === 'all' || section === 'reading') && h.pronunciations.length > 1 && (
+              <div className="clean-list" style={{ marginTop: 4 }}>
+                {h.pronunciations.map((pr) => (
+                  <div className="clean-row" key={pr.numbered}>
+                    <span
+                      style={{
+                        minWidth: 52,
+                        color: 'var(--text-muted)',
+                        fontWeight: 'var(--fw-ui-strong)',
+                      }}
+                    >
+                      {pr.pinyin}
+                    </span>
+                    <span>{pr.definitions.join('; ')}</span>
+                  </div>
+                ))}
+              </div>
+            )}
             {h.etymology?.phonetic && (
               <div className="info-sub-text">
                 Phonetic component: <strong className="cjk">{h.etymology.phonetic}</strong>
@@ -412,7 +456,7 @@ export function ItemInfoPanel({
 
   const v = item.data
   const showMeaning = section === 'all' || section === 'meaning' || section === 'quiz-meaning'
-  const showReading = section === 'reading' || section === 'quiz-reading'
+  const showReading = section === 'all' || section === 'reading' || section === 'quiz-reading'
   const showExamples = section === 'all' || section === 'examples'
   const showHanzi = section === 'hanzi'
 
@@ -420,15 +464,19 @@ export function ItemInfoPanel({
     <div className={`info-wrap ${compact ? 'compact' : ''}`}>
       {showMeaning && (
         <div className="info-block">
-          <div className="info-heading">
-            {section === 'all' ? 'Meaning & Reading' : 'Meaning'}
-            {v.pos.length > 0 ? ` · ${v.pos.join(', ')}` : ''}
-          </div>
+          <div className="info-heading">Meaning</div>
           <div className="info-main-text" style={{ fontWeight: 'var(--fw-ui-strong)' }}>
-            {section === 'all'
-              ? `${v.pinyin.join(' · ')} — ${v.definitions.join('; ')}`
-              : v.definitions.join('; ')}
+            {v.definitions.join('; ')}
           </div>
+          {v.pos.length > 0 && (
+            <div className="pos-row">
+              {v.pos.map((p) => (
+                <span className="pos-pill" key={p}>
+                  {p}
+                </span>
+              ))}
+            </div>
+          )}
           {onAddUserDefinition && onRemoveUserDefinition && (
             <UserDefinitionsRow
               item={item}
@@ -438,7 +486,7 @@ export function ItemInfoPanel({
             />
           )}
           {v.explanation && (
-            <div className="info-sub-text" style={{ marginTop: 6, lineHeight: 1.55 }}>
+            <div className="info-sub-text" style={{ marginTop: 4, lineHeight: 1.55 }}>
               {v.explanation}
             </div>
           )}
@@ -468,9 +516,15 @@ export function ItemInfoPanel({
 
       {showReading && (
         <div className="info-block">
-          <div className="info-heading">Reading (Pinyin)</div>
+          <div className="info-heading">Reading</div>
           <div className="reading-audio-row">
-            <div className="info-main-text" style={{ fontSize: '1.35rem', fontWeight: 'var(--fw-ui-strong)' }}>
+            <div
+              className="info-main-text"
+              style={{
+                fontSize: section === 'all' ? '1.12rem' : '1.35rem',
+                fontWeight: 'var(--fw-ui-strong)',
+              }}
+            >
               {v.pinyin.join(' · ')}
             </div>
             <AudioButton text={v.term} />
@@ -480,15 +534,28 @@ export function ItemInfoPanel({
 
       {showExamples && v.examples.length > 0 && (
         <div className="info-block">
-          {section === 'all' && <div className="info-heading">Examples</div>}
+          <div className="examples-header">
+            <div className="info-heading">Examples</div>
+            <button
+              type="button"
+              className={`pinyin-toggle-btn ${showExamplePinyin ? 'active' : ''}`}
+              aria-pressed={showExamplePinyin}
+              onClick={handleToggleExamplePinyin}
+            >
+              <span className="pinyin-toggle-dot" aria-hidden="true" />
+              <span>Pinyin</span>
+            </button>
+          </div>
           <div>
             {v.examples.slice(0, section === 'all' ? 2 : 3).map((ex, i) => (
               <div className="example-block" key={i}>
                 <div className="example-zh-row">
-                  <div className="example-zh">{ex.zh}</div>
+                  <div className="example-zh-stack">
+                    {showExamplePinyin && <div className="example-py">{ex.pinyin}</div>}
+                    <div className="example-zh">{ex.zh}</div>
+                  </div>
                   <AudioButton text={ex.zh} title="Listen to example sentence" rate={0.95} />
                 </div>
-                {settings.showExamplePinyin && <div className="example-py">{ex.pinyin}</div>}
                 <div className="example-en">{ex.en}</div>
               </div>
             ))}

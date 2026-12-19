@@ -811,9 +811,15 @@ button {
 
 .example-zh-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+}
+
+.example-zh-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .srs-toast {
@@ -1192,6 +1198,73 @@ button {
   color: var(--text-muted);
 }
 
+.pos-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pos-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: var(--fw-ui-medium);
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+
+.examples-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pinyin-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: var(--fw-ui-medium);
+  line-height: 1.35;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.pinyin-toggle-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.pinyin-toggle-btn.active {
+  background: var(--surface-subtle);
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.pinyin-toggle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background 0.12s ease;
+}
+
+.pinyin-toggle-btn.active .pinyin-toggle-dot {
+  background: var(--text);
+}
+
 /* Inline custom user definitions inside Meaning sections */
 .user-defs-section {
   margin-top: 2px;
@@ -1370,21 +1443,23 @@ button {
 
 .example-zh {
   font-family: var(--font-cjk);
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   font-weight: 400;
+  line-height: 1.45;
   color: var(--text);
 }
 
 .example-py {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
-  margin-top: 2px;
+  line-height: 1.35;
+  margin-bottom: 2px;
 }
 
 .example-en {
   font-size: 0.9rem;
   color: var(--text);
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 /* ---------- Browse ---------- */

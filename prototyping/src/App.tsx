@@ -140,6 +140,14 @@ export function App() {
     saveSettings(next);
   }, []);
 
+  const handleToggleExamplePinyin = useCallback(() => {
+    setSettings((prev) => {
+      const next: UserSettings = { ...prev, showExamplePinyin: !prev.showExamplePinyin };
+      saveSettings(next);
+      return next;
+    });
+  }, []);
+
   const handleAddUserDefinition = useCallback((itemKey: string, rawInput: string) => {
     setUserDefinitions((prev) => {
       const { nextMap, added } = addUserDefinitions(prev, itemKey, rawInput);
@@ -441,6 +449,7 @@ export function App() {
             setView("dashboard");
           }}
           onStartNextBatch={startLessons}
+          onToggleExamplePinyin={handleToggleExamplePinyin}
           onInspectChar={handleInspectChar}
         />
       )}
@@ -460,6 +469,7 @@ export function App() {
             setNowTick(Date.now());
             setView("dashboard");
           }}
+          onToggleExamplePinyin={handleToggleExamplePinyin}
           onInspectChar={handleInspectChar}
         />
       )}
@@ -473,6 +483,7 @@ export function App() {
           userDefinitions={userDefinitions[inspectedItem.key] ?? []}
           onAddUserDefinition={handleAddUserDefinition}
           onRemoveUserDefinition={handleRemoveUserDefinition}
+          onToggleExamplePinyin={handleToggleExamplePinyin}
           onLearn={() => {
             const batch: StudyItem[] = [];
             const added = new Set<string>();

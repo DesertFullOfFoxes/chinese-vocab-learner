@@ -24,6 +24,7 @@ interface LessonSessionProps {
   onRemoveUserDefinition: (item: StudyItem, definition: string) => void
   onExit: () => void
   onStartNextBatch: () => void
+  onToggleExamplePinyin?: () => void
   onInspectChar?: (hanziChar: string) => void
 }
 
@@ -69,6 +70,7 @@ export function LessonSession({
   onRemoveUserDefinition,
   onExit,
   onStartNextBatch,
+  onToggleExamplePinyin,
   onInspectChar,
 }: LessonSessionProps) {
   const [phase, setPhase] = useState<'study' | 'quiz'>('study')
@@ -181,6 +183,7 @@ export function LessonSession({
         onItemComplete={(doneItem) => onGraduateItem(doneItem)}
         onExit={onExit}
         onStartNextLessons={onStartNextBatch}
+        onToggleExamplePinyin={onToggleExamplePinyin}
         onInspectChar={onInspectChar}
       />
     )
@@ -270,6 +273,7 @@ export function LessonSession({
           onSaveNote={onSaveNote}
           onAddUserDefinition={onAddUserDefinition}
           onRemoveUserDefinition={onRemoveUserDefinition}
+          onToggleExamplePinyin={onToggleExamplePinyin}
           onInspectChar={onInspectChar}
         />
       </div>

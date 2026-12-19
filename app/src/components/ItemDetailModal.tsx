@@ -23,6 +23,7 @@ interface ItemDetailModalProps {
   onSaveNote: (item: StudyItem, customSynonyms: string, mnemonic: string) => void
   onAddUserDefinition: (item: StudyItem, rawInput: string) => void
   onRemoveUserDefinition: (item: StudyItem, definition: string) => void
+  onToggleExamplePinyin?: () => void
   onInspectChar: (hanziChar: string) => void
   onClose: () => void
 }
@@ -39,6 +40,7 @@ export function ItemDetailModal({
   onSaveNote,
   onAddUserDefinition,
   onRemoveUserDefinition,
+  onToggleExamplePinyin,
   onInspectChar,
   onClose,
 }: ItemDetailModalProps) {
@@ -206,6 +208,7 @@ export function ItemDetailModal({
             onSaveNote={onSaveNote}
             onAddUserDefinition={onAddUserDefinition}
             onRemoveUserDefinition={onRemoveUserDefinition}
+            onToggleExamplePinyin={onToggleExamplePinyin}
             onInspectChar={onInspectChar}
           />
         </div>

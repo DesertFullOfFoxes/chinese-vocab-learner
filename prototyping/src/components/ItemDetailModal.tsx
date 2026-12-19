@@ -17,6 +17,7 @@ interface ItemDetailModalProps {
   onAddUserDefinition: (itemKey: string, rawInput: string) => void;
   onRemoveUserDefinition: (itemKey: string, definition: string) => void;
   onLearn: () => void;
+  onToggleExamplePinyin?: () => void;
   onInspectChar: (hanziChar: string) => void;
   onClose: () => void;
 }
@@ -30,6 +31,7 @@ export function ItemDetailModal({
   onAddUserDefinition,
   onRemoveUserDefinition,
   onLearn,
+  onToggleExamplePinyin,
   onInspectChar,
   onClose,
 }: ItemDetailModalProps) {
@@ -137,6 +139,7 @@ export function ItemDetailModal({
             userDefinitions={userDefinitions}
             onAddUserDefinition={onAddUserDefinition}
             onRemoveUserDefinition={onRemoveUserDefinition}
+            onToggleExamplePinyin={onToggleExamplePinyin}
             onInspectChar={onInspectChar}
           />
         </div>

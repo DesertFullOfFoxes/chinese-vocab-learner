@@ -678,6 +678,15 @@ export function VocabApp() {
     [enqueueDeltaSync],
   )
 
+  const handleToggleExamplePinyin = useCallback(() => {
+    setSettings((prev) => {
+      const next: UserSettings = { ...prev, showExamplePinyin: !prev.showExamplePinyin }
+      if (userRef.current) saveLocalSettings(userRef.current.id, next)
+      enqueueDeltaSync({ settings: next })
+      return next
+    })
+  }, [enqueueDeltaSync])
+
   const nextLessonBatch = useMemo(() => {
     if (!curriculum) return []
     const batch: StudyItem[] = []
@@ -1198,6 +1207,7 @@ export function VocabApp() {
             setView('dashboard')
           }}
           onStartNextBatch={startLessons}
+          onToggleExamplePinyin={handleToggleExamplePinyin}
           onInspectChar={handleInspectChar}
         />
       )}
@@ -1217,6 +1227,7 @@ export function VocabApp() {
             setDayTick(getStudyDayKey())
             setView('dashboard')
           }}
+          onToggleExamplePinyin={handleToggleExamplePinyin}
           onInspectChar={handleInspectChar}
         />
       )}
@@ -1249,6 +1260,7 @@ export function VocabApp() {
           onSaveNote={handleSaveNote}
           onAddUserDefinition={handleAddUserDefinition}
           onRemoveUserDefinition={handleRemoveUserDefinition}
+          onToggleExamplePinyin={handleToggleExamplePinyin}
           onInspectChar={handleInspectChar}
           onClose={() => setInspectedItem(null)}
         />
