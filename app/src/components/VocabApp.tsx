@@ -16,6 +16,7 @@ import {
 import {
   buildFsrsMapFromAnki,
   bumpDailyStreak,
+  clearLastUser,
   clearPendingSync,
   DEFAULT_SETTINGS,
   DEFAULT_STATS,
@@ -23,11 +24,17 @@ import {
   graduateLessonItem,
   isItemDueToday,
   loadAnkiProgress,
+  loadLastUser,
+  loadLocalNotes,
+  loadLocalSettings,
+  loadLocalSrs,
+  loadLocalStats,
   loadPendingSync,
   mergeBucketRecords,
   normalizeFontFamily,
   normalizeFontWeight,
   recordReviewOutcome,
+  saveLastUser,
   saveLocalNotes,
   saveLocalSettings,
   saveLocalSrs,
@@ -446,6 +453,7 @@ export function VocabApp() {
       }
       const cloud = await res.json()
       if (!cloud?.authenticated || !cloud.user) {
+        clearLastUser()
         if (hasPendingItems(pendingQueueRef.current)) {
           setSessionExpired(true)
           setSyncErrorMessage('Session expired — your reviews are saved locally.')
@@ -462,6 +470,7 @@ export function VocabApp() {
       }
 
       const authedUser = cloud.user as CloudUserInfo
+      saveLastUser(authedUser)
       const userId = authedUser.id
       const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
       const cloudSettings = (cloud.settings ?? { ...DEFAULT_SETTINGS }) as UserSettings
@@ -559,7 +568,10 @@ export function VocabApp() {
 
   useEffect(() => () => clearRetryTimer(), [clearRetryTimer])
 
-  // Initial auth check: require Figma login before loading curriculum or accessing any study views
+  // Initial auth & instant cache boot:
+  // - Returning signed-in users hydrate immediately from localStorage + Cache API curriculum
+  //   while /study-api/state wakes any cold Lambda and revalidates in the background.
+  // - First-time or signed-out visitors wait for /study-api/state so logged-out access stays gated.
   useEffect(() => {
     let cancelled = false
     const params = new URLSearchParams(window.location.search)
@@ -569,8 +581,53 @@ export function VocabApp() {
       )
     }
 
+    const startCurriculumLoad = () => {
+      loadCurriculum()
+        .then((curr) => {
+          if (!cancelled) setCurriculum(curr)
+        })
+        .catch((err) => {
+          if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err))
+        })
+    }
+
+    const cachedUser = loadLastUser()
+    if (cachedUser) {
+      const userId = cachedUser.id
+      const cachedSrs = loadLocalSrs(userId)
+      const cachedSettings = loadLocalSettings(userId)
+      const cachedStats = loadLocalStats(userId)
+      const cachedNotes = loadLocalNotes(userId)
+      const restoredPending = loadPendingSync(userId)
+      pendingQueueRef.current = restoredPending
+      const restoredCount = Object.keys(restoredPending.records).length
+      setPendingCount(restoredCount)
+
+      const hydratedSrs =
+        restoredCount > 0 ? mergeBucketRecords(cachedSrs, restoredPending.records) : cachedSrs
+      const hydratedSettings = restoredPending.settings ?? cachedSettings
+      const hydratedStats = restoredPending.stats ?? cachedStats
+
+      userRef.current = cachedUser
+      srsMapRef.current = hydratedSrs
+      statsRef.current = hydratedStats
+      notesMapRef.current = cachedNotes
+
+      setUser(cachedUser)
+      setSrsMap(hydratedSrs)
+      setSettings(hydratedSettings)
+      setStats(hydratedStats)
+      setNotesMap(cachedNotes)
+      setAuthStatus('authenticated')
+      setIsRefreshing(true)
+      setSyncStatus('syncing')
+
+      // Load curriculum from local Cache API in parallel with cold Lambda wake-up
+      startCurriculumLoad()
+    }
+
     const controller = new AbortController()
-    const timeoutId = window.setTimeout(() => controller.abort(), 15_000)
+    const timeoutId = window.setTimeout(() => controller.abort(), 25_000)
 
     fetch('/study-api/state', { signal: controller.signal, cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
@@ -579,7 +636,32 @@ export function VocabApp() {
       .then((cloud) => {
         if (cancelled) return
 
-        if (!cloud?.authenticated || !cloud.user) {
+        // Network error / Lambda timeout: keep cached session usable with a retry banner
+        if (!cloud) {
+          if (cachedUser) {
+            setIsRefreshing(false)
+            setSyncStatus('error')
+            setSyncErrorMessage('Could not reach cloud — tap Retry to sync.')
+          } else {
+            setUser(null)
+            setAuthStatus('unauthenticated')
+          }
+          return
+        }
+
+        if (!cloud.authenticated || !cloud.user) {
+          clearLastUser()
+          setIsRefreshing(false)
+          if (cachedUser && hasPendingItems(pendingQueueRef.current)) {
+            setSessionExpired(true)
+            setSyncErrorMessage('Session expired — your reviews are saved locally.')
+            setSyncStatus('error')
+            return
+          }
+          userRef.current = null
+          srsMapRef.current = {}
+          statsRef.current = { ...DEFAULT_STATS }
+          notesMapRef.current = {}
           setUser(null)
           setSrsMap({})
           setNotesMap({})
@@ -591,21 +673,26 @@ export function VocabApp() {
 
         const authedUser = cloud.user as CloudUserInfo
         const userId = authedUser.id
+        saveLastUser(authedUser)
+
         const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
         const cloudSettings = (cloud.settings ?? { ...DEFAULT_SETTINGS }) as UserSettings
         const cloudStats = (cloud.stats ?? { ...DEFAULT_STATS }) as LearnerStats
         const cloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
 
-        // Recover any unsynced local reviews saved before a reload / session expiry
-        const restoredPending = loadPendingSync(userId)
-        pendingQueueRef.current = restoredPending
-        const restoredCount = Object.keys(restoredPending.records).length
-        setPendingCount(restoredCount)
+        // Merge any unsynced local reviews (including ones completed while Lambda was waking up)
+        const currentPending =
+          cachedUser && cachedUser.id === userId
+            ? pendingQueueRef.current
+            : loadPendingSync(userId)
+        pendingQueueRef.current = currentPending
+        const pendingRecCount = Object.keys(currentPending.records).length
+        setPendingCount(pendingRecCount)
 
         const mergedSrs =
-          restoredCount > 0 ? mergeBucketRecords(cloudSrs, restoredPending.records) : cloudSrs
-        const mergedSettings = restoredPending.settings ?? cloudSettings
-        const mergedStats = restoredPending.stats ?? cloudStats
+          pendingRecCount > 0 ? mergeBucketRecords(cloudSrs, currentPending.records) : cloudSrs
+        const mergedSettings = currentPending.settings ?? cloudSettings
+        const mergedStats = currentPending.stats ?? cloudStats
 
         userRef.current = authedUser
         srsMapRef.current = mergedSrs
@@ -622,30 +709,35 @@ export function VocabApp() {
         saveLocalSettings(userId, mergedSettings)
         saveLocalStats(userId, mergedStats)
         saveLocalNotes(userId, cloudNotes)
-        setSyncStatus(hasPendingItems(restoredPending) ? 'syncing' : 'saved')
+        setIsRefreshing(false)
+        setSessionExpired(false)
+        setSyncErrorMessage(null)
         setAuthStatus('authenticated')
+
+        if (hasPendingItems(currentPending)) {
+          setSyncStatus('syncing')
+          if (curriculumRef.current) {
+            void flushPendingSync()
+          }
+        } else {
+          setSyncStatus('saved')
+        }
 
         // Clean any leftover ?authError=1 from the URL after a successful login
         if (params.has('authError')) {
           params.delete('authError')
           const nextSearch = params.toString()
-          window.history.replaceState({}, '', `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`)
+          window.history.replaceState(
+            {},
+            '',
+            `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`,
+          )
         }
 
-        // Load static curriculum only after authentication succeeds
-        loadCurriculum()
-          .then((curr) => {
-            if (!cancelled) setCurriculum(curr)
-          })
-          .catch((err) => {
-            if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err))
-          })
-
-        loadAnkiProgress()
-          .then((anki) => {
-            if (!cancelled && anki) setAnkiProgress(anki)
-          })
-          .catch(() => undefined)
+        // If not already started optimistically, load curriculum now
+        if (!cachedUser) {
+          startCurriculumLoad()
+        }
       })
 
     return () => {
@@ -653,9 +745,24 @@ export function VocabApp() {
       controller.abort()
       window.clearTimeout(timeoutId)
     }
-  }, [])
+  }, [flushPendingSync])
+
+  // Lazy-load the 588 KB Anki export only when Settings is opened
+  useEffect(() => {
+    if (!showSettings || ankiProgress) return
+    let cancelled = false
+    loadAnkiProgress()
+      .then((anki) => {
+        if (!cancelled && anki) setAnkiProgress(anki)
+      })
+      .catch(() => undefined)
+    return () => {
+      cancelled = true
+    }
+  }, [showSettings, ankiProgress])
 
   const handleSignOut = useCallback(() => {
+    clearLastUser()
     setShowSettings(false)
     setShowFeedback(false)
     setInspectedItem(null)

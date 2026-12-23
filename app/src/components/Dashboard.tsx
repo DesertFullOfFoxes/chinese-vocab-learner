@@ -151,7 +151,9 @@ export function Dashboard({
 
         <div className="hero-card">
           <div className="hero-top">
-            <span className="hero-label">Reviews</span>
+            <span className="hero-label">
+              Reviews{isRefreshing ? ' · Syncing…' : ''}
+            </span>
             <span
               className={`hero-count ${dueReviews.length === 0 ? 'zero' : ''} ${isRefreshing ? 'refreshing' : ''}`}
             >

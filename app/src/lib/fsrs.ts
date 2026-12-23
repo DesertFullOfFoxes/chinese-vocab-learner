@@ -1,6 +1,7 @@
 import type {
   AnkiExportRecord,
   AnkiProgressData,
+  CloudUserInfo,
   FsrsRecord,
   LearnerStats,
   StudyNoteRecord,
@@ -37,6 +38,7 @@ const LOCAL_SETTINGS_PREFIX = 'cvl_payload_settings_v3_'
 const LOCAL_NOTES_PREFIX = 'cvl_payload_notes_v3_'
 const LOCAL_STATS_PREFIX = 'cvl_payload_stats_v3_'
 const LOCAL_PENDING_SYNC_PREFIX = 'cvl_payload_pending_sync_v1_'
+const LOCAL_LAST_USER_KEY = 'cvl_payload_last_user_v1'
 
 export const RETENTION_OPTIONS = [
   { value: 0.8, label: '80% (Lighter workload)' },
@@ -664,6 +666,42 @@ export function clearPendingSync(userId: string): void {
   if (typeof window === 'undefined' || !userId) return
   try {
     localStorage.removeItem(`${LOCAL_PENDING_SYNC_PREFIX}${userId}`)
+  } catch {
+    // Ignore
+  }
+}
+
+export function loadLastUser(): CloudUserInfo | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = localStorage.getItem(LOCAL_LAST_USER_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as Partial<CloudUserInfo>
+    if (typeof parsed.id !== 'string' || !parsed.id) return null
+    return {
+      id: parsed.id,
+      email: typeof parsed.email === 'string' ? parsed.email : '',
+      figmaHandle: typeof parsed.figmaHandle === 'string' ? parsed.figmaHandle : null,
+      figmaImageUrl: typeof parsed.figmaImageUrl === 'string' ? parsed.figmaImageUrl : null,
+    }
+  } catch {
+    return null
+  }
+}
+
+export function saveLastUser(user: CloudUserInfo): void {
+  if (typeof window === 'undefined' || !user?.id) return
+  try {
+    localStorage.setItem(LOCAL_LAST_USER_KEY, JSON.stringify(user))
+  } catch {
+    // Ignore
+  }
+}
+
+export function clearLastUser(): void {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.removeItem(LOCAL_LAST_USER_KEY)
   } catch {
     // Ignore
   }

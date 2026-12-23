@@ -91,50 +91,90 @@ export function buildProgressiveQueue(hanzi: HanziEntry[], vocab: VocabEntry[]):
   return queue
 }
 
+const CURRICULUM_CACHE_VERSION = 'v2'
+const CURRICULUM_CACHE_NAME = `cvl-curriculum-${CURRICULUM_CACHE_VERSION}`
+
+async function fetchCachedJson<T>(url: string, label: string): Promise<T> {
+  const canUseCacheApi = typeof window !== 'undefined' && 'caches' in window
+
+  if (canUseCacheApi) {
+    try {
+      const cache = await window.caches.open(CURRICULUM_CACHE_NAME)
+      const cached = await cache.match(url)
+      if (cached) {
+        try {
+          return (await cached.json()) as T
+        } catch {
+          await cache.delete(url).catch(() => undefined)
+        }
+      }
+
+      const res = await fetch(url)
+      if (!res.ok) throw new Error(`Failed to load ${label} (${res.status})`)
+      const clone = res.clone()
+      const data = (await res.json()) as T
+      void cache.put(url, clone).catch(() => undefined)
+      // Clean up older curriculum cache versions asynchronously
+      void window.caches
+        .keys()
+        .then((keys) =>
+          Promise.all(
+            keys
+              .filter((k) => k.startsWith('cvl-curriculum-') && k !== CURRICULUM_CACHE_NAME)
+              .map((k) => window.caches.delete(k)),
+          ),
+        )
+        .catch(() => undefined)
+      return data
+    } catch {
+      // Fall through to plain fetch if Cache API is blocked (e.g. strict private mode)
+    }
+  }
+
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`Failed to load ${label} (${res.status})`)
+  return (await res.json()) as T
+}
+
 let cachedPromise: Promise<CurriculumData> | null = null
 
 export function loadCurriculum(): Promise<CurriculumData> {
   if (cachedPromise) return cachedPromise
 
   cachedPromise = Promise.all([
-    fetch('/data/radicals.json').then((r) => {
-      if (!r.ok) throw new Error(`Failed to load radicals.json (${r.status})`)
-      return r.json() as Promise<RadicalEntry[]>
-    }),
-    fetch('/data/hanzi.json').then((r) => {
-      if (!r.ok) throw new Error(`Failed to load hanzi.json (${r.status})`)
-      return r.json() as Promise<HanziEntry[]>
-    }),
-    fetch('/data/vocab.json').then((r) => {
-      if (!r.ok) throw new Error(`Failed to load vocab.json (${r.status})`)
-      return r.json() as Promise<VocabEntry[]>
-    }),
-  ]).then(([radicals, hanzi, vocab]) => {
-    const radicalsBySymbol = new Map<string, RadicalEntry>()
-    for (const r of radicals) radicalsBySymbol.set(r.radical, r)
+    fetchCachedJson<HanziEntry[]>(`/data/hanzi.json?v=${CURRICULUM_CACHE_VERSION}`, 'hanzi.json'),
+    fetchCachedJson<VocabEntry[]>(`/data/vocab.json?v=${CURRICULUM_CACHE_VERSION}`, 'vocab.json'),
+  ])
+    .then(([hanzi, vocab]) => {
+      const radicals: RadicalEntry[] = []
+      const radicalsBySymbol = new Map<string, RadicalEntry>()
 
-    const hanziByChar = new Map<string, HanziEntry>()
-    for (const h of hanzi) hanziByChar.set(h.hanzi, h)
+      const hanziByChar = new Map<string, HanziEntry>()
+      for (const h of hanzi) hanziByChar.set(h.hanzi, h)
 
-    const vocabById = new Map<string, VocabEntry>()
-    for (const v of vocab) vocabById.set(v.id, v)
+      const vocabById = new Map<string, VocabEntry>()
+      for (const v of vocab) vocabById.set(v.id, v)
 
-    const queue = buildProgressiveQueue(hanzi, vocab)
-    const itemsByKey = new Map<string, StudyItem>()
-    for (const item of queue) itemsByKey.set(item.key, item)
+      const queue = buildProgressiveQueue(hanzi, vocab)
+      const itemsByKey = new Map<string, StudyItem>()
+      for (const item of queue) itemsByKey.set(item.key, item)
 
-    return {
-      radicals,
-      hanzi,
-      vocab,
-      radicalsBySymbol,
-      hanziByChar,
-      vocabById,
-      queue,
-      itemsByKey,
-      hskLevels: [...HSK_LEVELS],
-    }
-  })
+      return {
+        radicals,
+        hanzi,
+        vocab,
+        radicalsBySymbol,
+        hanziByChar,
+        vocabById,
+        queue,
+        itemsByKey,
+        hskLevels: [...HSK_LEVELS],
+      }
+    })
+    .catch((err) => {
+      cachedPromise = null
+      throw err
+    })
 
   return cachedPromise
 }

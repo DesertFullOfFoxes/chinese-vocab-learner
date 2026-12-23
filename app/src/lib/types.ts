@@ -29,22 +29,22 @@ export interface HanziComponent {
   meaning: string;
   pinyin: string;
   role: string;
-  inRadicals: boolean;
-  inHanzi: boolean;
+  inRadicals?: boolean;
+  inHanzi?: boolean;
 }
 
 export interface HanziEtymology {
-  type: string;
-  semantic: string | null;
-  phonetic: string | null;
-  hint: string;
+  type?: string;
+  semantic?: string | null;
+  phonetic?: string | null;
+  hint?: string;
 }
 
 export interface SimilarHanzi {
   hanzi: string;
   pinyin: string;
   meaning: string;
-  sharedComponents: string[];
+  sharedComponents?: string[];
   differentiator: {
     thisHas: string[];
     otherHas: string[];
@@ -56,56 +56,56 @@ export interface ExampleVocabRef {
   term: string;
   pinyin: string;
   meaning: string;
-  hskLevel: string;
+  hskLevel?: string;
 }
 
 export interface HanziEntry {
   id: string;
-  order: number;
+  order?: number;
   hanzi: string;
   traditional: string;
-  traditionalVariants: string[];
+  traditionalVariants?: string[];
   hskLevel: string;
   hskLevelNum: number;
-  writingLevel: string | null;
-  strokes: number;
-  frequency: number;
+  writingLevel?: string | null;
+  strokes?: number;
+  frequency?: number;
   pinyin: string[];
   pinyinNumbered: string[];
   meaning: string;
   meanings: string[];
   explanation: string | null;
   pronunciations: HanziPronunciation[];
-  radical: {
+  radical?: {
     symbol: string;
     canonical: string;
     kangxiNumber: number | null;
     name: string;
   };
   decomposition: {
-    ids: string;
-    structure: string;
+    ids?: string;
+    structure?: string;
     components: HanziComponent[];
-    radicals: string[];
+    radicals?: string[];
   };
   etymology: HanziEtymology | null;
   similar: SimilarHanzi[];
-  vocabCount: number;
+  vocabCount?: number;
   exampleVocab: ExampleVocabRef[];
 }
 
 export interface VocabExample {
   zh: string;
-  traditional: string;
+  traditional?: string;
   pinyin: string;
-  pinyinNumbered: string;
+  pinyinNumbered?: string;
   en: string;
-  source: string;
+  source?: string;
 }
 
 export interface VocabEntry {
   id: string;
-  order: number;
+  order?: number;
   term: string;
   traditional: string;
   display?: string;
@@ -116,12 +116,12 @@ export interface VocabEntry {
   pos: string[];
   pinyin: string[];
   pinyinNumbered: string[];
-  pronunciations: { pinyin: string; numbered: string }[];
+  pronunciations?: { pinyin: string; numbered: string }[];
   definitions: string[];
   explanation: string | null;
   classifiers: string[];
   hanzi: string[];
-  frequency: number | null;
+  frequency?: number | null;
   examples: VocabExample[];
 }
 
