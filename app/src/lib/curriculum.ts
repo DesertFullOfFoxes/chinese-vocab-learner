@@ -1,10 +1,13 @@
 import type {
+  FsrsRecord,
   HanziEntry,
   HskBucket,
   RadicalEntry,
   StudyItem,
+  StudyNoteRecord,
   VocabEntry,
 } from './types'
+import { appendUserDefinitions } from './userDefinitions'
 
 export interface CurriculumData {
   radicals: RadicalEntry[]
@@ -13,6 +16,7 @@ export interface CurriculumData {
   radicalsBySymbol: Map<string, RadicalEntry>
   hanziByChar: Map<string, HanziEntry>
   vocabById: Map<string, VocabEntry>
+  vocabKeyAliases: Map<string, string>
   queue: StudyItem[]
   itemsByKey: Map<string, StudyItem>
   hskLevels: string[]
@@ -91,7 +95,7 @@ export function buildProgressiveQueue(hanzi: HanziEntry[], vocab: VocabEntry[]):
   return queue
 }
 
-const CURRICULUM_CACHE_VERSION = 'v2'
+const CURRICULUM_CACHE_VERSION = 'v3'
 const CURRICULUM_CACHE_NAME = `cvl-curriculum-${CURRICULUM_CACHE_VERSION}`
 
 async function fetchCachedJson<T>(url: string, label: string): Promise<T> {
@@ -153,7 +157,15 @@ export function loadCurriculum(): Promise<CurriculumData> {
       for (const h of hanzi) hanziByChar.set(h.hanzi, h)
 
       const vocabById = new Map<string, VocabEntry>()
-      for (const v of vocab) vocabById.set(v.id, v)
+      const vocabKeyAliases = new Map<string, string>()
+      for (const v of vocab) {
+        vocabById.set(v.id, v)
+        if (v.mergedIds && v.mergedIds.length > 0) {
+          for (const legacyId of v.mergedIds) {
+            vocabKeyAliases.set(`vocab:${legacyId}`, `vocab:${v.id}`)
+          }
+        }
+      }
 
       const queue = buildProgressiveQueue(hanzi, vocab)
       const itemsByKey = new Map<string, StudyItem>()
@@ -166,6 +178,7 @@ export function loadCurriculum(): Promise<CurriculumData> {
         radicalsBySymbol,
         hanziByChar,
         vocabById,
+        vocabKeyAliases,
         queue,
         itemsByKey,
         hskLevels: [...HSK_LEVELS],
@@ -179,19 +192,147 @@ export function loadCurriculum(): Promise<CurriculumData> {
   return cachedPromise
 }
 
+/**
+ * Conservatively merge two FSRS records when a merged-away homograph vocab key
+ * collides with its surviving canonical vocab key.
+ */
+export function mergeHomographFsrsRecords(
+  keepRec: FsrsRecord,
+  remRec: FsrsRecord,
+  keepKey: string,
+): FsrsRecord {
+  const keepInactive = Boolean(keepRec.burned || keepRec.retired)
+  const remInactive = Boolean(remRec.burned || remRec.retired)
+  if (keepInactive && !remInactive) return { ...remRec, key: keepKey }
+  if (!keepInactive && remInactive) return { ...keepRec, key: keepKey }
+  if (keepRec.burned && remRec.burned) {
+    return (remRec.stability ?? 0) > (keepRec.stability ?? 0)
+      ? { ...remRec, key: keepKey }
+      : { ...keepRec, key: keepKey }
+  }
+
+  const base = remRec.stability < keepRec.stability ? remRec : keepRec
+  const dueDay =
+    keepRec.dueDay && remRec.dueDay
+      ? keepRec.dueDay <= remRec.dueDay
+        ? keepRec.dueDay
+        : remRec.dueDay
+      : (base.dueDay ?? keepRec.dueDay ?? remRec.dueDay ?? null)
+  const lastReviewDay =
+    keepRec.lastReviewDay >= remRec.lastReviewDay
+      ? keepRec.lastReviewDay
+      : remRec.lastReviewDay
+
+  return {
+    ...base,
+    key: keepKey,
+    stability: Math.min(keepRec.stability, remRec.stability),
+    difficulty: Math.max(keepRec.difficulty, remRec.difficulty),
+    dueDay: keepInactive && remInactive ? null : dueDay,
+    lastReviewDay,
+    reps: Math.max(keepRec.reps, remRec.reps),
+    lapses: Math.max(keepRec.lapses, remRec.lapses),
+    learnedAt: Math.min(keepRec.learnedAt, remRec.learnedAt),
+    burned: Boolean(keepRec.burned && remRec.burned),
+    burnedAt:
+      keepRec.burned && remRec.burned
+        ? (keepRec.burnedAt ?? remRec.burnedAt ?? null)
+        : null,
+    retired: Boolean(keepRec.retired && remRec.retired),
+  }
+}
+
+export function remapSrsMapKeys(
+  srsMap: Record<string, FsrsRecord>,
+  aliases: Map<string, string>,
+): { map: Record<string, FsrsRecord>; changed: boolean } {
+  if (aliases.size === 0) return { map: srsMap, changed: false }
+  let changed = false
+  const out: Record<string, FsrsRecord> = {}
+  for (const [key, rec] of Object.entries(srsMap)) {
+    const canonicalKey = aliases.get(key) ?? key
+    if (canonicalKey !== key || rec.key !== canonicalKey) {
+      changed = true
+    }
+    const normalized: FsrsRecord =
+      rec.key === canonicalKey ? rec : { ...rec, key: canonicalKey }
+    const existing = out[canonicalKey]
+    if (existing) {
+      out[canonicalKey] = mergeHomographFsrsRecords(existing, normalized, canonicalKey)
+      changed = true
+    } else {
+      out[canonicalKey] = normalized
+    }
+  }
+  return { map: changed ? out : srsMap, changed }
+}
+
+export function remapNotesMapKeys(
+  notesMap: Record<string, StudyNoteRecord>,
+  aliases: Map<string, string>,
+): { map: Record<string, StudyNoteRecord>; changed: boolean } {
+  if (aliases.size === 0) return { map: notesMap, changed: false }
+  let changed = false
+  const out: Record<string, StudyNoteRecord> = {}
+  for (const [key, note] of Object.entries(notesMap)) {
+    const canonicalKey = aliases.get(key) ?? key
+    if (canonicalKey !== key || note.itemKey !== canonicalKey) {
+      changed = true
+    }
+    const existing = out[canonicalKey]
+    if (existing) {
+      const mergedSyn = note.customSynonyms
+        ? appendUserDefinitions(existing.customSynonyms, note.customSynonyms).nextRaw
+        : existing.customSynonyms
+      const mergedMnem =
+        existing.mnemonic && note.mnemonic && existing.mnemonic !== note.mnemonic
+          ? `${existing.mnemonic}\n${note.mnemonic}`
+          : existing.mnemonic || note.mnemonic
+      out[canonicalKey] = {
+        ...existing,
+        itemKey: canonicalKey,
+        customSynonyms: mergedSyn,
+        mnemonic: mergedMnem,
+      }
+      changed = true
+    } else {
+      out[canonicalKey] =
+        note.itemKey === canonicalKey ? note : { ...note, itemKey: canonicalKey }
+    }
+  }
+  return { map: changed ? out : notesMap, changed }
+}
+
 export function getItemDisplayTerm(item: StudyItem): string {
   return item.kind === 'hanzi' ? item.data.hanzi : item.data.term
 }
 
 export function getItemTraditional(item: StudyItem): string {
+  if (
+    item.kind === 'vocab' &&
+    item.data.traditionalVariants &&
+    item.data.traditionalVariants.length > 1 &&
+    item.data.traditionalVariants.some((tv) => tv !== item.data.term)
+  ) {
+    return item.data.traditionalVariants.join(' / ')
+  }
   return item.data.traditional
 }
 
 export function getItemPrimaryPinyin(item: StudyItem): string {
+  if (item.kind === 'vocab' && item.data.senses && item.data.senses.length > 1) {
+    return item.data.pinyin.join(' · ')
+  }
   return item.data.pinyin[0] ?? ''
 }
 
 export function getItemPrimaryMeaning(item: StudyItem): string {
   if (item.kind === 'hanzi') return item.data.meaning
+  if (item.data.senses && item.data.senses.length > 1) {
+    return item.data.senses
+      .map((s) => s.definitions[0])
+      .filter(Boolean)
+      .join('; ')
+  }
   return item.data.definitions[0] ?? ''
 }

@@ -141,16 +141,33 @@ export function getItemDisplayTerm(item: StudyItem): string {
 }
 
 export function getItemTraditional(item: StudyItem): string {
-  return item.kind === "hanzi" ? item.data.traditional : item.data.traditional;
+  if (
+    item.kind === "vocab" &&
+    item.data.traditionalVariants &&
+    item.data.traditionalVariants.length > 1 &&
+    item.data.traditionalVariants.some((tv) => tv !== item.data.term)
+  ) {
+    return item.data.traditionalVariants.join(" / ");
+  }
+  return item.data.traditional;
 }
 
 export function getItemPrimaryPinyin(item: StudyItem): string {
+  if (item.kind === "vocab" && item.data.senses && item.data.senses.length > 1) {
+    return item.data.pinyin.join(" · ");
+  }
   return item.data.pinyin[0] ?? "";
 }
 
 export function getItemPrimaryMeaning(item: StudyItem): string {
   if (item.kind === "hanzi") {
     return item.data.meaning;
+  }
+  if (item.data.senses && item.data.senses.length > 1) {
+    return item.data.senses
+      .map((s) => s.definitions[0])
+      .filter(Boolean)
+      .join("; ");
   }
   return item.data.definitions[0] ?? "";
 }

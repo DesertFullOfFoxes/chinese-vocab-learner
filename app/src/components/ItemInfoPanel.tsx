@@ -459,23 +459,78 @@ export function ItemInfoPanel({
   const showReading = section === 'all' || section === 'reading' || section === 'quiz-reading'
   const showExamples = section === 'all' || section === 'examples'
   const showHanzi = section === 'hanzi'
+  const senses = v.senses && v.senses.length > 1 ? v.senses : null
+  const hasDistinctReadings = Boolean(senses && new Set(senses.map((s) => s.pinyin)).size > 1)
+  const showSensePinyin = Boolean(hasDistinctReadings && section !== 'quiz-meaning')
+  const traditionalDisplay =
+    v.traditionalVariants &&
+    v.traditionalVariants.length > 1 &&
+    v.traditionalVariants.some((tv) => tv !== v.term)
+      ? v.traditionalVariants.join(' / ')
+      : v.traditional
+  const maxExamples = senses
+    ? Math.min(4, Math.max(section === 'all' ? 2 : 3, senses.length))
+    : section === 'all'
+      ? 2
+      : 3
 
   return (
     <div className={`info-wrap ${compact ? 'compact' : ''}`}>
       {showMeaning && (
         <div className="info-block">
           <div className="info-heading">Meaning</div>
-          <div className="info-main-text" style={{ fontWeight: 'var(--fw-ui-strong)' }}>
-            {v.definitions.join('; ')}
-          </div>
-          {v.pos.length > 0 && (
-            <div className="pos-row">
-              {v.pos.map((p) => (
-                <span className="pos-pill" key={p}>
-                  {p}
-                </span>
+          {senses ? (
+            <div className="sense-list">
+              {senses.map((sense, sIdx) => (
+                <div
+                  className="sense-item"
+                  key={`${sense.pinyinNumbered}-${sense.pos.join(',')}-${sIdx}`}
+                >
+                  <div className="sense-head">
+                    {showSensePinyin && <span className="sense-pinyin">{sense.pinyin}</span>}
+                    {settings.showTraditional &&
+                      v.traditionalVariants &&
+                      v.traditionalVariants.length > 1 && (
+                        <span className="sense-trad cjk">
+                          {sense.traditional ?? v.traditional}
+                        </span>
+                      )}
+                    <span className="info-main-text" style={{ fontWeight: 'var(--fw-ui-strong)' }}>
+                      {sense.definitions.join('; ')}
+                    </span>
+                  </div>
+                  {sense.pos.length > 0 && (
+                    <div className="pos-row">
+                      {sense.pos.map((p) => (
+                        <span className="pos-pill" key={p}>
+                          {p}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {sense.explanation && (
+                    <div className="info-sub-text" style={{ lineHeight: 1.55 }}>
+                      {sense.explanation}
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
+          ) : (
+            <>
+              <div className="info-main-text" style={{ fontWeight: 'var(--fw-ui-strong)' }}>
+                {v.definitions.join('; ')}
+              </div>
+              {v.pos.length > 0 && (
+                <div className="pos-row">
+                  {v.pos.map((p) => (
+                    <span className="pos-pill" key={p}>
+                      {p}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </>
           )}
           {onAddUserDefinition && onRemoveUserDefinition && (
             <UserDefinitionsRow
@@ -485,19 +540,19 @@ export function ItemInfoPanel({
               onRemove={onRemoveUserDefinition}
             />
           )}
-          {v.explanation && (
+          {!senses && v.explanation && (
             <div className="info-sub-text" style={{ marginTop: 4, lineHeight: 1.55 }}>
               {v.explanation}
             </div>
           )}
           {(v.classifiers.length > 0 ||
-            (settings.showTraditional && v.traditional !== v.term) ||
+            (settings.showTraditional && traditionalDisplay !== v.term) ||
             (v.variants && v.variants.length > 0)) && (
             <div className="info-sub-text">
               {[
                 v.classifiers.length > 0 ? `CL: ${v.classifiers.join(', ')}` : '',
-                settings.showTraditional && v.traditional !== v.term
-                  ? `Trad: ${v.traditional}`
+                settings.showTraditional && traditionalDisplay !== v.term
+                  ? `Trad: ${traditionalDisplay}`
                   : '',
                 v.variants && v.variants.length > 0 ? `Variants: ${v.variants.join(', ')}` : '',
               ]
@@ -529,6 +584,27 @@ export function ItemInfoPanel({
             </div>
             <AudioButton text={v.term} />
           </div>
+          {section === 'reading' && senses && hasDistinctReadings && (
+            <div className="clean-list" style={{ marginTop: 4 }}>
+              {senses.map((sense, sIdx) => (
+                <div
+                  className="clean-row"
+                  key={`${sense.pinyinNumbered}-${sense.pos.join(',')}-${sIdx}`}
+                >
+                  <span
+                    style={{
+                      minWidth: 52,
+                      color: 'var(--text-muted)',
+                      fontWeight: 'var(--fw-ui-strong)',
+                    }}
+                  >
+                    {sense.pinyin}
+                  </span>
+                  <span>{sense.definitions.join('; ')}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -547,7 +623,7 @@ export function ItemInfoPanel({
             </button>
           </div>
           <div>
-            {v.examples.slice(0, section === 'all' ? 2 : 3).map((ex, i) => (
+            {v.examples.slice(0, maxExamples).map((ex, i) => (
               <div className="example-block" key={i}>
                 <div className="example-zh-row">
                   <div className="example-zh-stack">

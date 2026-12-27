@@ -65,6 +65,7 @@ export function BrowseView({
 
       if (getItemDisplayTerm(item).includes(q)) return true
       if (item.data.traditional.includes(q)) return true
+      if (item.data.traditionalVariants?.some((tv) => tv.includes(q))) return true
       if (item.data.pinyin.some((p) => p.toLowerCase().includes(q))) return true
       if (item.data.pinyinNumbered.some((p) => p.toLowerCase().includes(q))) return true
       if (getItemPrimaryMeaning(item).toLowerCase().includes(q)) return true

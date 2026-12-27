@@ -609,9 +609,11 @@ export function gradePinyin(userInput: string, item: StudyItem): GradeResult {
 
   // 4. Right syllables, wrong tone -> INCORRECT
   if (wrongToneCandidate) {
+    const expectedDisplay =
+      item.data.pinyin.length > 1 ? item.data.pinyin.join(" / ") : wrongToneCandidate.display;
     return {
       status: "incorrect",
-      message: `Correct answer: ${wrongToneCandidate.display}`,
+      message: `Correct answer: ${expectedDisplay}`,
     };
   }
 

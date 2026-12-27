@@ -68,6 +68,10 @@ const slimVocab = masterVocab.map((v) => ({
   id: v.id,
   term: v.term,
   traditional: v.traditional,
+  ...(v.traditionalVariants && v.traditionalVariants.length > 1
+    ? { traditionalVariants: v.traditionalVariants }
+    : {}),
+  ...(v.mergedIds && v.mergedIds.length > 0 ? { mergedIds: v.mergedIds } : {}),
   ...(v.display ? { display: v.display } : {}),
   ...(v.variants && v.variants.length > 0 ? { variants: v.variants } : {}),
   hskLevel: v.hskLevel,
@@ -76,14 +80,17 @@ const slimVocab = masterVocab.map((v) => ({
   pinyin: v.pinyin,
   pinyinNumbered: v.pinyinNumbered,
   definitions: v.definitions,
+  ...(v.senses && v.senses.length > 1 ? { senses: v.senses } : {}),
   explanation: v.explanation ?? null,
   classifiers: v.classifiers ?? [],
   hanzi: v.hanzi ?? [],
-  examples: (v.examples ?? []).slice(0, 3).map((ex) => ({
-    zh: ex.zh,
-    pinyin: ex.pinyin,
-    en: ex.en,
-  })),
+  examples: (v.examples ?? [])
+    .slice(0, v.senses && v.senses.length > 1 ? Math.min(4, Math.max(3, v.senses.length)) : 3)
+    .map((ex) => ({
+      zh: ex.zh,
+      pinyin: ex.pinyin,
+      en: ex.en,
+    })),
 }))
 
 const hanziOut = JSON.stringify(slimHanzi)

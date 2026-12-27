@@ -74,6 +74,7 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 const ACTIVE_WINDOW = 10;
+const WRONG_ADVANCE_DELAY_MS = 900;
 
 function isEntryStarted(entry: ItemSessionProgress | undefined): boolean {
   if (!entry) return false;
@@ -114,8 +115,35 @@ export function QuizEngine({
   );
   const [wrappingUp, setWrappingUp] = useState(false);
   const [stashedUntouched, setStashedUntouched] = useState<StudyItem[]>([]);
+  const [wrongAdvanceLocked, setWrongAdvanceLocked] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const wrongLockUntilRef = useRef<number>(0);
+  const wrongLockTimerRef = useRef<number | null>(null);
+
+  const clearWrongAdvanceLock = useCallback(() => {
+    wrongLockUntilRef.current = 0;
+    if (wrongLockTimerRef.current !== null) {
+      window.clearTimeout(wrongLockTimerRef.current);
+      wrongLockTimerRef.current = null;
+    }
+    setWrongAdvanceLocked(false);
+  }, []);
+
+  const startWrongAdvanceLock = useCallback(() => {
+    if (wrongLockTimerRef.current !== null) {
+      window.clearTimeout(wrongLockTimerRef.current);
+    }
+    wrongLockUntilRef.current = Date.now() + WRONG_ADVANCE_DELAY_MS;
+    setWrongAdvanceLocked(true);
+    wrongLockTimerRef.current = window.setTimeout(() => {
+      wrongLockTimerRef.current = null;
+      wrongLockUntilRef.current = 0;
+      setWrongAdvanceLocked(false);
+    }, WRONG_ADVANCE_DELAY_MS);
+  }, []);
+
+  useEffect(() => () => clearWrongAdvanceLock(), [clearWrongAdvanceLock]);
 
   useEffect(() => {
     const ordered = mode === "review" ? shuffle(items) : [...items];
@@ -149,7 +177,8 @@ export function QuizEngine({
     setSrsBanner(null);
     setWrappingUp(false);
     setStashedUntouched([]);
-  }, [items, mode]);
+    clearWrongAdvanceLock();
+  }, [items, mode, clearWrongAdvanceLock]);
 
   useEffect(() => {
     if (!grade && current) {
@@ -181,6 +210,7 @@ export function QuizEngine({
 
   const handleRetry = useCallback(() => {
     if (!current || !grade || grade.status === "shake") return;
+    clearWrongAdvanceLock();
     stopSpeaking();
     setGrade(null);
     setAnswer("");
@@ -189,10 +219,12 @@ export function QuizEngine({
     setSrsBanner(null);
     // Synchronous focus inside user gesture keeps iOS Safari keyboard open
     focusInputSync();
-  }, [current, grade, focusInputSync]);
+  }, [current, grade, clearWrongAdvanceLock, focusInputSync]);
 
   const advanceToNext = useCallback(() => {
     if (!current || !grade || grade.status === "shake") return;
+    if (grade.status === "incorrect" && Date.now() < wrongLockUntilRef.current) return;
+    clearWrongAdvanceLock();
     stopSpeaking();
 
     const nextPool = [...pool];
@@ -273,7 +305,16 @@ export function QuizEngine({
       // Synchronous focus inside tap/submit gesture keeps iPhone keyboard up
       focusInputSync();
     }
-  }, [current, grade, pool, waitingItems, progressMap, onItemComplete, focusInputSync]);
+  }, [
+    current,
+    grade,
+    pool,
+    waitingItems,
+    progressMap,
+    onItemComplete,
+    clearWrongAdvanceLock,
+    focusInputSync,
+  ]);
 
   const handleSafeExit = useCallback(() => {
     stopSpeaking();
@@ -440,13 +481,21 @@ export function QuizEngine({
     const trimmed = answer.replace(/\s+/g, " ").trim();
     if (!trimmed) return;
 
+    clearWrongAdvanceLock();
     onAddUserDefinition(current.item.key, trimmed);
     setGrade({
       status: "correct",
       note: `Added "${trimmed}" to your definitions.`,
     });
     showSrsBannerIfCompleting(current.item, current.qKind);
-  }, [current, grade, answer, onAddUserDefinition, showSrsBannerIfCompleting]);
+  }, [
+    current,
+    grade,
+    answer,
+    clearWrongAdvanceLock,
+    onAddUserDefinition,
+    showSrsBannerIfCompleting,
+  ]);
 
   const handleSubmit = useCallback(
     (e?: React.FormEvent) => {
@@ -475,12 +524,14 @@ export function QuizEngine({
       setShowInfo(true);
 
       if (result.status === "correct") {
+        clearWrongAdvanceLock();
         // Auto-play Mandarin pronunciation synchronously after a successful Reading review
         if (current.qKind === "reading" && settings.autoPlayAudio) {
           speakChinese(getItemDisplayTerm(current.item));
         }
         showSrsBannerIfCompleting(current.item, current.qKind);
       } else {
+        startWrongAdvanceLock();
         // On touch phones, dismiss keyboard on incorrect so the info & examples are visible
         if (isCoarsePointer()) {
           inputRef.current?.blur();
@@ -494,6 +545,8 @@ export function QuizEngine({
       userDefinitions,
       advanceToNext,
       triggerShake,
+      clearWrongAdvanceLock,
+      startWrongAdvanceLock,
       showSrsBannerIfCompleting,
       isCoarsePointer,
       settings.autoPlayAudio,
@@ -799,7 +852,12 @@ export function QuizEngine({
                 current.qKind === "meaning" ? "Your response" : "ni3 hao3"
               }
             />
-            <button type="submit" className="answer-go" aria-label="Submit">
+            <button
+              type="submit"
+              className={`answer-go ${wrongAdvanceLocked ? "advance-locked" : ""}`}
+              disabled={isLocked && wrongAdvanceLocked}
+              aria-label="Submit"
+            >
               →
             </button>
           </form>
@@ -932,7 +990,10 @@ export function QuizEngine({
             </button>
             <button
               type="button"
-              className="btn-link stage-ctrl-btn stage-ctrl-next"
+              className={`btn-link stage-ctrl-btn stage-ctrl-next ${
+                wrongAdvanceLocked ? "advance-locked" : ""
+              }`}
+              disabled={wrongAdvanceLocked}
               onClick={advanceToNext}
             >
               Next<span className="kbd-hint"> (Enter)</span> →

@@ -103,11 +103,23 @@ export interface VocabExample {
   source?: string;
 }
 
+export interface VocabSense {
+  pinyin: string;
+  pinyinNumbered: string;
+  pos: string[];
+  definitions: string[];
+  explanation?: string | null;
+  traditional?: string;
+  hskLevel?: string;
+}
+
 export interface VocabEntry {
   id: string;
   order?: number;
   term: string;
   traditional: string;
+  traditionalVariants?: string[];
+  mergedIds?: string[];
   display?: string;
   variants?: string[];
   affixExample?: string;
@@ -118,6 +130,7 @@ export interface VocabEntry {
   pinyinNumbered: string[];
   pronunciations?: { pinyin: string; numbered: string }[];
   definitions: string[];
+  senses?: VocabSense[];
   explanation: string | null;
   classifiers: string[];
   hanzi: string[];

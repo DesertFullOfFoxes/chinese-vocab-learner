@@ -35,6 +35,7 @@ def main() -> int:
     check(len({h["id"] for h in hanzi}) == len(hanzi), "Duplicate hanzi IDs")
     check(len({h["hanzi"] for h in hanzi}) == len(hanzi), "Duplicate hanzi characters")
     check(len({v["id"] for v in vocab}) == len(vocab), "Duplicate vocab IDs")
+    check(len({v["term"] for v in vocab}) == len(vocab), "Duplicate vocab terms (homographs must be merged)")
 
     check([r["order"] for r in radicals] == list(range(1, len(radicals) + 1)), "Radical order not 1..N")
     check([h["order"] for h in hanzi] == list(range(1, len(hanzi) + 1)), "Hanzi order not 1..N")
@@ -212,6 +213,9 @@ def main() -> int:
     from definition_cleaner import CURATED_HANZI_TUTOR, CURATED_VOCAB_TUTOR
 
     vocab_by_id = {v["id"]: v for v in vocab}
+    for v in vocab:
+        for mid in v.get("mergedIds", []):
+            vocab_by_id[mid] = v
     curated_id_mismatches = []
     for vid, (expected_term, _defs, _expl) in CURATED_VOCAB_TUTOR.items():
         actual_v = vocab_by_id.get(vid)

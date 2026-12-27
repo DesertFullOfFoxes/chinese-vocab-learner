@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   getItemDisplayTerm,
-  getItemPrimaryPinyin,
+  getItemTraditional,
   type CurriculumData,
 } from "../lib/curriculum";
 import type { StudyItem, UserSettings } from "../lib/types";
@@ -78,7 +78,8 @@ export function ItemDetailModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const primaryPinyin = getItemPrimaryPinyin(item);
+  const headerPinyin = item.data.pinyin.join(" · ");
+  const tradDisplay = getItemTraditional(item);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -91,15 +92,15 @@ export function ItemDetailModal({
             <div style={{ minWidth: 0 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ fontWeight: "var(--fw-ui-strong)", fontSize: "1rem" }}>
-                  {primaryPinyin}
+                  {headerPinyin}
                 </span>
                 <AudioButton text={getItemDisplayTerm(item)} />
               </div>
               <div className="info-sub-text" style={{ fontSize: "0.78rem" }}>
                 {item.kind === "hanzi" ? "Hanzi" : "Vocab"} · HSK {item.hskLevel}
                 {settings.showTraditional &&
-                  item.data.traditional !== getItemDisplayTerm(item) &&
-                  ` · ${item.data.traditional}`}
+                  tradDisplay !== getItemDisplayTerm(item) &&
+                  ` · ${tradDisplay}`}
               </div>
             </div>
           </div>

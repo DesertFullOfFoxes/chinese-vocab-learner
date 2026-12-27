@@ -52,6 +52,11 @@ export function getAcceptedMeanings(item: StudyItem, note?: StudyNoteRecord): st
     }
   } else {
     rawDefs.push(...item.data.definitions)
+    if (item.data.senses) {
+      for (const sense of item.data.senses) {
+        rawDefs.push(...sense.definitions)
+      }
+    }
   }
 
   const customDefs = parseUserDefinitions(note?.customSynonyms)
@@ -408,8 +413,18 @@ export function gradeMeaning(
     return { status: 'shake', message: PINYIN_IN_MEANING_MSG }
   }
 
-  const primary =
-    item.kind === 'hanzi' ? item.data.meaning : item.data.definitions.slice(0, 3).join('; ')
+  let primary: string
+  if (item.kind === 'hanzi') {
+    primary = item.data.meaning
+  } else if (item.data.senses && item.data.senses.length > 1) {
+    const perSenseLimit = item.data.senses.length >= 3 ? 1 : 2
+    primary = item.data.senses
+      .map((s) => s.definitions.slice(0, perSenseLimit).join('; '))
+      .filter(Boolean)
+      .join(' / ')
+  } else {
+    primary = item.data.definitions.slice(0, 3).join('; ')
+  }
   const customDefs = parseUserDefinitions(note?.customSynonyms)
   const expectedSummary =
     customDefs.length > 0 ? `${primary}; ${customDefs.join('; ')}` : primary

@@ -11,6 +11,8 @@ import {
   getItemDisplayTerm,
   HSK_LEVELS,
   loadCurriculum,
+  remapNotesMapKeys,
+  remapSrsMapKeys,
   type CurriculumData,
 } from '@/lib/curriculum'
 import {
@@ -472,16 +474,22 @@ export function VocabApp() {
       const authedUser = cloud.user as CloudUserInfo
       saveLastUser(authedUser)
       const userId = authedUser.id
-      const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
+      const aliases = curriculumRef.current?.vocabKeyAliases
+      const rawCloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
+      const cloudSrs = aliases ? remapSrsMapKeys(rawCloudSrs, aliases).map : rawCloudSrs
       const cloudSettings = (cloud.settings ?? { ...DEFAULT_SETTINGS }) as UserSettings
       const cloudStats = (cloud.stats ?? { ...DEFAULT_STATS }) as LearnerStats
-      const cloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
+      const rawCloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
+      const cloudNotes = aliases ? remapNotesMapKeys(rawCloudNotes, aliases).map : rawCloudNotes
 
       // Preserve any still-unsynced local deltas on top of cloud state
       const pending = pendingQueueRef.current
+      const pendingRecords = aliases
+        ? remapSrsMapKeys(pending.records, aliases).map
+        : pending.records
       const mergedSrs =
-        Object.keys(pending.records).length > 0
-          ? mergeBucketRecords(cloudSrs, pending.records)
+        Object.keys(pendingRecords).length > 0
+          ? mergeBucketRecords(cloudSrs, pendingRecords)
           : cloudSrs
       const mergedSettings = pending.settings ?? cloudSettings
       const mergedStats = pending.stats ?? cloudStats
@@ -525,9 +533,32 @@ export function VocabApp() {
     void refreshCloudState()
   }, [refreshCloudState])
 
-  // Flush any restored local pending queue as soon as curriculum finishes loading
+  // Remap any legacy merged-homograph keys once curriculum finishes loading,
+  // then flush any restored local pending queue.
   useEffect(() => {
-    if (curriculum && userRef.current && hasPendingItems(pendingQueueRef.current)) {
+    if (!curriculum) return
+    const aliases = curriculum.vocabKeyAliases
+    if (aliases.size > 0) {
+      const srsRemap = remapSrsMapKeys(srsMapRef.current, aliases)
+      if (srsRemap.changed) {
+        srsMapRef.current = srsRemap.map
+        setSrsMap(srsRemap.map)
+        if (userRef.current) saveLocalSrs(userRef.current.id, srsRemap.map)
+      }
+      const notesRemap = remapNotesMapKeys(notesMapRef.current, aliases)
+      if (notesRemap.changed) {
+        notesMapRef.current = notesRemap.map
+        setNotesMap(notesRemap.map)
+        if (userRef.current) saveLocalNotes(userRef.current.id, notesRemap.map)
+      }
+      const pendingRemap = remapSrsMapKeys(pendingQueueRef.current.records, aliases)
+      if (pendingRemap.changed) {
+        pendingQueueRef.current = { ...pendingQueueRef.current, records: pendingRemap.map }
+        setPendingCount(Object.keys(pendingRemap.map).length)
+        if (userRef.current) savePendingSync(userRef.current.id, pendingQueueRef.current)
+      }
+    }
+    if (userRef.current && hasPendingItems(pendingQueueRef.current)) {
       void flushPendingSync()
     }
   }, [curriculum, flushPendingSync])
@@ -675,16 +706,26 @@ export function VocabApp() {
         const userId = authedUser.id
         saveLastUser(authedUser)
 
-        const cloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
+        const aliases = curriculumRef.current?.vocabKeyAliases
+        const rawCloudSrs = (cloud.srsMap ?? {}) as Record<string, FsrsRecord>
+        const cloudSrs = aliases ? remapSrsMapKeys(rawCloudSrs, aliases).map : rawCloudSrs
         const cloudSettings = (cloud.settings ?? { ...DEFAULT_SETTINGS }) as UserSettings
         const cloudStats = (cloud.stats ?? { ...DEFAULT_STATS }) as LearnerStats
-        const cloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
+        const rawCloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
+        const cloudNotes = aliases ? remapNotesMapKeys(rawCloudNotes, aliases).map : rawCloudNotes
 
         // Merge any unsynced local reviews (including ones completed while Lambda was waking up)
         const currentPending =
           cachedUser && cachedUser.id === userId
             ? pendingQueueRef.current
             : loadPendingSync(userId)
+        if (aliases && Object.keys(currentPending.records).length > 0) {
+          const remappedPending = remapSrsMapKeys(currentPending.records, aliases)
+          if (remappedPending.changed) {
+            currentPending.records = remappedPending.map
+            savePendingSync(userId, currentPending)
+          }
+        }
         pendingQueueRef.current = currentPending
         const pendingRecCount = Object.keys(currentPending.records).length
         setPendingCount(pendingRecCount)
@@ -999,7 +1040,10 @@ export function VocabApp() {
   const handleImportAnki = useCallback(
     (includeHanzi: boolean) => {
       if (!ankiProgress || !curriculum) return
-      const imported = buildFsrsMapFromAnki(ankiProgress, includeHanzi)
+      const imported = remapSrsMapKeys(
+        buildFsrsMapFromAnki(ankiProgress, includeHanzi),
+        curriculum.vocabKeyAliases,
+      ).map
       srsMapRef.current = imported
       setSrsMap(imported)
       if (userRef.current) saveLocalSrs(userRef.current.id, imported)
@@ -1023,10 +1067,12 @@ export function VocabApp() {
     (rawText: string): string => {
       if (!curriculum) throw new Error('Curriculum still loading.')
       const imported = parseBackupJson(rawText)
+      const remappedSrs = remapSrsMapKeys(imported.srsMap, curriculum.vocabKeyAliases).map
+      const importedItemCount = Object.keys(remappedSrs).length
 
-      srsMapRef.current = imported.srsMap
-      setSrsMap(imported.srsMap)
-      if (userRef.current) saveLocalSrs(userRef.current.id, imported.srsMap)
+      srsMapRef.current = remappedSrs
+      setSrsMap(remappedSrs)
+      if (userRef.current) saveLocalSrs(userRef.current.id, remappedSrs)
 
       const nextSettings = imported.settings ?? settings
       if (imported.settings) {
@@ -1043,8 +1089,9 @@ export function VocabApp() {
 
       let hydratedNotes: Record<string, StudyNoteRecord> | undefined
       if (imported.notes) {
+        const remappedNotes = remapNotesMapKeys(imported.notes, curriculum.vocabKeyAliases).map
         hydratedNotes = {}
-        for (const [key, note] of Object.entries(imported.notes)) {
+        for (const [key, note] of Object.entries(remappedNotes)) {
           const item = curriculum.itemsByKey.get(key)
           const term = note.term || (item ? getItemDisplayTerm(item) : key)
           hydratedNotes[key] = { ...note, itemKey: key, term }
@@ -1060,8 +1107,8 @@ export function VocabApp() {
       void syncReplaceToCloud({
         settings: imported.settings ? nextSettings : undefined,
         stats: imported.stats ? nextStats : undefined,
-        learnedCount: imported.itemCount,
-        buckets: groupRecordsByBucket(imported.srsMap, curriculum),
+        learnedCount: importedItemCount,
+        buckets: groupRecordsByBucket(remappedSrs, curriculum),
       })
 
       if (user && hydratedNotes) {
@@ -1079,11 +1126,12 @@ export function VocabApp() {
         }
       }
 
+      const noteCount = hydratedNotes ? Object.keys(hydratedNotes).length : 0
       const noteSuffix =
-        imported.noteCount > 0
-          ? ` and ${imported.noteCount} note/definition ${imported.noteCount === 1 ? 'entry' : 'entries'}`
+        noteCount > 0
+          ? ` and ${noteCount} note/definition ${noteCount === 1 ? 'entry' : 'entries'}`
           : ''
-      return `Imported ${imported.itemCount.toLocaleString()} items${noteSuffix}.`
+      return `Imported ${importedItemCount.toLocaleString()} items${noteSuffix}.`
     },
     [curriculum, settings, syncReplaceToCloud, user],
   )
