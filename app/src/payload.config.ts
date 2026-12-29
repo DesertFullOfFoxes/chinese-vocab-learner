@@ -11,6 +11,7 @@ import { LearnerProfiles } from './collections/LearnerProfiles'
 import { StudyProgress } from './collections/StudyProgress'
 import { StudyNotes } from './collections/StudyNotes'
 import { Feedback } from './collections/Feedback'
+import { DefinitionReports } from './collections/DefinitionReports'
 import { getStudyProgressSummaryTool, updateStudyProgressRecordsTool } from './mcp/tools'
 
 const filename = fileURLToPath(import.meta.url)
@@ -23,7 +24,17 @@ export default buildFigmaConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, LearnerProfiles, StudyProgress, StudyNotes, Feedback, Media, Folders, Tags],
+  collections: [
+    Users,
+    LearnerProfiles,
+    StudyProgress,
+    StudyNotes,
+    Feedback,
+    DefinitionReports,
+    Media,
+    Folders,
+    Tags,
+  ],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
@@ -38,6 +49,10 @@ export default buildFigmaConfig({
         feedback: {
           description:
             'User-submitted suggestions, bug reports, wrong-definition reports, and feature ideas with a `completed` checkbox and `adminNote`.',
+        },
+        'definition-reports': {
+          description:
+            'Logged when a learner accepts their own answer on a missed Meaning review: includes itemKey, term, userAnswer, expectedDefinitions, optional note, and a `resolved` checkbox for periodic definition audits.',
         },
         'study-progress': {
           description:

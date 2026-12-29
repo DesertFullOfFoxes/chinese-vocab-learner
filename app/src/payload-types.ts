@@ -161,6 +161,7 @@ export interface Config {
     'study-progress': StudyProgress;
     'study-notes': StudyNote;
     feedback: Feedback;
+    'definition-reports': DefinitionReport;
     media: Media;
     folders: Folder;
     tags: Tag;
@@ -184,6 +185,7 @@ export interface Config {
     'study-progress': StudyProgressSelect<false> | StudyProgressSelect<true>;
     'study-notes': StudyNotesSelect<false> | StudyNotesSelect<true>;
     feedback: FeedbackSelect<false> | FeedbackSelect<true>;
+    'definition-reports': DefinitionReportsSelect<false> | DefinitionReportsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     folders: FoldersSelect<false> | FoldersSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
@@ -397,6 +399,69 @@ export interface Feedback {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "definition-reports".
+ */
+export interface DefinitionReport {
+  id: string;
+  /**
+   * Summary of the reported card and accepted answer
+   */
+  title: string;
+  /**
+   * Canonical curriculum key (e.g. vocab:L1-0238 or hanzi:口)
+   */
+  itemKey: string;
+  itemKind: 'vocab' | 'hanzi';
+  /**
+   * Simplified Chinese character or word
+   */
+  term: string;
+  /**
+   * Pinyin reading(s) on the card
+   */
+  pinyin?: string | null;
+  /**
+   * HSK level of the card
+   */
+  hskLevel?: string | null;
+  /**
+   * Answer submitted and accepted by the learner
+   */
+  userAnswer: string;
+  /**
+   * Written definitions currently on the card at the time of review
+   */
+  expectedDefinitions: string;
+  /**
+   * Optional explanation from the learner about why their answer is right or why the original definitions were lacking
+   */
+  note?: string | null;
+  /**
+   * Check when this definition report has been reviewed / resolved
+   */
+  resolved?: boolean | null;
+  /**
+   * Optional resolution note (e.g. added synonym to dataset)
+   */
+  adminNote?: string | null;
+  /**
+   * User handle / email at time of submission
+   */
+  submittedBy?: string | null;
+  owner: string | User;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
@@ -552,6 +617,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'feedback';
         value: string | Feedback;
+      } | null)
+    | ({
+        relationTo: 'definition-reports';
+        value: string | DefinitionReport;
       } | null)
     | ({
         relationTo: 'media';
@@ -718,6 +787,29 @@ export interface FeedbackSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "definition-reports_select".
+ */
+export interface DefinitionReportsSelect<T extends boolean = true> {
+  title?: T;
+  itemKey?: T;
+  itemKind?: T;
+  term?: T;
+  pinyin?: T;
+  hskLevel?: T;
+  userAnswer?: T;
+  expectedDefinitions?: T;
+  note?: T;
+  resolved?: T;
+  adminNote?: T;
+  submittedBy?: T;
+  owner?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -869,7 +961,15 @@ export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
     relatedCollection:
-      'users' | 'learner-profiles' | 'study-progress' | 'study-notes' | 'feedback' | 'media' | 'folders' | 'tags';
+      | 'users'
+      | 'learner-profiles'
+      | 'study-progress'
+      | 'study-notes'
+      | 'feedback'
+      | 'definition-reports'
+      | 'media'
+      | 'folders'
+      | 'tags';
     where?:
       | {
           [k: string]: unknown;
@@ -892,7 +992,17 @@ export interface CollectionQueryWidget {
 export interface ActivityWidget {
   data?: {
     excludedCollections?:
-      | ('users' | 'learner-profiles' | 'study-progress' | 'study-notes' | 'feedback' | 'media' | 'folders' | 'tags')[]
+      | (
+          | 'users'
+          | 'learner-profiles'
+          | 'study-progress'
+          | 'study-notes'
+          | 'feedback'
+          | 'definition-reports'
+          | 'media'
+          | 'folders'
+          | 'tags'
+        )[]
       | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';

@@ -17,6 +17,7 @@ import type {
   StudyNoteRecord,
   UserSettings,
 } from '@/lib/types'
+import { AcceptAnswerModal } from './AcceptAnswerModal'
 import { AudioButton } from './AudioButton'
 import { ItemInfoPanel, type InfoSection } from './ItemInfoPanel'
 
@@ -121,6 +122,7 @@ export function QuizEngine({
   const [wrappingUp, setWrappingUp] = useState(false)
   const [stashedUntouched, setStashedUntouched] = useState<StudyItem[]>([])
   const [wrongAdvanceLocked, setWrongAdvanceLocked] = useState(false)
+  const [showAcceptModal, setShowAcceptModal] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const wrongLockUntilRef = useRef<number>(0)
@@ -182,6 +184,7 @@ export function QuizEngine({
     setSrsBanner(null)
     setWrappingUp(false)
     setStashedUntouched([])
+    setShowAcceptModal(false)
     clearWrongAdvanceLock()
   }, [items, mode, clearWrongAdvanceLock])
 
@@ -213,6 +216,7 @@ export function QuizEngine({
 
   const handleRetry = useCallback(() => {
     if (!current || !grade || grade.status === 'shake') return
+    setShowAcceptModal(false)
     clearWrongAdvanceLock()
     stopSpeaking()
     setGrade(null)
@@ -226,6 +230,7 @@ export function QuizEngine({
   const advanceToNext = useCallback(() => {
     if (!current || !grade || grade.status === 'shake') return
     if (grade.status === 'incorrect' && Date.now() < wrongLockUntilRef.current) return
+    setShowAcceptModal(false)
     clearWrongAdvanceLock()
     stopSpeaking()
 
@@ -479,26 +484,32 @@ export function QuizEngine({
     [progressMap, previewItemOutcome],
   )
 
-  const handleAcceptAsDefinition = useCallback(() => {
+  const handleOpenAcceptModal = useCallback(() => {
     if (!current || current.qKind !== 'meaning' || grade?.status !== 'incorrect') return
-    const trimmed = answer.replace(/\s+/g, ' ').trim()
-    if (!trimmed) return
+    if (!answer.replace(/\s+/g, ' ').trim()) return
+    setShowAcceptModal(true)
+  }, [current, grade, answer])
 
-    clearWrongAdvanceLock()
-    onAddUserDefinition(current.item, trimmed)
-    setGrade({
-      status: 'correct',
-      note: `Added "${trimmed}" to your definitions.`,
-    })
-    showSrsBannerIfCompleting(current.item, current.qKind)
-  }, [
-    current,
-    grade,
-    answer,
-    clearWrongAdvanceLock,
-    onAddUserDefinition,
-    showSrsBannerIfCompleting,
-  ])
+  const handleConfirmAcceptAnswer = useCallback(
+    (acceptedAnswer: string, reportSent: boolean) => {
+      if (!current || current.qKind !== 'meaning' || grade?.status !== 'incorrect') return
+      const trimmed = acceptedAnswer.replace(/\s+/g, ' ').trim()
+      if (!trimmed) return
+
+      setShowAcceptModal(false)
+      clearWrongAdvanceLock()
+      onAddUserDefinition(current.item, trimmed)
+      setAnswer(trimmed)
+      setGrade({
+        status: 'correct',
+        note: reportSent
+          ? `Added "${trimmed}" to your definitions & sent for review.`
+          : `Added "${trimmed}" to your definitions.`,
+      })
+      showSrsBannerIfCompleting(current.item, current.qKind)
+    },
+    [current, grade, clearWrongAdvanceLock, onAddUserDefinition, showSrsBannerIfCompleting],
+  )
 
   const handleSubmit = useCallback(
     (e?: React.FormEvent) => {
@@ -555,7 +566,7 @@ export function QuizEngine({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (!current) return
+      if (!current || showAcceptModal) return
       if (isEditableElement(e.target)) return
       if (grade && grade.status !== 'shake') {
         if (e.key === 'Enter') {
@@ -577,7 +588,7 @@ export function QuizEngine({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [current, grade, advanceToNext, handleRetry, onExit])
+  }, [current, grade, showAcceptModal, advanceToNext, handleRetry, onExit])
 
   const isLocked = grade !== null && grade.status !== 'shake'
 
@@ -967,7 +978,7 @@ export function QuizEngine({
                 <button
                   type="button"
                   className="quick-add-def-btn"
-                  onClick={handleAcceptAsDefinition}
+                  onClick={handleOpenAcceptModal}
                 >
                   + Add &ldquo;
                   {answer.trim().length > 28
@@ -1031,6 +1042,16 @@ export function QuizEngine({
           onRemoveUserDefinition={onRemoveUserDefinition}
           onToggleExamplePinyin={onToggleExamplePinyin}
           onInspectChar={onInspectChar}
+        />
+      )}
+
+      {showAcceptModal && current.qKind === 'meaning' && grade?.status === 'incorrect' && (
+        <AcceptAnswerModal
+          item={current.item}
+          initialAnswer={answer}
+          hidePinyin={isSpoilerShielded}
+          onConfirm={handleConfirmAcceptAnswer}
+          onClose={() => setShowAcceptModal(false)}
         />
       )}
     </div>
