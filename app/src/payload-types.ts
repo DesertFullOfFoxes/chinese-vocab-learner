@@ -272,6 +272,7 @@ export interface LearnerProfile {
   showTraditional?: boolean | null;
   livePinyinConvert?: boolean | null;
   showExamplePinyin?: boolean | null;
+  showDictionary?: boolean | null;
   autoPlayAudio?: boolean | null;
   theme?: ('system' | 'light' | 'dark') | null;
   fontFamily?: ('sans' | 'serif' | 'kai') | null;
@@ -725,6 +726,7 @@ export interface LearnerProfilesSelect<T extends boolean = true> {
   showTraditional?: T;
   livePinyinConvert?: T;
   showExamplePinyin?: T;
+  showDictionary?: T;
   autoPlayAudio?: T;
   theme?: T;
   fontFamily?: T;

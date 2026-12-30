@@ -77,6 +77,7 @@ export async function GET(request: Request) {
           showTraditional: profile.showTraditional ?? DEFAULT_SETTINGS.showTraditional,
           livePinyinConvert: profile.livePinyinConvert ?? DEFAULT_SETTINGS.livePinyinConvert,
           showExamplePinyin: profile.showExamplePinyin ?? DEFAULT_SETTINGS.showExamplePinyin,
+          showDictionary: profile.showDictionary ?? DEFAULT_SETTINGS.showDictionary,
           autoPlayAudio: profile.autoPlayAudio ?? DEFAULT_SETTINGS.autoPlayAudio,
           theme: normalizeTheme(profile.theme),
           fontWeight: normalizeFontWeight(profile.fontWeight),

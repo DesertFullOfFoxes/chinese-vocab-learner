@@ -11,6 +11,7 @@ import {
   getItemDisplayTerm,
   HSK_LEVELS,
   loadCurriculum,
+  loadDictionary,
   remapNotesMapKeys,
   remapSrsMapKeys,
   type CurriculumData,
@@ -49,6 +50,7 @@ import {
 import type {
   AnkiProgressData,
   CloudUserInfo,
+  DictionaryMap,
   FsrsRecord,
   HskBucket,
   LearnerStats,
@@ -128,6 +130,7 @@ export function VocabApp() {
   const [settings, setSettings] = useState<UserSettings>(() => ({ ...DEFAULT_SETTINGS }))
   const [stats, setStats] = useState<LearnerStats>(() => ({ ...DEFAULT_STATS }))
   const [ankiProgress, setAnkiProgress] = useState<AnkiProgressData | null>(null)
+  const [dictionary, setDictionary] = useState<DictionaryMap | null>(null)
 
   const [view, setView] = useState<ViewMode>('dashboard')
   const [browseHsk, setBrowseHsk] = useState<string>('all')
@@ -788,6 +791,20 @@ export function VocabApp() {
     }
   }, [flushPendingSync])
 
+  // Lazy-load the CC-CEDICT dictionary only when enabled in Display settings
+  useEffect(() => {
+    if (!settings.showDictionary || dictionary || authStatus !== 'authenticated') return
+    let cancelled = false
+    loadDictionary()
+      .then((dict) => {
+        if (!cancelled) setDictionary(dict)
+      })
+      .catch(() => undefined)
+    return () => {
+      cancelled = true
+    }
+  }, [settings.showDictionary, dictionary, authStatus])
+
   // Lazy-load the 588 KB Anki export only when Settings is opened
   useEffect(() => {
     if (!showSettings || ankiProgress) return
@@ -1351,6 +1368,7 @@ export function VocabApp() {
         <LessonSession
           batch={activeLessonBatch}
           curriculum={curriculum}
+          dictionary={dictionary}
           settings={settings}
           notesMap={notesMap}
           onGraduateItem={handleGraduateItem}
@@ -1372,6 +1390,7 @@ export function VocabApp() {
           mode="review"
           items={activeReviewBatch}
           curriculum={curriculum}
+          dictionary={dictionary}
           settings={settings}
           notesMap={notesMap}
           onAddUserDefinition={handleAddUserDefinition}
@@ -1391,6 +1410,7 @@ export function VocabApp() {
         <ItemDetailModal
           item={inspectedItem}
           curriculum={curriculum}
+          dictionary={dictionary}
           settings={settings}
           record={srsMap[inspectedItem.key]}
           note={notesMap[inspectedItem.key]}

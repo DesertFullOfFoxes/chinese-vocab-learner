@@ -291,6 +291,20 @@ export function SettingsModal({
                   }
                 />
               </div>
+
+              <div className="setting-row">
+                <div className="setting-title">Show dictionary definitions (CC-CEDICT)</div>
+                <input
+                  type="checkbox"
+                  checked={settings.showDictionary}
+                  onChange={(e) =>
+                    onUpdateSettings({
+                      ...settings,
+                      showDictionary: e.target.checked,
+                    })
+                  }
+                />
+              </div>
             </div>
           )}
 

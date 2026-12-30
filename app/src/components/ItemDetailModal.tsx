@@ -7,13 +7,14 @@ import {
   type CurriculumData,
 } from '@/lib/curriculum'
 import { formatIntervalDays, formatNextDueDay } from '@/lib/fsrs'
-import type { FsrsRecord, StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
+import type { DictionaryMap, FsrsRecord, StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
 import { AudioButton } from './AudioButton'
 import { ItemInfoPanel, type InfoSection } from './ItemInfoPanel'
 
 interface ItemDetailModalProps {
   item: StudyItem
   curriculum: CurriculumData
+  dictionary?: DictionaryMap | null
   settings: UserSettings
   record?: FsrsRecord
   note?: StudyNoteRecord
@@ -31,6 +32,7 @@ interface ItemDetailModalProps {
 export function ItemDetailModal({
   item,
   curriculum,
+  dictionary,
   settings,
   record,
   note,
@@ -201,6 +203,7 @@ export function ItemDetailModal({
           <ItemInfoPanel
             item={item}
             curriculum={curriculum}
+            dictionary={dictionary}
             settings={settings}
             note={note}
             section={activeTab}

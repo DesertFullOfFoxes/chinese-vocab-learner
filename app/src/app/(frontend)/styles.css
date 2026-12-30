@@ -1277,6 +1277,63 @@ button {
   font-size: 0.88rem;
 }
 
+/* Official CC-CEDICT dictionary block */
+.dict-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dict-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.dict-entry:first-child {
+  padding-top: 0;
+}
+
+.dict-entry:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.dict-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dict-pinyin {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: var(--fw-ui-strong);
+}
+
+.dict-trad {
+  color: var(--text-faint);
+  font-size: 0.86rem;
+}
+
+.dict-defs {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.dict-defs li::marker {
+  color: var(--text-faint);
+  font-size: 0.78rem;
+}
+
 .examples-header {
   display: flex;
   align-items: center;

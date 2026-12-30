@@ -53,6 +53,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   showTraditional: true,
   livePinyinConvert: true,
   showExamplePinyin: true,
+  showDictionary: true,
   autoPlayAudio: true,
   theme: 'system',
   fontWeight: 'regular',

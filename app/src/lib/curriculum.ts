@@ -1,4 +1,5 @@
 import type {
+  DictionaryMap,
   FsrsRecord,
   HanziEntry,
   HskBucket,
@@ -95,7 +96,7 @@ export function buildProgressiveQueue(hanzi: HanziEntry[], vocab: VocabEntry[]):
   return queue
 }
 
-const CURRICULUM_CACHE_VERSION = 'v3'
+const CURRICULUM_CACHE_VERSION = 'v4'
 const CURRICULUM_CACHE_NAME = `cvl-curriculum-${CURRICULUM_CACHE_VERSION}`
 
 async function fetchCachedJson<T>(url: string, label: string): Promise<T> {
@@ -190,6 +191,22 @@ export function loadCurriculum(): Promise<CurriculumData> {
     })
 
   return cachedPromise
+}
+
+let cachedDictionaryPromise: Promise<DictionaryMap> | null = null
+
+export function loadDictionary(): Promise<DictionaryMap> {
+  if (cachedDictionaryPromise) return cachedDictionaryPromise
+
+  cachedDictionaryPromise = fetchCachedJson<DictionaryMap>(
+    `/data/dictionary.json?v=${CURRICULUM_CACHE_VERSION}`,
+    'dictionary.json',
+  ).catch((err) => {
+    cachedDictionaryPromise = null
+    throw err
+  })
+
+  return cachedDictionaryPromise
 }
 
 /**

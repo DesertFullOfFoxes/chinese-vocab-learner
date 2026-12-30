@@ -43,7 +43,7 @@ def main() -> int:
 
     rad_map = {r["radical"]: r for r in radicals}
     hz_map = {h["hanzi"]: h for h in hanzi}
-    vocab_id_set = {v["id"] for v in vocab}
+    vocab_by_id = {v["id"]: v for v in vocab}
 
     # 2. Radicals validation
     bad_rad_strokes = [r["radical"] for r in radicals if not isinstance(r["strokes"], int) or r["strokes"] <= 0]
@@ -123,8 +123,11 @@ def main() -> int:
                 bad_sim.append((h["hanzi"], sim["hanzi"]))
 
         for ev in h["exampleVocab"]:
-            if ev["id"] not in vocab_id_set:
+            card = vocab_by_id.get(ev["id"])
+            if not card:
                 bad_exv.append((h["hanzi"], ev["id"]))
+            elif card["definitions"]:
+                check(ev["meaning"] == card["definitions"][0], f"Stale vocabulary preview for {ev['term']} on {h['hanzi']}")
 
     check(not bad_h_ids, f"Bad IDS strings: {bad_h_ids[:10]}")
     check(not missing_rads, f"Missing radical/component refs: {missing_rads[:10]}")
@@ -209,21 +212,25 @@ def main() -> int:
     check(not bad_ex_match, f"Examples missing target term: {bad_ex_match[:10]}")
     check(not dup_def_homographs, f"Homographs with identical definitions: {dup_def_homographs[:15]}")
 
-    # 5. Verify every curated tutor override ID matches its expected Chinese term
+    # 5. Check curated meanings against the original sense IDs, even after merging.
     from definition_cleaner import CURATED_HANZI_TUTOR, CURATED_VOCAB_TUTOR
 
-    vocab_by_id = {v["id"]: v for v in vocab}
+    senses_by_id = {}
     for v in vocab:
-        for mid in v.get("mergedIds", []):
-            vocab_by_id[mid] = v
+        ids = [v["id"], *v.get("mergedIds", [])]
+        senses = v.get("senses", [v])
+        check(len(ids) == len(senses), f"Sense count mismatch for {v['id']}")
+        for vid, sense in zip(ids, senses):
+            senses_by_id[vid] = (v["term"], sense["definitions"], sense.get("explanation"))
+        if "senses" in v:
+            # The app uses both the per-reading meanings and their combined list.
+            combined = list(dict.fromkeys(d.lower() for s in senses for d in s["definitions"]))
+            check(combined == [d.lower() for d in v["definitions"]], f"Stale merged meanings for {v['id']}")
     curated_id_mismatches = []
-    for vid, (expected_term, _defs, _expl) in CURATED_VOCAB_TUTOR.items():
-        actual_v = vocab_by_id.get(vid)
-        if not actual_v:
-            curated_id_mismatches.append((vid, expected_term, "MISSING"))
-        elif actual_v["term"] != expected_term:
-            curated_id_mismatches.append((vid, expected_term, actual_v["term"]))
-    check(not curated_id_mismatches, f"CURATED_VOCAB_TUTOR ID/term mismatches: {curated_id_mismatches[:10]}")
+    for vid, expected in CURATED_VOCAB_TUTOR.items():
+        if senses_by_id.get(vid) != expected:
+            curated_id_mismatches.append((vid, expected[0]))
+    check(not curated_id_mismatches, f"Missing or stale curated vocab: {curated_id_mismatches[:10]}")
 
     missing_curated_hz = [ch for ch in CURATED_HANZI_TUTOR if ch not in hz_map]
     check(not missing_curated_hz, f"CURATED_HANZI_TUTOR missing hanzi: {missing_curated_hz[:10]}")

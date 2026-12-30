@@ -208,6 +208,7 @@ export function parseBackupJson(rawText: string): ParsedBackupImport {
       ...(typeof s.showExamplePinyin === 'boolean'
         ? { showExamplePinyin: s.showExamplePinyin }
         : {}),
+      ...(typeof s.showDictionary === 'boolean' ? { showDictionary: s.showDictionary } : {}),
       ...(typeof s.autoPlayAudio === 'boolean' ? { autoPlayAudio: s.autoPlayAudio } : {}),
       ...(s.theme === 'system' || s.theme === 'light' || s.theme === 'dark'
         ? { theme: s.theme }

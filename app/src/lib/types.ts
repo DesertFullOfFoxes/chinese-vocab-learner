@@ -196,12 +196,21 @@ export interface StudyNoteRecord {
   mnemonic: string;
 }
 
+export interface DictionaryEntry {
+  p: string;
+  t?: string;
+  d: string[];
+}
+
+export type DictionaryMap = Record<string, DictionaryEntry[]>;
+
 export interface UserSettings {
   lessonBatchSize: number;
   desiredRetention: number;
   showTraditional: boolean;
   livePinyinConvert: boolean;
   showExamplePinyin: boolean;
+  showDictionary: boolean;
   autoPlayAudio: boolean;
   theme: 'system' | 'light' | 'dark';
   fontWeight: 'light' | 'regular' | 'bold';

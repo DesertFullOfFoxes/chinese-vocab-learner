@@ -8,7 +8,7 @@ import {
   getItemTraditional,
   type CurriculumData,
 } from '@/lib/curriculum'
-import type { StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
+import type { DictionaryMap, StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
 import { AudioButton } from './AudioButton'
 import { ItemInfoPanel, type InfoSection } from './ItemInfoPanel'
 import { QuizEngine } from './QuizEngine'
@@ -16,6 +16,7 @@ import { QuizEngine } from './QuizEngine'
 interface LessonSessionProps {
   batch: StudyItem[]
   curriculum: CurriculumData
+  dictionary?: DictionaryMap | null
   settings: UserSettings
   notesMap: Record<string, StudyNoteRecord>
   onGraduateItem: (item: StudyItem) => { intervalDays: number; passed: boolean }
@@ -62,6 +63,7 @@ function getTabsForItem(item: StudyItem): TabDef[] {
 export function LessonSession({
   batch,
   curriculum,
+  dictionary,
   settings,
   notesMap,
   onGraduateItem,
@@ -176,6 +178,7 @@ export function LessonSession({
         mode="lesson"
         items={batch}
         curriculum={curriculum}
+        dictionary={dictionary}
         settings={settings}
         notesMap={notesMap}
         onAddUserDefinition={onAddUserDefinition}
@@ -265,6 +268,7 @@ export function LessonSession({
         <ItemInfoPanel
           item={item}
           curriculum={curriculum}
+          dictionary={dictionary}
           settings={settings}
           note={notesMap[item.key]}
           section={activeTab?.id ?? 'meaning'}

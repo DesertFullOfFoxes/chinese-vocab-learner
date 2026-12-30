@@ -11,6 +11,7 @@ import { formatIntervalDays } from '@/lib/fsrs'
 import { gradeMeaning, hasExplicitPinyinMarker } from '@/lib/grading'
 import { convertInlinePinyin, deleteLastPinyinChunk, gradePinyin } from '@/lib/pinyin'
 import type {
+  DictionaryMap,
   GradeResult,
   QuestionKind,
   StudyItem,
@@ -54,6 +55,7 @@ interface QuizEngineProps {
   mode: 'lesson' | 'review'
   items: StudyItem[]
   curriculum: CurriculumData
+  dictionary?: DictionaryMap | null
   settings: UserSettings
   notesMap: Record<string, StudyNoteRecord>
   onAddUserDefinition: (item: StudyItem, rawInput: string) => void
@@ -93,6 +95,7 @@ export function QuizEngine({
   mode,
   items,
   curriculum,
+  dictionary,
   settings,
   notesMap,
   onAddUserDefinition,
@@ -1035,6 +1038,7 @@ export function QuizEngine({
         <ItemInfoPanel
           item={current.item}
           curriculum={curriculum}
+          dictionary={dictionary}
           settings={settings}
           note={notesMap[current.item.key]}
           section={infoSection}

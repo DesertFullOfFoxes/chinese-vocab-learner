@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { getItemDisplayTerm, type CurriculumData } from '@/lib/curriculum'
-import type { StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
+import type { DictionaryEntry, DictionaryMap, StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
 import { parseUserDefinitions } from '@/lib/userDefinitions'
 import { AudioButton } from './AudioButton'
 
@@ -22,6 +22,7 @@ export type InfoSection =
 interface ItemInfoPanelProps {
   item: StudyItem
   curriculum: CurriculumData
+  dictionary?: DictionaryMap | null
   settings: UserSettings
   note?: StudyNoteRecord
   section?: InfoSection
@@ -241,9 +242,88 @@ function PersonalNoteBlock({
   )
 }
 
+const PRONUNCIATION_NOTE_RE = /^(?:(?:Taiwan|also|old|literary|colloquial)\s+)*pr\.\s*\[/i
+
+function stripPinyinFromGloss(gloss: string): string {
+  return gloss
+    .replace(/\s*\([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ\s'’-]+\)/g, (match, offset, full) => {
+      // Only strip parentheticals that follow a CJK character (inline CC-CEDICT pinyin refs)
+      const prevChar = offset > 0 ? full[offset - 1] : ''
+      return /[\u3400-\u9FFF\uF900-\uFAFF]/.test(prevChar) ? '' : match
+    })
+    .replace(/\s*\[[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ\s'’-]+\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function DictionaryBlock({
+  term,
+  entries,
+  hidePinyin,
+  showTraditional,
+}: {
+  term: string
+  entries: DictionaryEntry[] | undefined
+  hidePinyin: boolean
+  showTraditional: boolean
+}) {
+  if (!entries || entries.length === 0) return null
+
+  const normalized = entries
+    .map((entry) => {
+      const defs = hidePinyin
+        ? entry.d
+            .filter((g) => !PRONUNCIATION_NOTE_RE.test(g))
+            .map(stripPinyinFromGloss)
+            .filter(Boolean)
+        : entry.d
+      return {
+        p: hidePinyin ? '' : entry.p,
+        t: showTraditional && entry.t && entry.t !== term ? entry.t : undefined,
+        d: defs,
+      }
+    })
+    .filter((entry) => entry.d.length > 0)
+
+  // Deduplicate rows that collapse identically when Pinyin is hidden
+  const seen = new Set<string>()
+  const visible = normalized.filter((entry) => {
+    const k = `${entry.p}|${entry.t ?? ''}|${entry.d.join('|')}`
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
+
+  if (visible.length === 0) return null
+
+  return (
+    <div className="info-block">
+      <div className="info-heading">Dictionary · CC-CEDICT</div>
+      <div className="dict-list">
+        {visible.map((entry, idx) => (
+          <div className="dict-entry" key={`${entry.p}-${entry.t ?? ''}-${idx}`}>
+            {(entry.p || entry.t) && (
+              <div className="dict-head">
+                {entry.p && <span className="dict-pinyin">{entry.p}</span>}
+                {entry.t && <span className="dict-trad cjk">{entry.t}</span>}
+              </div>
+            )}
+            <ol className="dict-defs">
+              {entry.d.map((def, dIdx) => (
+                <li key={dIdx}>{def}</li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function ItemInfoPanel({
   item,
   curriculum,
+  dictionary,
   settings,
   note,
   section = 'all',
@@ -270,6 +350,12 @@ export function ItemInfoPanel({
   }
 
   const userDefinitions = parseUserDefinitions(note?.customSynonyms)
+  const showDictionary = Boolean(
+    settings.showDictionary &&
+      (section === 'all' || section === 'meaning' || section === 'quiz-meaning'),
+  )
+  const hideDictPinyin = section === 'quiz-meaning'
+
   if (item.kind === 'hanzi') {
     const h = item.data
 
@@ -449,6 +535,15 @@ export function ItemInfoPanel({
               })}
             </div>
           </div>
+        )}
+
+        {showDictionary && (
+          <DictionaryBlock
+            term={h.hanzi}
+            entries={dictionary?.[h.hanzi]}
+            hidePinyin={hideDictPinyin}
+            showTraditional={settings.showTraditional}
+          />
         )}
       </div>
     )
@@ -661,6 +756,15 @@ export function ItemInfoPanel({
             })}
           </div>
         </div>
+      )}
+
+      {showDictionary && (
+        <DictionaryBlock
+          term={v.term}
+          entries={dictionary?.[v.term]}
+          hidePinyin={hideDictPinyin}
+          showTraditional={settings.showTraditional}
+        />
       )}
     </div>
   )

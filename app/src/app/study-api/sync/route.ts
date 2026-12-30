@@ -274,6 +274,7 @@ export async function POST(request: Request) {
                 showTraditional: body.settings.showTraditional,
                 livePinyinConvert: body.settings.livePinyinConvert,
                 showExamplePinyin: body.settings.showExamplePinyin,
+                showDictionary: body.settings.showDictionary,
                 autoPlayAudio: body.settings.autoPlayAudio,
                 theme: normalizeTheme(body.settings.theme),
                 fontWeight: normalizeFontWeight(body.settings.fontWeight),

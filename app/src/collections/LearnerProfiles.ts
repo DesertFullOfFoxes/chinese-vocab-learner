@@ -73,6 +73,11 @@ export const LearnerProfiles: CollectionConfig = {
       defaultValue: true,
     },
     {
+      name: 'showDictionary',
+      type: 'checkbox',
+      defaultValue: true,
+    },
+    {
       name: 'autoPlayAudio',
       type: 'checkbox',
       defaultValue: true,
