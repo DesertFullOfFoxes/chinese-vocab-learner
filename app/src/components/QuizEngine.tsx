@@ -2,11 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { speakChinese, stopSpeaking } from '@/lib/audio'
-import {
-  getItemDisplayTerm,
-  getItemTraditional,
-  type CurriculumData,
-} from '@/lib/curriculum'
+import { getItemDisplayTerm, type CurriculumData } from '@/lib/curriculum'
 import { formatIntervalDays } from '@/lib/fsrs'
 import { gradeMeaning, hasExplicitPinyinMarker } from '@/lib/grading'
 import { convertInlinePinyin, deleteLastPinyinChunk, gradePinyin } from '@/lib/pinyin'
@@ -20,7 +16,20 @@ import type {
 } from '@/lib/types'
 import { AcceptAnswerModal } from './AcceptAnswerModal'
 import { AudioButton } from './AudioButton'
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconCheck,
+  IconEye,
+  IconFlag,
+  IconInfo,
+  IconPlus,
+  IconRotateCcw,
+  IconSpark,
+  IconX,
+} from './Icons'
 import { ItemInfoPanel, type InfoSection } from './ItemInfoPanel'
+import { TianzigeSpecimen } from './TianzigeSpecimen'
 
 function isEditableElement(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false
@@ -72,6 +81,8 @@ interface QuizEngineProps {
   onStartNextLessons?: () => void
   onToggleExamplePinyin?: () => void
   onInspectChar?: (hanziChar: string) => void
+  onInspectVocabId?: (vocabId: string) => void
+  onInspectItem?: (item: StudyItem) => void
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -106,6 +117,8 @@ export function QuizEngine({
   onStartNextLessons,
   onToggleExamplePinyin,
   onInspectChar,
+  onInspectVocabId,
+  onInspectItem,
 }: QuizEngineProps) {
   const [pool, setPool] = useState<ActiveQuestion[]>([])
   const [waitingItems, setWaitingItems] = useState<StudyItem[]>([])
@@ -201,7 +214,7 @@ export function QuizEngine({
     setShaking(false)
     requestAnimationFrame(() => {
       setShaking(true)
-      setTimeout(() => setShaking(false), 300)
+      setTimeout(() => setShaking(false), 280)
     })
   }, [])
 
@@ -251,44 +264,42 @@ export function QuizEngine({
       }
       const insertAt = Math.min(nextPool.length, 2 + Math.floor(Math.random() * 4))
       nextPool.splice(insertAt, 0, current)
-    } else {
-      if (entry) {
-        const updated: ItemSessionProgress = {
-          ...entry,
-          meaningDone: entry.meaningDone || current.qKind === 'meaning',
-          readingDone: entry.readingDone || current.qKind === 'reading',
-        }
-        nextProgress.set(current.item.key, updated)
+    } else if (entry) {
+      const updated: ItemSessionProgress = {
+        ...entry,
+        meaningDone: entry.meaningDone || current.qKind === 'meaning',
+        readingDone: entry.readingDone || current.qKind === 'reading',
+      }
+      nextProgress.set(current.item.key, updated)
 
-        if (updated.meaningDone && updated.readingDone) {
-          const outcome = onItemComplete(current.item, updated.wrongCount)
-          setCompleted((prev) => [
-            ...prev,
-            {
-              item: current.item,
-              wrongCount: updated.wrongCount,
-              intervalDays: outcome.intervalDays,
-              burned: outcome.burned,
-            },
-          ])
-          nextProgress.delete(current.item.key)
-          if (nextWaiting.length > 0) {
-            const incoming = nextWaiting.shift()!
-            nextProgress.set(incoming.key, {
-              item: incoming,
-              meaningDone: false,
-              readingDone: false,
-              wrongCount: 0,
-            })
-            nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
-              item: incoming,
-              qKind: 'meaning',
-            })
-            nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
-              item: incoming,
-              qKind: 'reading',
-            })
-          }
+      if (updated.meaningDone && updated.readingDone) {
+        const outcome = onItemComplete(current.item, updated.wrongCount)
+        setCompleted((prev) => [
+          ...prev,
+          {
+            item: current.item,
+            wrongCount: updated.wrongCount,
+            intervalDays: outcome.intervalDays,
+            burned: outcome.burned,
+          },
+        ])
+        nextProgress.delete(current.item.key)
+        if (nextWaiting.length > 0) {
+          const incoming = nextWaiting.shift()!
+          nextProgress.set(incoming.key, {
+            item: incoming,
+            meaningDone: false,
+            readingDone: false,
+            wrongCount: 0,
+          })
+          nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+            item: incoming,
+            qKind: 'meaning',
+          })
+          nextPool.splice(Math.floor(Math.random() * (nextPool.length + 1)), 0, {
+            item: incoming,
+            qKind: 'reading',
+          })
         }
       }
     }
@@ -345,7 +356,6 @@ export function QuizEngine({
     if (mode !== 'review' || !current) return
 
     if (wrappingUp) {
-      // Cancel wrap-up and restore stashed untouched items back into the queue
       const nextProgress = new Map(progressMap)
       const nextPool = [...pool]
       const remaining = [...stashedUntouched]
@@ -380,9 +390,7 @@ export function QuizEngine({
     const lockedNow = grade !== null && grade.status !== 'shake'
     const keepKeys = new Set<string>()
     for (const [key, entry] of progressMap.entries()) {
-      if (isEntryStarted(entry)) {
-        keepKeys.add(key)
-      }
+      if (isEntryStarted(entry)) keepKeys.add(key)
     }
 
     if (lockedNow) {
@@ -390,7 +398,6 @@ export function QuizEngine({
     } else if (!keepKeys.has(current.item.key)) {
       if (keepKeys.size === 0) {
         if (completed.length > 0) {
-          // Every started card is already finished — wrap up immediately to summary
           const allUntouched = [
             ...Array.from(progressMap.values()).map((e) => e.item),
             ...waitingItems,
@@ -409,7 +416,6 @@ export function QuizEngine({
           setWrappingUp(true)
           return
         }
-        // Fresh session with 0 started cards: wrap up after finishing this 1 card
         keepKeys.add(current.item.key)
       }
     }
@@ -417,11 +423,8 @@ export function QuizEngine({
     const keptProgress = new Map<string, ItemSessionProgress>()
     const untouchedActive: StudyItem[] = []
     for (const [key, entry] of progressMap.entries()) {
-      if (keepKeys.has(key)) {
-        keptProgress.set(key, entry)
-      } else {
-        untouchedActive.push(entry.item)
-      }
+      if (keepKeys.has(key)) keptProgress.set(key, entry)
+      else untouchedActive.push(entry.item)
     }
 
     const keptPool = pool.filter((q) => keepKeys.has(q.item.key))
@@ -472,15 +475,11 @@ export function QuizEngine({
         ? previewItemOutcome(item, entry.wrongCount)
         : { intervalDays: 1, passed: true, burned: false }
       if (preview.burned) {
-        setSrsBanner({
-          label: '★ Burned',
-          dir: 'burn',
-        })
+        setSrsBanner({ label: 'Burned', dir: 'burn' })
       } else {
-        const dir = preview.passed ? 'up' : 'down'
         setSrsBanner({
-          label: `→ ${formatIntervalDays(preview.intervalDays)}`,
-          dir,
+          label: `Next in ${formatIntervalDays(preview.intervalDays)}`,
+          dir: preview.passed ? 'up' : 'down',
         })
       }
     },
@@ -506,7 +505,7 @@ export function QuizEngine({
       setGrade({
         status: 'correct',
         note: reportSent
-          ? `Added "${trimmed}" to your definitions & sent for review.`
+          ? `Added "${trimmed}" to your definitions & logged for review.`
           : `Added "${trimmed}" to your definitions.`,
       })
       showSrsBannerIfCompleting(current.item, current.qKind)
@@ -547,9 +546,7 @@ export function QuizEngine({
         showSrsBannerIfCompleting(current.item, current.qKind)
       } else {
         startWrongAdvanceLock()
-        if (isCoarsePointer()) {
-          inputRef.current?.blur()
-        }
+        if (isCoarsePointer()) inputRef.current?.blur()
       }
     },
     [
@@ -586,12 +583,12 @@ export function QuizEngine({
           speakChinese(getItemDisplayTerm(current.item))
         }
       } else if (e.key === 'Escape') {
-        onExit()
+        handleSafeExit()
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [current, grade, showAcceptModal, advanceToNext, handleRetry, onExit])
+  }, [current, grade, showAcceptModal, advanceToNext, handleRetry, handleSafeExit])
 
   const isLocked = grade !== null && grade.status !== 'shake'
 
@@ -625,7 +622,6 @@ export function QuizEngine({
   const handleInputChange = (val: string) => {
     if (grade?.status === 'shake') setGrade(null)
     if (current?.qKind === 'reading') {
-      // Mobile virtual keyboard fallback when Backspace doesn't fire key='Backspace'
       if (!isLocked && val.length === answer.length - 1) {
         let delIdx = 0
         while (delIdx < val.length && val[delIdx] === answer[delIdx]) delIdx++
@@ -666,6 +662,7 @@ export function QuizEngine({
     }
   }
 
+  // Session Complete Summary (with clickable item inspection!)
   if (!current) {
     const burnedItems = completed.filter((c) => c.burned)
     const passed = completed.filter((c) => c.wrongCount === 0)
@@ -676,109 +673,122 @@ export function QuizEngine({
 
     return (
       <div className="stage-page">
-        <div className="summary-wrap">
-          <div>
-            <h2 style={{ margin: 0, fontSize: '1.2rem' }}>
-              {mode === 'lesson' ? 'Lesson Complete' : 'Reviews Complete'}
-            </h2>
-            <p className="info-sub-text" style={{ margin: '4px 0 0' }}>
-              {completed.length} item{completed.length === 1 ? '' : 's'} finished
-              {mode === 'lesson' ? ' · first review tomorrow' : ''}
-              {mode === 'review' && stashedUntouched.length > 0
-                ? ` · ${stashedUntouched.length} left for later`
-                : ''}
-            </p>
-          </div>
+        <div className="summary-shell">
+          <div className="summary-card">
+            <div>
+              <h1 className="page-title" style={{ fontSize: '1.45rem' }}>
+                {mode === 'lesson' ? 'Lesson Complete' : 'Reviews Complete'}
+              </h1>
+              <p className="page-subtitle">
+                {completed.length} {completed.length === 1 ? 'item' : 'items'} finished
+                {mode === 'lesson' ? ' · first review scheduled for tomorrow' : ''}
+                {mode === 'review' && stashedUntouched.length > 0
+                  ? ` · ${stashedUntouched.length} left for later`
+                  : ''}
+              </p>
+            </div>
 
-          <div className="summary-nums">
-            <div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 'var(--fw-ui-strong)' }}>{accuracy}%</div>
-              <div className="info-sub-text">Accuracy</div>
-            </div>
-            <div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 'var(--fw-ui-strong)', color: 'var(--correct)' }}>
-                {passed.length}
-              </div>
-              <div className="info-sub-text">Passed</div>
-            </div>
-            <div>
-              <div
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: 'var(--fw-ui-strong)',
-                  color: missed.length ? 'var(--incorrect)' : 'var(--text-faint)',
-                }}
-              >
-                {missed.length}
-              </div>
-              <div className="info-sub-text">Missed</div>
-            </div>
-            {burnedItems.length > 0 && (
+            <div className="summary-metrics">
               <div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 'var(--fw-ui-strong)', color: 'var(--warn-text)' }}>
-                  {burnedItems.length}
+                <div className="summary-metric-val">{accuracy}%</div>
+                <div className="summary-metric-lbl">Accuracy</div>
+              </div>
+              <div>
+                <div className="summary-metric-val" style={{ color: 'var(--correct-ink)' }}>
+                  {passed.length}
                 </div>
-                <div className="info-sub-text">Burned</div>
+                <div className="summary-metric-lbl">Passed</div>
+              </div>
+              <div>
+                <div
+                  className="summary-metric-val"
+                  style={{ color: missed.length ? 'var(--incorrect-ink)' : 'var(--text-faint)' }}
+                >
+                  {missed.length}
+                </div>
+                <div className="summary-metric-lbl">Missed</div>
+              </div>
+              {burnedItems.length > 0 && (
+                <div>
+                  <div className="summary-metric-val" style={{ color: 'var(--burned)' }}>
+                    {burnedItems.length}
+                  </div>
+                  <div className="summary-metric-lbl">Burned</div>
+                </div>
+              )}
+            </div>
+
+            {burnedItems.length > 0 && (
+              <div className="summary-group">
+                <h2 className="info-section-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: 'var(--burned)' }}>
+                  <IconSpark size={14} />
+                  <span>Burned</span>
+                </h2>
+                <div className="summary-chip-grid">
+                  {burnedItems.map((b) => (
+                    <button
+                      type="button"
+                      key={b.item.key}
+                      className={`term-seal term-seal--${b.item.kind}`}
+                      title="Inspect dossier"
+                      onClick={() => onInspectItem?.(b.item)}
+                    >
+                      {getItemDisplayTerm(b.item)}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
-          </div>
 
-          {burnedItems.length > 0 && (
-            <div className="info-block">
-              <div className="info-heading">★ Burned</div>
-              <div className="summary-term-list">
-                {burnedItems.map((b) => (
-                  <span className={b.item.kind} key={b.item.key}>
-                    {getItemDisplayTerm(b.item)}
-                  </span>
-                ))}
+            {missed.length > 0 && (
+              <div className="summary-group">
+                <h2 className="info-section-title">Missed · Click any item to inspect</h2>
+                <div className="summary-chip-grid">
+                  {missed.map((m) => (
+                    <button
+                      type="button"
+                      key={m.item.key}
+                      className={`term-seal term-seal--${m.item.kind}`}
+                      title={`Next review in ${formatIntervalDays(m.intervalDays)} · click to inspect`}
+                      onClick={() => onInspectItem?.(m.item)}
+                    >
+                      {getItemDisplayTerm(m.item)}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {missed.length > 0 && (
-            <div className="info-block">
-              <div className="info-heading">Missed</div>
-              <div className="summary-term-list">
-                {missed.map((m) => (
-                  <span
-                    className={m.item.kind}
-                    key={m.item.key}
-                    title={`Next review in ${formatIntervalDays(m.intervalDays)}`}
-                  >
-                    {getItemDisplayTerm(m.item)}
-                  </span>
-                ))}
+            {passedNotBurned.length > 0 && (
+              <div className="summary-group">
+                <h2 className="info-section-title">Passed</h2>
+                <div className="summary-chip-grid">
+                  {passedNotBurned.map((p) => (
+                    <button
+                      type="button"
+                      key={p.item.key}
+                      className={`term-seal term-seal--soft term-seal--${p.item.kind}`}
+                      title={`Next review in ${formatIntervalDays(p.intervalDays)} · click to inspect`}
+                      onClick={() => onInspectItem?.(p.item)}
+                    >
+                      {getItemDisplayTerm(p.item)}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {passedNotBurned.length > 0 && (
-            <div className="info-block">
-              <div className="info-heading">Passed</div>
-              <div className="summary-term-list">
-                {passedNotBurned.map((p) => (
-                  <span
-                    className={p.item.kind}
-                    key={p.item.key}
-                    title={`Next review in ${formatIntervalDays(p.intervalDays)}`}
-                  >
-                    {getItemDisplayTerm(p.item)}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-            <button type="button" className="btn" onClick={onExit}>
-              Dashboard
-            </button>
-            {mode === 'lesson' && onStartNextLessons && (
-              <button type="button" className="btn btn-dark" onClick={onStartNextLessons}>
-                Next Lessons
+            <div className="summary-footer">
+              <button type="button" className="btn" onClick={onExit}>
+                Back to Today
               </button>
-            )}
+              {mode === 'lesson' && onStartNextLessons && (
+                <button type="button" className="btn btn-hanzi" onClick={onStartNextLessons}>
+                  <span>Next Lessons</span>
+                  <IconArrowRight size={15} />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -786,7 +796,6 @@ export function QuizEngine({
   }
 
   const term = getItemDisplayTerm(current.item)
-  const trad = getItemTraditional(current.item)
   const currentEntry = progressMap.get(current.item.key)
   const otherHalfDone = Boolean(
     currentEntry &&
@@ -794,6 +803,7 @@ export function QuizEngine({
         (current.qKind === 'reading' && currentEntry.meaningDone)),
   )
   const isSpoilerShielded = isLocked && !otherHalfDone && !revealAllInfo
+  const isReviewFullyCompleted = Boolean(otherHalfDone && grade?.status === 'correct')
   const infoSection: InfoSection = isSpoilerShielded
     ? current.qKind === 'meaning'
       ? 'quiz-meaning'
@@ -807,10 +817,12 @@ export function QuizEngine({
     }
   }
   const sessionTotal = wrappingUp ? completed.length + progressMap.size : items.length
+  const progressPct = sessionTotal > 0 ? Math.min(100, (completed.length / sessionTotal) * 100) : 0
+
   const wrapUpTitle = wrappingUp
-    ? `Wrapping up — ${progressMap.size} item${progressMap.size === 1 ? '' : 's'} left. Click to resume full queue.`
+    ? `Wrapping up — ${progressMap.size} ${progressMap.size === 1 ? 'item' : 'items'} left. Click to resume full queue.`
     : inProgressCount > 0
-      ? `Finish only the ${inProgressCount} in-progress card${inProgressCount === 1 ? '' : 's'} and end this session`
+      ? `Finish only the ${inProgressCount} in-progress ${inProgressCount === 1 ? 'card' : 'cards'} and end this session`
       : completed.length > 0
         ? 'No cards in progress — end review session now'
         : 'Finish just this card and end this session'
@@ -820,12 +832,18 @@ export function QuizEngine({
 
   return (
     <div className="stage-page">
-      <div className={`stage-banner ${current.item.kind}`}>
-        <div className="stage-top">
-          <button type="button" className="stage-exit" onClick={handleSafeExit}>
-            ← Home
+      <div className="stage-progress-track" aria-hidden="true">
+        <div className="stage-progress-fill" style={{ width: `${progressPct}%` }} />
+      </div>
+
+      <div className={`stage-banner stage-banner--${current.item.kind}`}>
+        <div className="stage-topbar">
+          <button type="button" className="stage-back-btn" onClick={handleSafeExit}>
+            <IconArrowLeft size={15} />
+            <span>Today</span>
           </button>
-          <div className="stage-top-right">
+
+          <div className="stage-topbar-right">
             {mode === 'review' && (
               <button
                 type="button"
@@ -833,15 +851,19 @@ export function QuizEngine({
                 title={wrapUpTitle}
                 onClick={handleToggleWrapUp}
               >
-                {wrappingUp
-                  ? `Wrapping up (${progressMap.size})`
-                  : inProgressCount > 0
-                    ? `Wrap up (${inProgressCount})`
-                    : 'Wrap up'}
+                <IconFlag size={13} />
+                <span>
+                  {wrappingUp
+                    ? `Wrapping up (${progressMap.size})`
+                    : inProgressCount > 0
+                      ? `Wrap up (${inProgressCount})`
+                      : 'Wrap up'}
+                </span>
               </button>
             )}
-            <span className="stage-meta">
-              HSK {current.item.hskLevel} ·{' '}
+            <span className="stage-pill">
+              <span>HSK {current.item.hskLevel}</span>
+              <span aria-hidden="true">·</span>
               <span className="mono">
                 {completed.length}/{sessionTotal}
               </span>
@@ -850,39 +872,43 @@ export function QuizEngine({
         </div>
 
         <div className="stage-center">
-          <div
-            className={`stage-term ${current.item.kind} ${
-              current.item.kind === 'vocab' && term.length >= 4 ? 'long' : ''
-            }`}
-          >
-            {term}
-          </div>
-
-          {settings.showTraditional && trad !== term && (
-            <div className="stage-subline cjk">{trad}</div>
-          )}
+          <TianzigeSpecimen term={term} kind={current.item.kind} size="stage" />
         </div>
 
-        {srsBanner && <div className={`srs-toast ${srsBanner.dir}`}>{srsBanner.label}</div>}
+        {srsBanner && (
+          <div className={`srs-outcome-toast srs-outcome-toast--${srsBanner.dir}`}>
+            {srsBanner.dir === 'burn' && <IconSpark size={13} />}
+            <span>{srsBanner.label}</span>
+          </div>
+        )}
       </div>
 
-      <div className={`prompt-strip ${current.qKind}`}>
-        {current.item.kind === 'hanzi' ? 'Hanzi' : 'Vocab'}{' '}
-        {current.qKind === 'meaning' ? 'Meaning' : 'Reading (Pinyin)'}
+      <div className={`prompt-strip prompt-strip--${current.qKind}`}>
+        <span>{current.qKind === 'meaning' ? 'Meaning' : 'Pinyin'}</span>
       </div>
 
-      <div className="answer-section">
+      <div className="answer-stage">
         <div className="answer-inner">
-          <form onSubmit={handleSubmit} className={`answer-form ${shaking ? 'shake' : ''}`}>
+          <form onSubmit={handleSubmit} className={`answer-form ${shaking ? 'is-shaking' : ''}`}>
+            {grade?.status === 'correct' && (
+              <span className="answer-status-icon answer-status-icon--correct" aria-hidden="true">
+                <IconCheck size={15} strokeWidth={2.4} />
+              </span>
+            )}
+            {grade?.status === 'incorrect' && (
+              <span className="answer-status-icon answer-status-icon--incorrect" aria-hidden="true">
+                <IconX size={15} strokeWidth={2.4} />
+              </span>
+            )}
             <input
               ref={inputRef}
               type="text"
               enterKeyHint={isLocked ? 'next' : 'go'}
               className={`answer-input ${
                 grade?.status === 'correct'
-                  ? 'correct'
+                  ? 'answer-input--correct'
                   : grade?.status === 'incorrect'
-                    ? 'incorrect'
+                    ? 'answer-input--incorrect'
                     : ''
               }`}
               value={answer}
@@ -893,15 +919,17 @@ export function QuizEngine({
               autoCorrect="off"
               autoCapitalize="none"
               spellCheck={false}
-              placeholder={current.qKind === 'meaning' ? 'Your response' : 'ni3 hao3'}
+              placeholder={
+                current.qKind === 'meaning' ? 'Meaning' : 'Pinyin (ni3 hao3)'
+              }
             />
             <button
               type="submit"
-              className={`answer-go ${wrongAdvanceLocked ? 'advance-locked' : ''}`}
+              className="answer-submit-btn"
               disabled={isLocked && wrongAdvanceLocked}
-              aria-label="Submit"
+              aria-label={isLocked ? 'Next question' : 'Submit answer'}
             >
-              →
+              <IconArrowRight size={19} />
             </button>
           </form>
 
@@ -956,38 +984,41 @@ export function QuizEngine({
           )}
 
           <div
-            className={`answer-note ${
+            className={`answer-feedback ${
               grade?.status === 'shake' || liveMeaningPinyinHint
-                ? 'warn'
+                ? 'answer-feedback--warn'
                 : grade?.status === 'correct'
-                  ? 'correct'
+                  ? 'answer-feedback--correct'
                   : grade?.status === 'incorrect'
-                    ? 'incorrect'
+                    ? 'answer-feedback--incorrect'
                     : ''
             }`}
+            role="status"
+            aria-live="polite"
           >
             {grade?.status === 'shake' && grade.message}
             {liveMeaningPinyinHint && 'Looks like Pinyin — enter the English meaning instead.'}
             {grade?.status === 'correct' &&
               (grade.note ??
-                (current.qKind === 'reading' ? current.item.data.pinyin.join(' / ') : ''))}
+                (current.qKind === 'reading' ? current.item.data.pinyin.join(' / ') : 'Correct'))}
             {grade?.status === 'incorrect' && grade.message}
           </div>
 
           {current.qKind === 'meaning' &&
             grade?.status === 'incorrect' &&
             answer.trim().length > 0 && (
-              <div className="quick-add-def-wrap">
+              <div className="quick-accept-row">
                 <button
                   type="button"
-                  className="quick-add-def-btn"
+                  className="btn btn-sm"
                   onClick={handleOpenAcceptModal}
                 >
-                  + Add &ldquo;
-                  {answer.trim().length > 28
-                    ? `${answer.trim().slice(0, 28)}…`
-                    : answer.trim()}
-                  &rdquo; &amp; accept
+                  <IconPlus size={14} />
+                  <span>
+                    Add &ldquo;
+                    {answer.trim().length > 28 ? `${answer.trim().slice(0, 28)}…` : answer.trim()}
+                    &rdquo; &amp; accept
+                  </span>
                 </button>
               </div>
             )}
@@ -995,58 +1026,72 @@ export function QuizEngine({
       </div>
 
       {isLocked && (
-        <div className="stage-controls">
-          <div className="stage-controls-left">
+        <div className="stage-actionbar">
+          <div className="stage-action-group">
             <button
               type="button"
-              className="btn-link stage-ctrl-btn"
+              className="btn btn-sm"
               onClick={() => setShowInfo((s) => !s)}
             >
-              {showInfo ? 'Hide info' : 'Item info'}
-              <span className="kbd-hint"> (F)</span>
+              <IconInfo size={14} />
+              <span>{showInfo ? 'Hide info' : 'Item info'}</span>
+              <kbd className="kbd-cap">F</kbd>
             </button>
+
             {showInfo && isSpoilerShielded && (
               <button
                 type="button"
-                className="btn-link stage-ctrl-btn"
+                className="btn btn-ghost btn-sm"
                 onClick={() => setRevealAllInfo(true)}
               >
-                Reveal all
+                <IconEye size={14} />
+                <span>Reveal all</span>
               </button>
             )}
-            <AudioButton text={term} title="Listen to pronunciation (J)" />
+
+            <AudioButton text={term} variant="pill" label="Listen" shortcut="J" />
           </div>
-          <div className="stage-controls-right">
-            <button type="button" className="btn-link stage-ctrl-btn" onClick={handleRetry}>
-              ↺ Retry<span className="kbd-hint"> (Backspace)</span>
+
+          <div className="stage-action-group">
+            <button type="button" className="btn btn-ghost btn-sm" onClick={handleRetry}>
+              <IconRotateCcw size={14} />
+              <span>Retry</span>
+              <kbd className="kbd-cap">⌫</kbd>
             </button>
+
             <button
               type="button"
-              className={`btn-link stage-ctrl-btn stage-ctrl-next ${
-                wrongAdvanceLocked ? 'advance-locked' : ''
-              }`}
+              className="btn btn-primary btn-sm"
               disabled={wrongAdvanceLocked}
               onClick={advanceToNext}
             >
-              Next<span className="kbd-hint"> (Enter)</span> →
+              <span>Next</span>
+              <kbd className="kbd-cap">↵</kbd>
             </button>
           </div>
         </div>
       )}
 
       {isLocked && showInfo && (
-        <ItemInfoPanel
-          item={current.item}
-          curriculum={curriculum}
-          dictionary={dictionary}
-          settings={settings}
-          note={notesMap[current.item.key]}
-          section={infoSection}
-          onAddUserDefinition={onAddUserDefinition}
-          onRemoveUserDefinition={onRemoveUserDefinition}
-          onToggleExamplePinyin={onToggleExamplePinyin}
-          onInspectChar={onInspectChar}
-        />
+        <div className="stage-info-shell">
+          <div className="stage-info-card stage-info-card--flush">
+            <ItemInfoPanel
+              item={current.item}
+              curriculum={curriculum}
+              dictionary={dictionary}
+              settings={settings}
+              note={notesMap[current.item.key]}
+              section={infoSection}
+              variant="margin-rail"
+              allowTraditional={isReviewFullyCompleted}
+              onAddUserDefinition={onAddUserDefinition}
+              onRemoveUserDefinition={onRemoveUserDefinition}
+              onToggleExamplePinyin={onToggleExamplePinyin}
+              onInspectChar={onInspectChar}
+              onInspectVocabId={onInspectVocabId}
+            />
+          </div>
+        </div>
       )}
 
       {showAcceptModal && current.qKind === 'meaning' && grade?.status === 'incorrect' && (

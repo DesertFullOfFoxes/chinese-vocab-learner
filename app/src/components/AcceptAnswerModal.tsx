@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getItemDisplayTerm } from '@/lib/curriculum'
 import type { StudyItem } from '@/lib/types'
+import { IconX } from './Icons'
 
 interface AcceptAnswerModalProps {
   item: StudyItem
@@ -138,26 +139,26 @@ export function AcceptAnswerModal({
 
   return (
     <div
-      className="modal-backdrop"
+      className="dialog-backdrop"
       onClick={() => {
         if (!submitting) onClose()
       }}
     >
       <div
-        className="modal-box"
+        className="dialog-box"
         role="dialog"
         aria-modal="true"
         aria-labelledby="accept-answer-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-            <span className={`modal-term-tile ${item.kind}`}>{term}</span>
+        <div className="dialog-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+            <span className={`term-seal term-seal--${item.kind}`}>{term}</span>
             <div style={{ minWidth: 0 }}>
-              <strong id="accept-answer-title" style={{ fontSize: '0.95rem', display: 'block' }}>
+              <strong id="accept-answer-title" style={{ fontSize: '0.96rem', display: 'block' }}>
                 Accept Answer &amp; Log for Review
               </strong>
-              <span className="info-sub-text" style={{ fontSize: '0.78rem' }}>
+              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 {item.kind === 'hanzi' ? 'Hanzi' : 'Vocab'} · HSK {item.hskLevel}
                 {!hidePinyin && item.data.pinyin.length > 0
                   ? ` · ${item.data.pinyin.join(' · ')}`
@@ -167,113 +168,97 @@ export function AcceptAnswerModal({
           </div>
           <button
             type="button"
-            className="btn-link"
+            className="icon-btn"
+            aria-label="Close"
             disabled={submitting}
             onClick={onClose}
           >
-            Close
+            <IconX size={16} />
           </button>
         </div>
 
-        <div className="modal-body">
-          <form className="feedback-form" onSubmit={handleSubmit}>
-            <div>
-              <label
-                className="info-heading"
-                htmlFor="accept-user-answer"
-                style={{ display: 'block', marginBottom: 6 }}
-              >
-                Your answer (will be added to your definitions)
-              </label>
-              <input
-                id="accept-user-answer"
-                type="text"
-                className="input-field feedback-input"
-                value={userAnswer}
-                onChange={(e) => {
-                  setUserAnswer(e.target.value)
-                  if (error) setError(null)
-                }}
-                maxLength={200}
-                autoComplete="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                disabled={submitting}
-              />
+        <form className="dialog-body" onSubmit={handleSubmit}>
+          <div className="field-group">
+            <label className="field-label" htmlFor="accept-user-answer">
+              Your answer (added to your definitions)
+            </label>
+            <input
+              id="accept-user-answer"
+              type="text"
+              className="input-field"
+              value={userAnswer}
+              onChange={(e) => {
+                setUserAnswer(e.target.value)
+                if (error) setError(null)
+              }}
+              maxLength={200}
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              disabled={submitting}
+            />
+          </div>
+
+          <div className="field-group">
+            <span className="field-label">Current written definitions</span>
+            <div className="expected-box">
+              {displayLines.map((line, i) => (
+                <div key={i} style={{ wordBreak: 'break-word' }}>
+                  {line}
+                </div>
+              ))}
             </div>
+          </div>
 
-            <div>
-              <div className="info-heading" style={{ marginBottom: 6 }}>
-                Current written definitions
-              </div>
-              <div className="accept-expected-box">
-                {displayLines.map((line, i) => (
-                  <div key={i} className="accept-expected-line">
-                    {line}
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="field-group">
+            <label className="field-label" htmlFor="accept-report-note">
+              Why is your answer right, or what&apos;s off about the original? (optional)
+            </label>
+            <textarea
+              ref={noteRef}
+              id="accept-report-note"
+              className="input-field field-textarea"
+              rows={3}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                  e.preventDefault()
+                  void submitReport()
+                }
+              }}
+              maxLength={2000}
+              disabled={submitting}
+              placeholder="e.g. 'door' is a natural translation here, or the original gloss is overly literal..."
+            />
+          </div>
 
-            <div>
-              <label
-                className="info-heading"
-                htmlFor="accept-report-note"
-                style={{ display: 'block', marginBottom: 6 }}
-              >
-                Why is your answer right, or what&apos;s wrong with the original? (optional)
-              </label>
-              <textarea
-                ref={noteRef}
-                id="accept-report-note"
-                className="input-field feedback-textarea accept-note-textarea"
-                rows={3}
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-                    e.preventDefault()
-                    void submitReport()
-                  }
-                }}
-                maxLength={2000}
-                disabled={submitting}
-                placeholder="e.g. 'door' is a very natural translation here, or the original gloss is overly literal..."
-              />
-            </div>
+          {error && <div className="form-error">{error}</div>}
 
-            {error && <div className="feedback-error">{error}</div>}
-
-            <div className="feedback-actions">
-              {error && cleanedDraft && (
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  style={{ marginRight: 'auto' }}
-                  disabled={submitting}
-                  onClick={() => onConfirm(cleanedDraft, false)}
-                >
-                  Accept locally anyway
-                </button>
-              )}
+          <div className="dialog-actions">
+            {error && cleanedDraft && (
               <button
                 type="button"
                 className="btn btn-sm"
-                onClick={onClose}
+                style={{ marginRight: 'auto' }}
                 disabled={submitting}
+                onClick={() => onConfirm(cleanedDraft, false)}
               >
-                Cancel
+                Accept locally anyway
               </button>
-              <button
-                type="submit"
-                className="btn btn-sm btn-dark"
-                disabled={submitting || !cleanedDraft}
-              >
-                {submitting ? 'Sending…' : 'Accept & Send'}
-              </button>
-            </div>
-          </form>
-        </div>
+            )}
+            <button type="button" className="btn btn-sm" onClick={onClose} disabled={submitting}>
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="btn btn-primary btn-sm"
+              disabled={submitting || !cleanedDraft}
+            >
+              {submitting ? 'Sending…' : 'Accept & Send'}
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   )

@@ -60,15 +60,26 @@ import type {
 } from '@/lib/types'
 import { appendUserDefinitions, removeUserDefinitionFromRaw } from '@/lib/userDefinitions'
 import { BrowseView } from './BrowseView'
-import { Dashboard } from './Dashboard'
-import { FeedbackModal } from './FeedbackModal'
-import { ItemDetailModal } from './ItemDetailModal'
+import { CommandPalette } from './CommandPalette'
+import { Dashboard, type BrowseStatusFilter } from './Dashboard'
+import {
+  BrandSeal,
+  IconAlert,
+  IconBook,
+  IconFlame,
+  IconHome,
+  IconPlusSquare,
+  IconSearch,
+  IconSliders,
+  IconSpark,
+} from './Icons'
+import { ItemDetailDrawer } from './ItemDetailDrawer'
 import { LessonSession } from './LessonSession'
 import { LoggedOutView } from './LoggedOutView'
 import { QuizEngine } from './QuizEngine'
-import { SettingsModal, type SettingsTab } from './SettingsModal'
+import { SettingsView, type SettingsSection } from './SettingsView'
 
-type ViewMode = 'dashboard' | 'lessons' | 'reviews' | 'browse' | 'picker'
+type ViewMode = 'dashboard' | 'lessons' | 'reviews' | 'browse' | 'picker' | 'settings'
 
 function groupRecordsByBucket(
   srsMap: Record<string, FsrsRecord>,
@@ -134,11 +145,13 @@ export function VocabApp() {
 
   const [view, setView] = useState<ViewMode>('dashboard')
   const [browseHsk, setBrowseHsk] = useState<string>('all')
+  const [browseStatus, setBrowseStatus] = useState<BrowseStatusFilter>('all')
   const [browseKey, setBrowseKey] = useState(0)
-  const [showSettings, setShowSettings] = useState(false)
-  const [settingsTab, setSettingsTab] = useState<SettingsTab>('study')
-  const [showFeedback, setShowFeedback] = useState(false)
-  const [inspectedItem, setInspectedItem] = useState<StudyItem | null>(null)
+  const [settingsSection, setSettingsSection] = useState<SettingsSection>('study')
+  const [showPalette, setShowPalette] = useState(false)
+
+  // Dossier Drawer navigation history stack
+  const [drawerStack, setDrawerStack] = useState<StudyItem[]>([])
 
   const [activeLessonBatch, setActiveLessonBatch] = useState<StudyItem[]>([])
   const [activeReviewBatch, setActiveReviewBatch] = useState<StudyItem[]>([])
@@ -188,7 +201,6 @@ export function VocabApp() {
     const family = normalizeFontFamily(settings.fontFamily)
     document.documentElement.dataset.fontFamily = family
 
-    // Lazily load CJK webfont fallback stylesheets only when Serif or Kai is selected
     const loadStylesheet = (id: string, href: string) => {
       if (document.getElementById(id)) return
       const link = document.createElement('link')
@@ -216,6 +228,19 @@ export function VocabApp() {
     const id = window.setInterval(() => setDayTick(getStudyDayKey()), 60_000)
     return () => window.clearInterval(id)
   }, [])
+
+  // Global Cmd/Ctrl+K shortcut for Quick Lookup outside active sessions
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (view === 'lessons' || view === 'reviews' || authStatus !== 'authenticated') return
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setShowPalette((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [view, authStatus])
 
   const clearRetryTimer = useCallback(() => {
     if (retryTimerRef.current !== null) {
@@ -245,7 +270,6 @@ export function VocabApp() {
         const recordEntries = Object.entries(q.records)
         const curr = curriculumRef.current
         if (recordEntries.length > 0 && !curr) {
-          // Wait until curriculum loads so we know each item's HSK bucket
           return
         }
 
@@ -298,7 +322,6 @@ export function VocabApp() {
             return
           }
 
-          // Clear only the exact snapshots that were just acknowledged by the server
           const nextQueue = pendingQueueRef.current
           for (const [k, sentRec] of Object.entries(sentRecords)) {
             if (nextQueue.records[k] === sentRec) {
@@ -441,7 +464,6 @@ export function VocabApp() {
     const timeoutId = window.setTimeout(() => controller.abort(), 15_000)
 
     try {
-      // Flush any unsynced local reviews first so we never drop local work
       if (hasPendingItems(pendingQueueRef.current)) {
         await flushPendingSync().catch(() => undefined)
       }
@@ -485,7 +507,6 @@ export function VocabApp() {
       const rawCloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
       const cloudNotes = aliases ? remapNotesMapKeys(rawCloudNotes, aliases).map : rawCloudNotes
 
-      // Preserve any still-unsynced local deltas on top of cloud state
       const pending = pendingQueueRef.current
       const pendingRecords = aliases
         ? remapSrsMapKeys(pending.records, aliases).map
@@ -602,10 +623,7 @@ export function VocabApp() {
 
   useEffect(() => () => clearRetryTimer(), [clearRetryTimer])
 
-  // Initial auth & instant cache boot:
-  // - Returning signed-in users hydrate immediately from localStorage + Cache API curriculum
-  //   while /study-api/state wakes any cold Lambda and revalidates in the background.
-  // - First-time or signed-out visitors wait for /study-api/state so logged-out access stays gated.
+  // Initial auth & instant cache boot
   useEffect(() => {
     let cancelled = false
     const params = new URLSearchParams(window.location.search)
@@ -656,7 +674,6 @@ export function VocabApp() {
       setIsRefreshing(true)
       setSyncStatus('syncing')
 
-      // Load curriculum from local Cache API in parallel with cold Lambda wake-up
       startCurriculumLoad()
     }
 
@@ -670,7 +687,6 @@ export function VocabApp() {
       .then((cloud) => {
         if (cancelled) return
 
-        // Network error / Lambda timeout: keep cached session usable with a retry banner
         if (!cloud) {
           if (cachedUser) {
             setIsRefreshing(false)
@@ -717,7 +733,6 @@ export function VocabApp() {
         const rawCloudNotes = (cloud.notes ?? {}) as Record<string, StudyNoteRecord>
         const cloudNotes = aliases ? remapNotesMapKeys(rawCloudNotes, aliases).map : rawCloudNotes
 
-        // Merge any unsynced local reviews (including ones completed while Lambda was waking up)
         const currentPending =
           cachedUser && cachedUser.id === userId
             ? pendingQueueRef.current
@@ -767,7 +782,6 @@ export function VocabApp() {
           setSyncStatus('saved')
         }
 
-        // Clean any leftover ?authError=1 from the URL after a successful login
         if (params.has('authError')) {
           params.delete('authError')
           const nextSearch = params.toString()
@@ -778,7 +792,6 @@ export function VocabApp() {
           )
         }
 
-        // If not already started optimistically, load curriculum now
         if (!cachedUser) {
           startCurriculumLoad()
         }
@@ -807,7 +820,7 @@ export function VocabApp() {
 
   // Lazy-load the 588 KB Anki export only when Settings is opened
   useEffect(() => {
-    if (!showSettings || ankiProgress) return
+    if (view !== 'settings' || ankiProgress) return
     let cancelled = false
     loadAnkiProgress()
       .then((anki) => {
@@ -817,13 +830,12 @@ export function VocabApp() {
     return () => {
       cancelled = true
     }
-  }, [showSettings, ankiProgress])
+  }, [view, ankiProgress])
 
   const handleSignOut = useCallback(() => {
     clearLastUser()
-    setShowSettings(false)
-    setShowFeedback(false)
-    setInspectedItem(null)
+    setDrawerStack([])
+    setShowPalette(false)
     setUser(null)
     setSrsMap({})
     setNotesMap({})
@@ -877,20 +889,28 @@ export function VocabApp() {
     return due
   }, [curriculum, srsMap, dayTick])
 
+  const burnedCount = useMemo(
+    () => Object.values(srsMap).filter((r) => r.burned).length,
+    [srsMap],
+  )
+
   const startLessons = useCallback(() => {
     if (nextLessonBatch.length === 0) return
+    setDrawerStack([])
     setActiveLessonBatch(nextLessonBatch)
     setView('lessons')
   }, [nextLessonBatch])
 
   const startCustomLessons = useCallback((chosen: StudyItem[]) => {
     if (chosen.length === 0) return
+    setDrawerStack([])
     setActiveLessonBatch(chosen)
     setView('lessons')
   }, [])
 
   const startReviews = useCallback(() => {
     if (dueReviews.length === 0) return
+    setDrawerStack([])
     setActiveReviewBatch(dueReviews)
     setView('reviews')
   }, [dueReviews])
@@ -1076,7 +1096,12 @@ export function VocabApp() {
 
   const handleExportProgress = useCallback(() => {
     const today = getStudyDayKey()
-    const backup = buildPayloadBackup(srsMapRef.current, notesMapRef.current, settings, statsRef.current)
+    const backup = buildPayloadBackup(
+      srsMapRef.current,
+      notesMapRef.current,
+      settings,
+      statsRef.current,
+    )
     downloadJsonFile(backup, `chinese-vocab-progress-${today}.json`)
   }, [settings])
 
@@ -1178,17 +1203,51 @@ export function VocabApp() {
     }
   }, [clearRetryTimer, user])
 
-  const handleInspectChar = useCallback(
+  // Dossier Drawer navigation helpers (history stack)
+  const openDrawerRoot = useCallback((item: StudyItem) => {
+    setDrawerStack([item])
+  }, [])
+
+  const pushDrawerChar = useCallback(
     (hanziChar: string) => {
       if (!curriculum) return
       const item = curriculum.itemsByKey.get(`hanzi:${hanziChar}`)
-      if (item) setInspectedItem(item)
+      if (!item) return
+      setDrawerStack((prev) => {
+        if (prev[prev.length - 1]?.key === item.key) return prev
+        return [...prev, item]
+      })
     },
     [curriculum],
   )
 
+  const pushDrawerVocabId = useCallback(
+    (vocabId: string) => {
+      if (!curriculum) return
+      const item = curriculum.itemsByKey.get(`vocab:${vocabId}`)
+      if (!item) return
+      setDrawerStack((prev) => {
+        if (prev[prev.length - 1]?.key === item.key) return prev
+        return [...prev, item]
+      })
+    },
+    [curriculum],
+  )
+
+  const popDrawerHistory = useCallback(() => {
+    setDrawerStack((prev) => (prev.length > 1 ? prev.slice(0, -1) : []))
+  }, [])
+
+  const inspectedItem = drawerStack[drawerStack.length - 1] ?? null
+  const previousInspectedItem = drawerStack.length > 1 ? drawerStack[drawerStack.length - 2] : null
+
   if (authStatus === 'checking') {
-    return <div className="loading-screen">Checking session...</div>
+    return (
+      <div className="loading-screen">
+        <BrandSeal size={36} />
+        <span>Checking session…</span>
+      </div>
+    )
   }
 
   if (authStatus === 'unauthenticated' || !user) {
@@ -1200,31 +1259,55 @@ export function VocabApp() {
   }
 
   if (!curriculum) {
-    return <div className="loading-screen">Loading curriculum...</div>
+    return (
+      <div className="loading-screen">
+        <BrandSeal size={36} />
+        <span>Loading HSK 3.0 curriculum…</span>
+      </div>
+    )
   }
 
   const learnedCount = Object.keys(srsMap).length
   const inSession = view === 'lessons' || view === 'reviews'
+  const displayName = user.figmaHandle || user.email
+  const initialLetter = ((displayName || '?').trim()[0] || '?').toUpperCase()
+
+  const openBrowse = (hsk = 'all', status: BrowseStatusFilter = 'all') => {
+    setBrowseHsk(hsk)
+    setBrowseStatus(status)
+    setBrowseKey((k) => k + 1)
+    setView('browse')
+  }
+
+  const openPicker = () => {
+    setBrowseHsk('all')
+    setBrowseStatus('all')
+    setBrowseKey((k) => k + 1)
+    setView('picker')
+  }
 
   return (
-    <div className="app-shell">
+    <div className="app-frame">
       {syncStatus === 'error' && (
-        <div className="sync-error-banner" role="alert">
-          <div className="sync-error-banner-inner">
-            <span>
-              {syncErrorMessage || 'Could not sync progress to cloud.'}
-              {pendingCount > 0
-                ? ` (${pendingCount} ${pendingCount === 1 ? 'review' : 'reviews'} queued locally)`
-                : ''}
+        <div className="sync-banner" role="alert">
+          <div className="sync-banner-inner">
+            <span className="sync-banner-msg">
+              <IconAlert size={15} />
+              <span>
+                {syncErrorMessage || 'Could not sync progress to cloud.'}
+                {pendingCount > 0
+                  ? ` (${pendingCount} ${pendingCount === 1 ? 'review' : 'reviews'} queued locally)`
+                  : ''}
+              </span>
             </span>
             {sessionExpired ? (
-              <button type="button" className="sync-error-action" onClick={handleReSignIn}>
+              <button type="button" className="sync-banner-btn" onClick={handleReSignIn}>
                 Sign in to sync
               </button>
             ) : (
               <button
                 type="button"
-                className="sync-error-action"
+                className="sync-banner-btn"
                 onClick={() => {
                   if (hasPendingItems(pendingQueueRef.current)) {
                     void flushPendingSync()
@@ -1240,52 +1323,139 @@ export function VocabApp() {
         </div>
       )}
 
-      {!inSession && (
-        <header className="topbar">
-          <div className="topbar-inner">
+      {inSession ? (
+        <>
+          {view === 'lessons' && (
+            <LessonSession
+              batch={activeLessonBatch}
+              curriculum={curriculum}
+              dictionary={dictionary}
+              settings={settings}
+              notesMap={notesMap}
+              onGraduateItem={handleGraduateItem}
+              onSaveNote={handleSaveNote}
+              onAddUserDefinition={handleAddUserDefinition}
+              onRemoveUserDefinition={handleRemoveUserDefinition}
+              onExit={() => {
+                setDayTick(getStudyDayKey())
+                setView('dashboard')
+              }}
+              onStartNextBatch={startLessons}
+              onToggleExamplePinyin={handleToggleExamplePinyin}
+              onInspectChar={pushDrawerChar}
+              onInspectVocabId={pushDrawerVocabId}
+              onInspectItem={openDrawerRoot}
+            />
+          )}
+
+          {view === 'reviews' && (
+            <QuizEngine
+              mode="review"
+              items={activeReviewBatch}
+              curriculum={curriculum}
+              dictionary={dictionary}
+              settings={settings}
+              notesMap={notesMap}
+              onAddUserDefinition={handleAddUserDefinition}
+              onRemoveUserDefinition={handleRemoveUserDefinition}
+              previewItemOutcome={previewReviewOutcome}
+              onItemComplete={handleReviewOutcome}
+              onExit={() => {
+                setDayTick(getStudyDayKey())
+                setView('dashboard')
+              }}
+              onToggleExamplePinyin={handleToggleExamplePinyin}
+              onInspectChar={pushDrawerChar}
+              onInspectVocabId={pushDrawerVocabId}
+              onInspectItem={openDrawerRoot}
+            />
+          )}
+        </>
+      ) : (
+        <div className="shell-layout">
+          {/* Desktop Pine-Soot Ink Left Rail */}
+          <aside className="nav-rail" aria-label="Primary navigation">
             <button
               type="button"
-              className={`brand ${isRefreshing ? 'refreshing' : ''}`}
+              className="rail-brand"
               aria-busy={isRefreshing}
-              title="Dashboard — click to refresh reviews"
+              title="Today — refresh review queue"
               onClick={handleBrandClick}
             >
-              Chinese Vocab
+              <BrandSeal size={28} />
+              <span className="rail-brand-name">Chinese Vocab</span>
             </button>
-            <nav className="nav-links">
+
+            <button
+              type="button"
+              className="rail-search-btn"
+              onClick={() => setShowPalette(true)}
+            >
+              <IconSearch size={15} />
+              <span>Search</span>
+              <span className="rail-search-kbd">⌘K</span>
+            </button>
+
+            <nav className="rail-nav">
               <button
                 type="button"
-                className={`nav-link ${view === 'dashboard' ? 'active' : ''}`}
+                className={`rail-nav-item ${view === 'dashboard' ? 'active' : ''}`}
                 onClick={() => setView('dashboard')}
               >
-                Dashboard
+                <IconHome size={17} />
+                <span>Today</span>
+                {dueReviews.length > 0 && (
+                  <span className="rail-nav-badge">{dueReviews.length}</span>
+                )}
               </button>
+
               <button
                 type="button"
-                className={`nav-link ${view === 'browse' ? 'active' : ''}`}
+                className={`rail-nav-item ${view === 'browse' ? 'active' : ''}`}
+                onClick={() => openBrowse('all', 'all')}
+              >
+                <IconBook size={17} />
+                <span>Lexicon</span>
+              </button>
+
+              <button
+                type="button"
+                className={`rail-nav-item ${view === 'picker' ? 'active' : ''}`}
+                onClick={openPicker}
+              >
+                <IconPlusSquare size={17} />
+                <span>Pick</span>
+              </button>
+
+              <button
+                type="button"
+                className={`rail-nav-item ${view === 'settings' ? 'active' : ''}`}
                 onClick={() => {
-                  setBrowseHsk('all')
-                  setBrowseKey((k) => k + 1)
-                  setView('browse')
+                  setSettingsSection('study')
+                  setView('settings')
                 }}
               >
-                Browse
+                <IconSliders size={17} />
+                <span>Settings</span>
               </button>
+            </nav>
+
+            <div className="rail-footer">
+              <div className="rail-telemetry-inline">
+                <span className="rail-mini-stat" title={`${stats.streakDays}-day streak`}>
+                  <IconFlame size={14} />
+                  <span>{stats.streakDays}d</span>
+                </span>
+                <span className="rail-mini-stat" title={`${burnedCount} burned`}>
+                  <IconSpark size={14} />
+                  <span>{burnedCount}</span>
+                </span>
+              </div>
+
               <button
                 type="button"
-                className="nav-link"
-                onClick={() => {
-                  setSettingsTab('study')
-                  setShowSettings(true)
-                }}
-              >
-                Settings
-              </button>
-              <button
-                type="button"
-                className="user-avatar-btn"
-                aria-label="Account & settings"
-                title={`${user.figmaHandle || user.email} · ${
+                className="rail-account-btn"
+                title={`${displayName} · ${
                   syncStatus === 'syncing'
                     ? 'Syncing…'
                     : syncStatus === 'error'
@@ -1293,127 +1463,191 @@ export function VocabApp() {
                       : 'Synced'
                 }`}
                 onClick={() => {
-                  setSettingsTab('account')
-                  setShowSettings(true)
+                  setSettingsSection('account')
+                  setView('settings')
                 }}
               >
-                {user.figmaImageUrl && !avatarFailed ? (
-                  <img
-                    src={user.figmaImageUrl}
-                    alt={user.figmaHandle || user.email}
-                    className="user-avatar-img"
-                    referrerPolicy="no-referrer"
-                    onError={() => setAvatarFailed(true)}
+                <span className="avatar-circle">
+                  {user.figmaImageUrl && !avatarFailed ? (
+                    <img
+                      src={user.figmaImageUrl}
+                      alt={displayName}
+                      className="avatar-img"
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarFailed(true)}
+                    />
+                  ) : (
+                    initialLetter
+                  )}
+                  <span
+                    className={`avatar-dot ${
+                      syncStatus === 'error'
+                        ? 'is-error'
+                        : syncStatus === 'syncing'
+                          ? 'is-syncing'
+                          : ''
+                    }`}
+                    aria-hidden="true"
                   />
-                ) : (
-                  <span className="user-avatar-fallback" aria-hidden="true">
-                    {((user.figmaHandle || user.email || '?').trim()[0] || '?').toUpperCase()}
-                  </span>
-                )}
-                {syncStatus === 'error' && (
-                  <span className="user-avatar-alert" aria-label="Sync error" />
-                )}
+                </span>
+                <span className="rail-account-meta">
+                  <span className="rail-account-name">{displayName}</span>
+                </span>
               </button>
-            </nav>
-          </div>
-        </header>
+            </div>
+          </aside>
+
+          {/* Mobile Compact Topbar */}
+          <header className="mobile-topbar">
+            <button
+              type="button"
+              className="rail-brand"
+              style={{ padding: 2 }}
+              aria-busy={isRefreshing}
+              onClick={handleBrandClick}
+            >
+              <BrandSeal size={26} />
+              <span className="rail-brand-name">Chinese Vocab</span>
+            </button>
+
+            <div className="mobile-topbar-actions">
+              <button
+                type="button"
+                className="mobile-icon-btn"
+                aria-label="Quick lexicon lookup"
+                onClick={() => setShowPalette(true)}
+              >
+                <IconSearch size={17} />
+              </button>
+            </div>
+          </header>
+
+          {/* Primary Workspace Canvas */}
+          <main className="workspace-main">
+            <div className="workspace-inner">
+              {view === 'dashboard' && (
+                <Dashboard
+                  curriculum={curriculum}
+                  srsMap={srsMap}
+                  learnerStats={stats}
+                  dayTick={dayTick}
+                  isRefreshing={isRefreshing}
+                  batchSize={settings.lessonBatchSize}
+                  nextLessonBatch={nextLessonBatch}
+                  dueReviews={dueReviews}
+                  onChangeBatchSize={(lessonBatchSize) =>
+                    handleUpdateSettings({ ...settings, lessonBatchSize })
+                  }
+                  onStartLessons={startLessons}
+                  onPickLessons={openPicker}
+                  onStartReviews={startReviews}
+                  onRefresh={() => void refreshCloudState()}
+                  onInspectItem={openDrawerRoot}
+                  onBrowseLevel={(lvl, status) => openBrowse(lvl, status ?? 'all')}
+                />
+              )}
+
+              {(view === 'browse' || view === 'picker') && (
+                <BrowseView
+                  key={`${view}-${browseKey}`}
+                  mode={view}
+                  curriculum={curriculum}
+                  srsMap={srsMap}
+                  notesMap={notesMap}
+                  initialHsk={browseHsk}
+                  initialStatus={browseStatus}
+                  onSelectItem={openDrawerRoot}
+                  onStartCustomLesson={startCustomLessons}
+                  onBack={() => setView('dashboard')}
+                />
+              )}
+
+              {view === 'settings' && (
+                <SettingsView
+                  key={settingsSection}
+                  settings={settings}
+                  learnedCount={learnedCount}
+                  user={user}
+                  syncStatus={syncStatus}
+                  ankiProgress={ankiProgress}
+                  initialSection={settingsSection}
+                  onUpdateSettings={handleUpdateSettings}
+                  onImportAnki={handleImportAnki}
+                  onExportProgress={handleExportProgress}
+                  onImportProgress={handleImportProgress}
+                  onResetProgress={handleResetProgress}
+                  onSignOut={handleSignOut}
+                />
+              )}
+            </div>
+          </main>
+
+          {/* Mobile Thumb-Zone Bottom Tab Bar */}
+          <nav className="mobile-tabbar" aria-label="Mobile navigation">
+            <button
+              type="button"
+              className={`mobile-tab ${view === 'dashboard' ? 'active' : ''}`}
+              onClick={() => setView('dashboard')}
+            >
+              <IconHome size={19} />
+              <span>Today</span>
+              {dueReviews.length > 0 && (
+                <span className="mobile-tab-badge">{dueReviews.length}</span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              className={`mobile-tab ${view === 'browse' ? 'active' : ''}`}
+              onClick={() => openBrowse('all', 'all')}
+            >
+              <IconBook size={19} />
+              <span>Lexicon</span>
+            </button>
+
+            <button
+              type="button"
+              className={`mobile-tab ${view === 'picker' ? 'active' : ''}`}
+              onClick={openPicker}
+            >
+              <IconPlusSquare size={19} />
+              <span>Pick</span>
+            </button>
+
+            <button
+              type="button"
+              className={`mobile-tab ${view === 'settings' ? 'active' : ''}`}
+              onClick={() => {
+                setSettingsSection('study')
+                setView('settings')
+              }}
+            >
+              <IconSliders size={19} />
+              <span>Settings</span>
+            </button>
+          </nav>
+        </div>
       )}
 
-      {view === 'dashboard' && (
-        <main className="main-container">
-          <Dashboard
-            curriculum={curriculum}
-            srsMap={srsMap}
-            dayTick={dayTick}
-            isRefreshing={isRefreshing}
-            batchSize={settings.lessonBatchSize}
-            nextLessonBatch={nextLessonBatch}
-            dueReviews={dueReviews}
-            onChangeBatchSize={(lessonBatchSize) =>
-              handleUpdateSettings({ ...settings, lessonBatchSize })
-            }
-            onStartLessons={startLessons}
-            onPickLessons={() => {
-              setBrowseHsk('all')
-              setBrowseKey((k) => k + 1)
-              setView('picker')
-            }}
-            onStartReviews={startReviews}
-            onBrowseLevel={(lvl) => {
-              setBrowseHsk(lvl)
-              setBrowseKey((k) => k + 1)
-              setView('browse')
-            }}
-          />
-        </main>
-      )}
-
-      {(view === 'browse' || view === 'picker') && (
-        <main className="main-container">
-          <BrowseView
-            key={`${view}-${browseKey}`}
-            mode={view}
-            curriculum={curriculum}
-            srsMap={srsMap}
-            notesMap={notesMap}
-            initialHsk={browseHsk}
-            onSelectItem={setInspectedItem}
-            onStartCustomLesson={startCustomLessons}
-            onBack={() => setView('dashboard')}
-          />
-        </main>
-      )}
-
-      {view === 'lessons' && (
-        <LessonSession
-          batch={activeLessonBatch}
+      {showPalette && (
+        <CommandPalette
           curriculum={curriculum}
-          dictionary={dictionary}
-          settings={settings}
           notesMap={notesMap}
-          onGraduateItem={handleGraduateItem}
-          onSaveNote={handleSaveNote}
-          onAddUserDefinition={handleAddUserDefinition}
-          onRemoveUserDefinition={handleRemoveUserDefinition}
-          onExit={() => {
-            setDayTick(getStudyDayKey())
-            setView('dashboard')
-          }}
-          onStartNextBatch={startLessons}
-          onToggleExamplePinyin={handleToggleExamplePinyin}
-          onInspectChar={handleInspectChar}
-        />
-      )}
-
-      {view === 'reviews' && (
-        <QuizEngine
-          mode="review"
-          items={activeReviewBatch}
-          curriculum={curriculum}
-          dictionary={dictionary}
-          settings={settings}
-          notesMap={notesMap}
-          onAddUserDefinition={handleAddUserDefinition}
-          onRemoveUserDefinition={handleRemoveUserDefinition}
-          previewItemOutcome={previewReviewOutcome}
-          onItemComplete={handleReviewOutcome}
-          onExit={() => {
-            setDayTick(getStudyDayKey())
-            setView('dashboard')
-          }}
-          onToggleExamplePinyin={handleToggleExamplePinyin}
-          onInspectChar={handleInspectChar}
+          onSelectItem={openDrawerRoot}
+          onClose={() => setShowPalette(false)}
         />
       )}
 
       {inspectedItem && (
-        <ItemDetailModal
+        <ItemDetailDrawer
           item={inspectedItem}
+          previousItem={previousInspectedItem}
           curriculum={curriculum}
           dictionary={dictionary}
           settings={settings}
           record={srsMap[inspectedItem.key]}
           note={notesMap[inspectedItem.key]}
+          onBackHistory={popDrawerHistory}
           onLearn={() => {
             const batch: StudyItem[] = []
             const added = new Set<string>()
@@ -1427,7 +1661,7 @@ export function VocabApp() {
               }
             }
             batch.push(inspectedItem)
-            setInspectedItem(null)
+            setDrawerStack([])
             startCustomLessons(batch)
           }}
           onToggleRetire={(retired) => handleToggleRetire(inspectedItem, retired)}
@@ -1436,34 +1670,11 @@ export function VocabApp() {
           onAddUserDefinition={handleAddUserDefinition}
           onRemoveUserDefinition={handleRemoveUserDefinition}
           onToggleExamplePinyin={handleToggleExamplePinyin}
-          onInspectChar={handleInspectChar}
-          onClose={() => setInspectedItem(null)}
+          onInspectChar={pushDrawerChar}
+          onInspectVocabId={pushDrawerVocabId}
+          onClose={() => setDrawerStack([])}
         />
       )}
-
-      {showSettings && (
-        <SettingsModal
-          settings={settings}
-          learnedCount={learnedCount}
-          user={user}
-          syncStatus={syncStatus}
-          ankiProgress={ankiProgress}
-          initialTab={settingsTab}
-          onUpdateSettings={handleUpdateSettings}
-          onImportAnki={handleImportAnki}
-          onExportProgress={handleExportProgress}
-          onImportProgress={handleImportProgress}
-          onResetProgress={handleResetProgress}
-          onOpenFeedback={() => {
-            setShowSettings(false)
-            setShowFeedback(true)
-          }}
-          onSignOut={handleSignOut}
-          onClose={() => setShowSettings(false)}
-        />
-      )}
-
-      {showFeedback && <FeedbackModal onClose={() => setShowFeedback(false)} />}
     </div>
   )
 }

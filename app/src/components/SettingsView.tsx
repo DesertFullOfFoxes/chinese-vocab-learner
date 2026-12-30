@@ -1,0 +1,734 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { RETENTION_OPTIONS } from '@/lib/fsrs'
+import type { AnkiProgressData, CloudUserInfo, UserSettings } from '@/lib/types'
+import {
+  IconAlert,
+  IconCheck,
+  IconDownload,
+  IconLayers,
+  IconMessage,
+  IconMonitor,
+  IconMoon,
+  IconSliders,
+  IconSun,
+  IconUpload,
+} from './Icons'
+import { TianzigeSpecimen } from './TianzigeSpecimen'
+
+export type SettingsSection = 'study' | 'display' | 'account' | 'feedback'
+
+interface SessionFeedbackEntry {
+  id: string
+  category: 'general' | 'definition' | 'bug' | 'feature'
+  title: string
+  message: string
+}
+
+interface SettingsViewProps {
+  settings: UserSettings
+  learnedCount: number
+  user: CloudUserInfo
+  syncStatus: 'idle' | 'syncing' | 'saved' | 'error'
+  ankiProgress: AnkiProgressData | null
+  initialSection?: SettingsSection
+  onUpdateSettings: (next: UserSettings) => void
+  onImportAnki: (includeHanzi: boolean) => void
+  onExportProgress: () => void
+  onImportProgress: (rawText: string) => string
+  onResetProgress: () => void
+  onSignOut: () => void
+}
+
+const SECTIONS: { id: SettingsSection; label: string }[] = [
+  { id: 'study', label: 'Study' },
+  { id: 'display', label: 'Display' },
+  { id: 'account', label: 'Account' },
+  { id: 'feedback', label: 'Feedback' },
+]
+
+const FEEDBACK_CATS = [
+  { value: 'general', label: 'General' },
+  { value: 'definition', label: 'Definition' },
+  { value: 'bug', label: 'Bug' },
+  { value: 'feature', label: 'Feature' },
+] as const
+
+export function SettingsView({
+  settings,
+  learnedCount,
+  user,
+  syncStatus,
+  ankiProgress,
+  initialSection = 'study',
+  onUpdateSettings,
+  onImportAnki,
+  onExportProgress,
+  onImportProgress,
+  onResetProgress,
+  onSignOut,
+}: SettingsViewProps) {
+  const [activeSection, setActiveSection] = useState<SettingsSection>(initialSection)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [transferMsg, setTransferMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
+  const [resetExpanded, setResetExpanded] = useState(false)
+  const [resetConfirmText, setResetConfirmText] = useState('')
+
+  // Real cloud Feedback form state
+  const [fbCategory, setFbCategory] = useState<'general' | 'definition' | 'bug' | 'feature'>(
+    'general',
+  )
+  const [fbTitle, setFbTitle] = useState('')
+  const [fbMessage, setFbMessage] = useState('')
+  const [fbSubmitting, setFbSubmitting] = useState(false)
+  const [fbError, setFbError] = useState<string | null>(null)
+  const [fbSubmitted, setFbSubmitted] = useState(false)
+  const [sessionFeedback, setSessionFeedback] = useState<SessionFeedbackEntry[]>([])
+
+  useEffect(() => {
+    setActiveSection(initialSection)
+  }, [initialSection])
+
+  const resetConfirmed = resetConfirmText.trim() === 'RESET'
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      const text = await file.text()
+      const msg = onImportProgress(text)
+      setTransferMsg({ kind: 'ok', text: msg })
+    } catch (err) {
+      setTransferMsg({
+        kind: 'err',
+        text: err instanceof Error ? err.message : 'Failed to import backup file.',
+      })
+    }
+  }
+
+  const handleFeedbackSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (fbSubmitting) return
+    const trimmed = fbMessage.trim()
+    if (!trimmed) {
+      setFbError('Please enter your feedback.')
+      return
+    }
+    setFbError(null)
+    setFbSubmitted(false)
+    setFbSubmitting(true)
+    try {
+      const res = await fetch('/study-api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: fbCategory,
+          title: fbTitle.trim(),
+          message: trimmed,
+        }),
+      })
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean
+        id?: string
+        error?: string
+      } | null
+      if (!res.ok || !data?.ok) {
+        setFbError(data?.error || 'Could not submit feedback. Please try again.')
+        setFbSubmitting(false)
+        return
+      }
+      setSessionFeedback((prev) => [
+        {
+          id: data.id || String(Date.now()),
+          category: fbCategory,
+          title: fbTitle.trim(),
+          message: trimmed,
+        },
+        ...prev,
+      ])
+      setFbTitle('')
+      setFbMessage('')
+      setFbSubmitting(false)
+      setFbSubmitted(true)
+    } catch {
+      setFbError('Network error — could not submit feedback.')
+      setFbSubmitting(false)
+    }
+  }
+
+  const syncLabel =
+    syncStatus === 'syncing'
+      ? 'Syncing to Figma Cloud…'
+      : syncStatus === 'error'
+        ? 'Sync warning — cached locally'
+        : 'Synced to Figma Cloud'
+
+  return (
+    <div>
+      <header className="page-header">
+        <h1 className="page-title">Settings</h1>
+      </header>
+
+      <div className="settings-grid">
+        <nav className="settings-nav" aria-label="Settings categories">
+          {SECTIONS.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={`settings-nav-btn ${activeSection === s.id ? 'active' : ''}`}
+              onClick={() => setActiveSection(s.id)}
+            >
+              {s.id === 'study' && <IconSliders size={15} />}
+              {s.id === 'display' && <IconSun size={15} />}
+              {s.id === 'account' && <IconLayers size={15} />}
+              {s.id === 'feedback' && <IconMessage size={15} />}
+              <span>{s.label}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="settings-stack">
+          {activeSection === 'study' && (
+            <div className="settings-card">
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Target retention</span>
+                  <span className="setting-desc">FSRS-5 · 4 AM day rollover</span>
+                </div>
+                <div className="segmented" role="group" aria-label="Target retention">
+                  {RETENTION_OPTIONS.map((opt) => (
+                    <button
+                      type="button"
+                      key={opt.value}
+                      className={`segmented-btn ${
+                        settings.desiredRetention === opt.value ? 'active' : ''
+                      }`}
+                      onClick={() =>
+                        onUpdateSettings({ ...settings, desiredRetention: opt.value })
+                      }
+                    >
+                      {Math.round(opt.value * 100)}%
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Lesson batch size</span>
+                </div>
+                <div className="segmented" role="group" aria-label="Lesson batch size">
+                  {[3, 5, 10, 15, 20].map((n) => (
+                    <button
+                      type="button"
+                      key={n}
+                      className={`segmented-btn ${settings.lessonBatchSize === n ? 'active' : ''}`}
+                      onClick={() => onUpdateSettings({ ...settings, lessonBatchSize: n })}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Live Pinyin conversion</span>
+                  <span className="setting-desc">
+                    <span className="mono">ni3 hao3</span> → nǐ hǎo
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.livePinyinConvert}
+                  aria-label="Live Pinyin conversion"
+                  className="toggle-switch"
+                  onClick={() =>
+                    onUpdateSettings({
+                      ...settings,
+                      livePinyinConvert: !settings.livePinyinConvert,
+                    })
+                  }
+                >
+                  <span className="toggle-thumb" />
+                </button>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Auto-play audio</span>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.autoPlayAudio}
+                  aria-label="Auto-play audio"
+                  className="toggle-switch"
+                  onClick={() =>
+                    onUpdateSettings({ ...settings, autoPlayAudio: !settings.autoPlayAudio })
+                  }
+                >
+                  <span className="toggle-thumb" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {activeSection === 'display' && (
+            <div className="settings-card">
+              <div className="specimen-preview-box">
+                <TianzigeSpecimen term="汉字" kind="hanzi" size="preview" />
+                <div className="specimen-preview-meta">
+                  <div className="specimen-preview-pinyin">
+                    Hànzì
+                    {settings.showTraditional ? ' · 漢字' : ''}
+                  </div>
+                  {settings.showExamplePinyin && (
+                    <div className="example-py" style={{ margin: 0 }}>
+                      Wǒ měitiān xuéxí xīn de hànzì.
+                    </div>
+                  )}
+                  <div className="specimen-preview-sentence">我每天学习新的汉字。</div>
+                </div>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Theme</span>
+                </div>
+                <div className="segmented" role="group" aria-label="Theme">
+                  {(
+                    [
+                      ['system', 'System', IconMonitor],
+                      ['light', 'Light', IconSun],
+                      ['dark', 'Dark', IconMoon],
+                    ] as const
+                  ).map(([val, label, Icon]) => (
+                    <button
+                      type="button"
+                      key={val}
+                      className={`segmented-btn ${settings.theme === val ? 'active' : ''}`}
+                      onClick={() => onUpdateSettings({ ...settings, theme: val })}
+                    >
+                      <Icon size={13} />
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Chinese typeface</span>
+                </div>
+                <div className="segmented" role="group" aria-label="Chinese typeface">
+                  {(
+                    [
+                      ['sans', 'Sans'],
+                      ['serif', 'Serif'],
+                      ['kai', 'Kai'],
+                    ] as const
+                  ).map(([val, label]) => (
+                    <button
+                      type="button"
+                      key={val}
+                      className={`segmented-btn ${
+                        (settings.fontFamily ?? 'sans') === val ? 'active' : ''
+                      }`}
+                      onClick={() => onUpdateSettings({ ...settings, fontFamily: val })}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Stroke weight</span>
+                </div>
+                <div className="segmented" role="group" aria-label="Stroke weight">
+                  {(
+                    [
+                      ['light', 'Light'],
+                      ['regular', 'Regular'],
+                      ['bold', 'Bold'],
+                    ] as const
+                  ).map(([val, label]) => (
+                    <button
+                      type="button"
+                      key={val}
+                      className={`segmented-btn ${
+                        (settings.fontWeight ?? 'regular') === val ? 'active' : ''
+                      }`}
+                      onClick={() => onUpdateSettings({ ...settings, fontWeight: val })}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Traditional variants</span>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.showTraditional}
+                  aria-label="Traditional variants"
+                  className="toggle-switch"
+                  onClick={() =>
+                    onUpdateSettings({ ...settings, showTraditional: !settings.showTraditional })
+                  }
+                >
+                  <span className="toggle-thumb" />
+                </button>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">Pinyin on examples</span>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.showExamplePinyin}
+                  aria-label="Pinyin on examples"
+                  className="toggle-switch"
+                  onClick={() =>
+                    onUpdateSettings({
+                      ...settings,
+                      showExamplePinyin: !settings.showExamplePinyin,
+                    })
+                  }
+                >
+                  <span className="toggle-thumb" />
+                </button>
+              </div>
+
+              <div className="setting-row">
+                <div className="setting-info">
+                  <span className="setting-title">CC-CEDICT dictionary</span>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.showDictionary}
+                  aria-label="CC-CEDICT dictionary"
+                  className="toggle-switch"
+                  onClick={() =>
+                    onUpdateSettings({ ...settings, showDictionary: !settings.showDictionary })
+                  }
+                >
+                  <span className="toggle-thumb" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {activeSection === 'account' && (
+            <>
+              <div className="settings-card">
+                <div className="setting-row">
+                  <div className="setting-info">
+                    <span className="setting-title">{user.figmaHandle || user.email}</span>
+                    <span className="setting-desc">
+                      {user.email && user.figmaHandle ? `${user.email} · ` : ''}
+                      {syncLabel}
+                    </span>
+                  </div>
+                  <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
+                    <a href="/admin" className="btn btn-sm" style={{ textDecoration: 'none' }}>
+                      Admin
+                    </a>
+                    <button type="button" className="btn btn-sm" onClick={onSignOut}>
+                      Sign out
+                    </button>
+                  </div>
+                </div>
+
+                {ankiProgress && (
+                  <div className="setting-row">
+                    <div className="setting-info">
+                      <span className="setting-title">Anki FSRS progress</span>
+                      <span className="setting-desc">
+                        {ankiProgress.stats.matchedVocabCount.toLocaleString()} vocab ·{' '}
+                        {ankiProgress.stats.derivedHanziCount.toLocaleString()} hanzi
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => {
+                          onImportAnki(true)
+                          setTransferMsg({
+                            kind: 'ok',
+                            text: 'Loaded Vocab + Hanzi.',
+                          })
+                        }}
+                      >
+                        Vocab + Hanzi
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={() => {
+                          onImportAnki(false)
+                          setTransferMsg({
+                            kind: 'ok',
+                            text: 'Loaded Vocab only.',
+                          })
+                        }}
+                      >
+                        Vocab Only
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="setting-row">
+                  <div className="setting-info">
+                    <span className="setting-title">Backup &amp; restore</span>
+                    {transferMsg && (
+                      <div
+                        className={transferMsg.kind === 'ok' ? 'form-success' : 'form-error'}
+                        style={{ marginTop: 2 }}
+                      >
+                        {transferMsg.text}
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => {
+                        onExportProgress()
+                        setTransferMsg({ kind: 'ok', text: 'Backup downloaded.' })
+                      }}
+                    >
+                      <IconDownload size={14} />
+                      <span>Export</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <IconUpload size={14} />
+                      <span>Import</span>
+                    </button>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".json,application/json"
+                      style={{ display: 'none' }}
+                      onChange={handleFileChange}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="settings-card danger-card">
+                <div className="setting-row">
+                  <div className="setting-info">
+                    <span className="setting-title" style={{ color: 'var(--incorrect-ink)' }}>
+                      Reset progress
+                    </span>
+                    <span className="setting-desc">
+                      Clears {learnedCount.toLocaleString()} learned items (cloud + local)
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{
+                      color: 'var(--incorrect-ink)',
+                      borderColor: 'var(--incorrect-border)',
+                    }}
+                    onClick={() => {
+                      setResetExpanded((v) => !v)
+                      setResetConfirmText('')
+                    }}
+                  >
+                    <IconAlert size={14} />
+                    <span>{resetExpanded ? 'Cancel' : 'Reset'}</span>
+                  </button>
+                </div>
+
+                {resetExpanded && (
+                  <form
+                    className="danger-inline-confirm"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (!resetConfirmed) return
+                      onResetProgress()
+                      setResetExpanded(false)
+                      setResetConfirmText('')
+                    }}
+                  >
+                    <label htmlFor="reset-confirm-input" className="field-label">
+                      Type <code className="confirm-code">RESET</code> to confirm
+                    </label>
+                    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                      <input
+                        id="reset-confirm-input"
+                        type="text"
+                        className="input-field"
+                        style={{ maxWidth: 200 }}
+                        value={resetConfirmText}
+                        onChange={(e) => setResetConfirmText(e.target.value)}
+                        placeholder="RESET"
+                        autoComplete="off"
+                        autoCapitalize="characters"
+                        spellCheck={false}
+                      />
+                      <button
+                        type="submit"
+                        className="btn btn-danger btn-sm"
+                        disabled={!resetConfirmed}
+                      >
+                        Reset progress
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </>
+          )}
+
+          {activeSection === 'feedback' && (
+            <>
+              <div className="settings-card">
+                <form className="feedback-form" onSubmit={handleFeedbackSubmit}>
+                  <div className="field-group">
+                    <span className="field-label">Category</span>
+                    <div className="filter-pill-row" role="radiogroup" aria-label="Feedback category">
+                      {FEEDBACK_CATS.map((c) => (
+                        <button
+                          key={c.value}
+                          type="button"
+                          role="radio"
+                          aria-checked={fbCategory === c.value}
+                          className={`filter-pill ${fbCategory === c.value ? 'active' : ''}`}
+                          onClick={() => {
+                            setFbCategory(c.value)
+                            setFbSubmitted(false)
+                            if (fbError) setFbError(null)
+                          }}
+                        >
+                          {c.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="field-group">
+                    <label className="field-label" htmlFor="fb-title">
+                      Summary
+                    </label>
+                    <input
+                      id="fb-title"
+                      type="text"
+                      className="input-field"
+                      value={fbTitle}
+                      onChange={(e) => {
+                        setFbTitle(e.target.value)
+                        setFbSubmitted(false)
+                      }}
+                      maxLength={140}
+                      disabled={fbSubmitting}
+                      placeholder={
+                        fbCategory === 'definition'
+                          ? 'e.g. 比如'
+                          : fbCategory === 'bug'
+                            ? 'Short issue title'
+                            : 'Optional title'
+                      }
+                    />
+                  </div>
+
+                  <div className="field-group">
+                    <label className="field-label" htmlFor="fb-message">
+                      Details
+                    </label>
+                    <textarea
+                      id="fb-message"
+                      className="input-field field-textarea"
+                      rows={4}
+                      value={fbMessage}
+                      onChange={(e) => {
+                        setFbMessage(e.target.value)
+                        setFbSubmitted(false)
+                        if (fbError) setFbError(null)
+                      }}
+                      maxLength={4000}
+                      disabled={fbSubmitting}
+                      placeholder="What happened or what should change?"
+                    />
+                  </div>
+
+                  {fbError && <div className="form-error">{fbError}</div>}
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 12,
+                    }}
+                  >
+                    <div>
+                      {fbSubmitted && (
+                        <span
+                          className="form-success"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                        >
+                          <IconCheck size={14} />
+                          <span>Saved to Feedback inbox</span>
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="submit"
+                      className="btn btn-primary btn-sm"
+                      disabled={fbSubmitting || !fbMessage.trim()}
+                    >
+                      {fbSubmitting ? 'Sending…' : 'Send Feedback'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              {sessionFeedback.length > 0 && (
+                <div className="settings-card">
+                  <div className="settings-card-head">
+                    <h2 className="settings-card-title">Sent this session ({sessionFeedback.length})</h2>
+                  </div>
+
+                  <div className="log-list">
+                    {sessionFeedback.map((fb) => (
+                      <div className="log-item" key={fb.id}>
+                        <div className="log-item-head">
+                          <strong>{fb.title || fb.category}</strong>
+                          <span className="pos-pill">{fb.category}</span>
+                        </div>
+                        <div className="setting-desc">{fb.message}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

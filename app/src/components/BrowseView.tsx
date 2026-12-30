@@ -10,6 +10,18 @@ import {
 } from '@/lib/curriculum'
 import type { FsrsRecord, StudyItem, StudyNoteRecord } from '@/lib/types'
 import { parseUserDefinitions } from '@/lib/userDefinitions'
+import type { BrowseStatusFilter } from './Dashboard'
+import {
+  IconArchive,
+  IconArrowLeft,
+  IconArrowRight,
+  IconCheck,
+  IconChevronLeft,
+  IconChevronRight,
+  IconSearch,
+  IconSpark,
+  IconX,
+} from './Icons'
 
 interface BrowseViewProps {
   mode: 'browse' | 'picker'
@@ -17,6 +29,7 @@ interface BrowseViewProps {
   srsMap: Record<string, FsrsRecord>
   notesMap: Record<string, StudyNoteRecord>
   initialHsk?: string
+  initialStatus?: BrowseStatusFilter
   onSelectItem: (item: StudyItem) => void
   onStartCustomLesson: (items: StudyItem[]) => void
   onBack?: () => void
@@ -24,12 +37,22 @@ interface BrowseViewProps {
 
 const PAGE_SIZE = 80
 
+const STATUS_OPTIONS: { id: BrowseStatusFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'unlearned', label: 'Unlearned' },
+  { id: 'active', label: 'In review' },
+  { id: 'burned', label: 'Burned' },
+  { id: 'retired', label: 'Retired' },
+  { id: 'learned', label: 'Learned' },
+]
+
 export function BrowseView({
   mode,
   curriculum,
   srsMap,
   notesMap,
   initialHsk = 'all',
+  initialStatus = 'all',
   onSelectItem,
   onStartCustomLesson,
   onBack,
@@ -37,9 +60,7 @@ export function BrowseView({
   const isPicker = mode === 'picker'
   const [hsk, setHsk] = useState(initialHsk)
   const [kind, setKind] = useState<'all' | 'hanzi' | 'vocab'>('all')
-  const [status, setStatus] = useState<
-    'all' | 'unlearned' | 'active' | 'burned' | 'retired' | 'learned'
-  >('all')
+  const [status, setStatus] = useState<BrowseStatusFilter>(initialStatus)
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
   const [selectedKeys, setSelectedKeys] = useState<string[]>([])
@@ -115,163 +136,252 @@ export function BrowseView({
     )
   }
 
+  const hasFilters =
+    hsk !== 'all' || kind !== 'all' || (!isPicker && status !== 'all') || query.trim() !== ''
+
+  const clearFilters = () => {
+    setHsk('all')
+    setKind('all')
+    setStatus('all')
+    setQuery('')
+    setPage(0)
+  }
+
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const safePage = Math.min(page, totalPages - 1)
   const slice = filtered.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE)
 
   return (
-    <div style={{ paddingBottom: customBatch.items.length > 0 ? 72 : 0 }}>
-      {isPicker && (
-        <div className="picker-header">
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
-            <button type="button" className="btn-link" onClick={onBack}>
-              ← Dashboard
-            </button>
-            <strong style={{ fontSize: '1rem' }}>Pick Words to Learn</strong>
-          </div>
-          <span className="info-sub-text" style={{ fontSize: '0.82rem' }}>
-            Tap rows to select · missing hanzi added automatically
+    <div style={{ paddingBottom: customBatch.items.length > 0 ? 84 : 0 }}>
+      <header className="page-header">
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+          <h1 className="page-title">{isPicker ? 'Pick Words' : 'Lexicon'}</h1>
+          <span className="page-date">
+            {isPicker
+              ? 'Missing Hanzi added automatically'
+              : `${filtered.length.toLocaleString()}`}
           </span>
         </div>
-      )}
+        {isPicker && onBack && (
+          <button type="button" className="btn btn-ghost btn-sm" onClick={onBack}>
+            <IconArrowLeft size={14} />
+            <span>Today</span>
+          </button>
+        )}
+      </header>
 
-      <div className="browse-bar">
-        <input
-          type="search"
-          className="input-field grow"
-          placeholder="Search hanzi, vocab, pinyin, or English..."
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value)
-            setPage(0)
-          }}
-        />
-        <select
-          className="input-field"
-          value={hsk}
-          onChange={(e) => {
-            setHsk(e.target.value)
-            setPage(0)
-          }}
-        >
-          <option value="all">All HSK</option>
-          {HSK_LEVELS.map((l) => (
-            <option key={l} value={l}>
-              HSK {l}
-            </option>
-          ))}
-        </select>
-        <select
-          className="input-field"
-          value={kind}
-          onChange={(e) => {
-            setKind(e.target.value as 'all' | 'hanzi' | 'vocab')
-            setPage(0)
-          }}
-        >
-          <option value="all">All types</option>
-          <option value="hanzi">Hanzi</option>
-          <option value="vocab">Vocab</option>
-        </select>
-        {!isPicker && (
-          <select
-            className="input-field"
-            value={status}
+      <div className="lexicon-controls">
+        <div className="search-input-wrap">
+          <span className="search-input-icon">
+            <IconSearch size={16} />
+          </span>
+          <input
+            type="search"
+            className="search-input"
+            placeholder="Search hanzi, pinyin, or meaning..."
+            value={query}
             onChange={(e) => {
-              setStatus(
-                e.target.value as
-                  | 'all'
-                  | 'unlearned'
-                  | 'active'
-                  | 'burned'
-                  | 'retired'
-                  | 'learned',
-              )
+              setQuery(e.target.value)
               setPage(0)
             }}
-          >
-            <option value="all">All</option>
-            <option value="unlearned">Unlearned</option>
-            <option value="active">In review</option>
-            <option value="burned">Burned</option>
-            <option value="retired">Retired</option>
-            <option value="learned">All learned</option>
-          </select>
+          />
+          {query && (
+            <button
+              type="button"
+              className="icon-btn search-clear-btn"
+              aria-label="Clear search"
+              onClick={() => {
+                setQuery('')
+                setPage(0)
+              }}
+            >
+              <IconX size={15} />
+            </button>
+          )}
+        </div>
+
+        <div className="filter-strip">
+          <div className="filter-groups">
+            <div className="segmented" role="group" aria-label="Entry type">
+              {(
+                [
+                  ['all', 'All types'],
+                  ['hanzi', 'Hanzi'],
+                  ['vocab', 'Vocab'],
+                ] as const
+              ).map(([val, lbl]) => (
+                <button
+                  type="button"
+                  key={val}
+                  className={`segmented-btn ${kind === val ? 'active' : ''}`}
+                  onClick={() => {
+                    setKind(val)
+                    setPage(0)
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+
+            <div className="filter-pill-row" role="group" aria-label="HSK level">
+              <button
+                type="button"
+                className={`filter-pill ${hsk === 'all' ? 'active' : ''}`}
+                onClick={() => {
+                  setHsk('all')
+                  setPage(0)
+                }}
+              >
+                All HSK
+              </button>
+              {HSK_LEVELS.map((l) => (
+                <button
+                  type="button"
+                  key={l}
+                  className={`filter-pill ${hsk === l ? 'active' : ''}`}
+                  onClick={() => {
+                    setHsk(l)
+                    setPage(0)
+                  }}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {hasFilters && (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={clearFilters}>
+              Reset filters
+            </button>
+          )}
+        </div>
+
+        {!isPicker && (
+          <div className="filter-pill-row" role="group" aria-label="Learning status">
+            {STATUS_OPTIONS.map((opt) => (
+              <button
+                type="button"
+                key={opt.id}
+                className={`filter-pill ${status === opt.id ? 'active' : ''}`}
+                onClick={() => {
+                  setStatus(opt.id)
+                  setPage(0)
+                }}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         )}
       </div>
 
-      <div className="browse-list">
+      <div className="lexicon-table">
         {slice.map((item) => {
           const rec = srsMap[item.key]
           const checked = isPicker && selectedSet.has(item.key)
+          const customDefs = parseUserDefinitions(notesMap[item.key]?.customSynonyms)
+
           return (
             <button
               type="button"
               key={item.key}
-              className={`${isPicker ? 'browse-row-btn' : 'browse-row-plain'} ${
-                checked ? 'selected' : ''
+              className={`lexicon-row ${isPicker ? 'lexicon-row--picker' : 'lexicon-row--browse'} ${
+                checked ? 'is-selected' : ''
               }`}
               onClick={() => (isPicker ? toggleSelect(item.key) : onSelectItem(item))}
             >
               {isPicker && (
-                <span className="browse-check-cell" aria-hidden="true">
-                  <input type="checkbox" tabIndex={-1} checked={checked} readOnly />
+                <span className="lexicon-cell-check" aria-hidden="true">
+                  <span className={`custom-check ${checked ? 'is-checked' : ''}`}>
+                    {checked && <IconCheck size={12} strokeWidth={2.5} />}
+                  </span>
                 </span>
               )}
-              <span className="browse-idx">{item.queueIndex + 1}</span>
-              <span className={`browse-term ${item.kind}`}>{getItemDisplayTerm(item)}</span>
-              <span className="info-sub-text browse-pinyin">{getItemPrimaryPinyin(item)}</span>
-              <span className="browse-meaning">
+
+              <span className="lexicon-idx">{item.queueIndex + 1}</span>
+
+              <span className="lexicon-cell-term">
+                <span className={`term-seal term-seal--${item.kind}`}>
+                  {getItemDisplayTerm(item)}
+                </span>
+              </span>
+
+              <span className="lexicon-pinyin lexicon-cell-pinyin">
+                {getItemPrimaryPinyin(item)}
+              </span>
+
+              <span className="lexicon-meaning lexicon-cell-meaning">
                 {getItemPrimaryMeaning(item)}
-                {(() => {
-                  const custom = parseUserDefinitions(notesMap[item.key]?.customSynonyms)
-                  return custom.length > 0 ? (
-                    <span className="browse-user-defs"> · {custom.join('; ')}</span>
-                  ) : null
-                })()}
+                {customDefs.length > 0 && (
+                  <span className="lexicon-user-defs"> · {customDefs.join('; ')}</span>
+                )}
               </span>
-              <span className="info-sub-text browse-level">
-                {!isPicker && rec?.burned ? (
-                  <span className="browse-badge-burned" title="Burned">
-                    ★{' '}
-                  </span>
-                ) : !isPicker && rec?.retired ? (
-                  <span title="Retired (marked known)">— </span>
-                ) : !isPicker && rec ? (
-                  <span title="In review">✓ </span>
-                ) : null}
-                HSK {item.hskLevel}
-              </span>
+
+              {!isPicker && (
+                <span className="lexicon-cell-status">
+                  {rec?.burned ? (
+                    <span
+                      className="status-icon-dot status-icon-dot--burned"
+                      title="Burned"
+                      aria-label="Burned"
+                    >
+                      <IconSpark size={12} />
+                    </span>
+                  ) : rec?.retired ? (
+                    <span
+                      className="status-icon-dot status-icon-dot--retired"
+                      title="Retired"
+                      aria-label="Retired"
+                    >
+                      <IconArchive size={12} />
+                    </span>
+                  ) : rec ? (
+                    <span
+                      className="status-icon-dot status-icon-dot--active"
+                      title="In review"
+                      aria-label="In review"
+                    >
+                      <IconCheck size={12} strokeWidth={2.4} />
+                    </span>
+                  ) : null}
+                </span>
+              )}
+
+              <span className="lexicon-level lexicon-cell-level">HSK {item.hskLevel}</span>
             </button>
           )
         })}
 
         {slice.length === 0 && (
-          <div style={{ padding: 28, textAlign: 'center' }} className="info-sub-text">
-            No matching items.
+          <div className="empty-state">
+            <h3 className="empty-state-title">No matching entries</h3>
+            <p className="empty-state-desc">
+              Try a broader HSK band, switch between Hanzi and Vocab, or search by numbered Pinyin
+              (like <span className="mono">xue2xi2</span>).
+            </p>
+            {hasFilters && (
+              <button type="button" className="btn btn-sm" onClick={clearFilters}>
+                Clear all filters
+              </button>
+            )}
           </div>
         )}
       </div>
 
       {totalPages > 1 && (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginTop: 16,
-            fontSize: '0.84rem',
-          }}
-        >
+        <div className="pagination-bar">
           <button
             type="button"
             className="btn btn-sm"
             disabled={safePage === 0}
             onClick={() => setPage((p) => Math.max(0, p - 1))}
           >
-            Previous
+            <IconChevronLeft size={14} />
+            <span>Previous</span>
           </button>
-          <span className="info-sub-text">
+          <span className="tabular">
             Page {safePage + 1} of {totalPages} · {filtered.length.toLocaleString()} items
           </span>
           <button
@@ -280,33 +390,39 @@ export function BrowseView({
             disabled={safePage >= totalPages - 1}
             onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
           >
-            Next
+            <span>Next</span>
+            <IconChevronRight size={14} />
           </button>
         </div>
       )}
 
       {isPicker && customBatch.items.length > 0 && (
-        <div className="picker-bar">
-          <div className="picker-bar-inner">
-            <div style={{ fontSize: '0.88rem' }}>
+        <div className="picker-dock">
+          <div className="picker-dock-inner">
+            <div style={{ fontSize: '0.92rem' }}>
               <strong>{selectedKeys.length}</strong> selected
               {customBatch.prereqCount > 0 && (
-                <span className="info-sub-text">
+                <span style={{ color: 'var(--text-muted)' }}>
                   {' '}
-                  + {customBatch.prereqCount} required hanzi
+                  + {customBatch.prereqCount} required Hanzi
                 </span>
               )}
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <button type="button" className="btn-link" onClick={() => setSelectedKeys([])}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => setSelectedKeys([])}
+              >
                 Clear
               </button>
               <button
                 type="button"
-                className="btn btn-dark btn-sm"
+                className="btn btn-hanzi btn-sm"
                 onClick={() => onStartCustomLesson(customBatch.items)}
               >
-                Learn {customBatch.items.length}
+                <span>Learn {customBatch.items.length}</span>
+                <IconArrowRight size={14} />
               </button>
             </div>
           </div>

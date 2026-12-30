@@ -7,17 +7,27 @@ import {
   type CurriculumData,
 } from '@/lib/curriculum'
 import { formatIntervalDays, formatNextDueDay } from '@/lib/fsrs'
-import type { DictionaryMap, FsrsRecord, StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
+import type {
+  DictionaryMap,
+  FsrsRecord,
+  StudyItem,
+  StudyNoteRecord,
+  UserSettings,
+} from '@/lib/types'
 import { AudioButton } from './AudioButton'
+import { IconArchive, IconArrowLeft, IconRotateCcw, IconSpark, IconX } from './Icons'
 import { ItemInfoPanel, type InfoSection } from './ItemInfoPanel'
+import { TianzigeSpecimen } from './TianzigeSpecimen'
 
-interface ItemDetailModalProps {
+interface ItemDetailDrawerProps {
   item: StudyItem
+  previousItem?: StudyItem | null
   curriculum: CurriculumData
   dictionary?: DictionaryMap | null
   settings: UserSettings
   record?: FsrsRecord
   note?: StudyNoteRecord
+  onBackHistory?: () => void
   onLearn: () => void
   onToggleRetire: (retired: boolean) => void
   onUnburn: () => void
@@ -26,16 +36,19 @@ interface ItemDetailModalProps {
   onRemoveUserDefinition: (item: StudyItem, definition: string) => void
   onToggleExamplePinyin?: () => void
   onInspectChar: (hanziChar: string) => void
+  onInspectVocabId: (vocabId: string) => void
   onClose: () => void
 }
 
-export function ItemDetailModal({
+export function ItemDetailDrawer({
   item,
+  previousItem,
   curriculum,
   dictionary,
   settings,
   record,
   note,
+  onBackHistory,
   onLearn,
   onToggleRetire,
   onUnburn,
@@ -44,8 +57,9 @@ export function ItemDetailModal({
   onRemoveUserDefinition,
   onToggleExamplePinyin,
   onInspectChar,
+  onInspectVocabId,
   onClose,
-}: ItemDetailModalProps) {
+}: ItemDetailDrawerProps) {
   const tabs: { id: InfoSection; label: string }[] =
     item.kind === 'hanzi'
       ? [
@@ -60,7 +74,9 @@ export function ItemDetailModal({
         ]
       : [
           { id: 'meaning', label: 'Meaning' },
-          { id: 'examples', label: `Examples (${item.data.examples.length})` },
+          ...(item.data.examples.length > 0
+            ? [{ id: 'examples' as InfoSection, label: `Examples (${item.data.examples.length})` }]
+            : []),
           ...(item.data.hanzi.length > 0 ? [{ id: 'hanzi' as InfoSection, label: 'Hanzi' }] : []),
         ]
 
@@ -81,66 +97,99 @@ export function ItemDetailModal({
       ) {
         return
       }
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        onClose()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  const term = getItemDisplayTerm(item)
   const headerPinyin = item.data.pinyin.join(' · ')
   const tradDisplay = getItemTraditional(item)
   const isLearned = Boolean(record)
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-            <span className={`modal-term-tile ${item.kind}`}>{getItemDisplayTerm(item)}</span>
+    <div className="drawer-backdrop" onClick={onClose}>
+      <aside
+        className="drawer-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${term} character dossier`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="drawer-top-nav">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {previousItem && onBackHistory ? (
+              <button type="button" className="btn btn-ghost btn-sm" onClick={onBackHistory}>
+                <IconArrowLeft size={14} />
+                <span className="cjk">{getItemDisplayTerm(previousItem)}</span>
+              </button>
+            ) : (
+              <span className="section-meta mono">#{item.queueIndex + 1}</span>
+            )}
+          </div>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Close dossier"
+            onClick={onClose}
+          >
+            <IconX size={17} />
+          </button>
+        </div>
+
+        <div className="drawer-header">
+          <div className="drawer-identity">
+            <TianzigeSpecimen term={term} kind={item.kind} size="drawer" />
             <div style={{ minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ fontWeight: 'var(--fw-ui-strong)', fontSize: '1rem' }}>
-                  {headerPinyin}
-                </span>
-                <AudioButton text={getItemDisplayTerm(item)} />
+              <div className="drawer-pinyin-row">
+                <span className="drawer-pinyin">{headerPinyin}</span>
+                <AudioButton text={term} />
               </div>
-              <div className="info-sub-text" style={{ fontSize: '0.78rem' }}>
+              <div className="drawer-meta">
                 {item.kind === 'hanzi' ? 'Hanzi' : 'Vocab'} · HSK {item.hskLevel}
-                {settings.showTraditional &&
-                  tradDisplay !== getItemDisplayTerm(item) &&
-                  ` · ${tradDisplay}`}
+                {settings.showTraditional && tradDisplay !== term ? ` · ${tradDisplay}` : ''}
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+          <div className="drawer-actions">
             {!isLearned ? (
               <>
-                <button type="button" className="btn btn-dark btn-sm" onClick={onLearn}>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${item.kind === 'hanzi' ? 'btn-hanzi' : 'btn-vocab'}`}
+                  onClick={onLearn}
+                >
                   Learn
                 </button>
                 <button
                   type="button"
-                  className="btn-link"
+                  className="btn btn-ghost btn-sm"
                   title="Mark as already known (skip learning & reviews)"
                   onClick={() => onToggleRetire(true)}
                 >
-                  Retire
+                  <IconArchive size={14} />
+                  <span>Retire</span>
                 </button>
               </>
             ) : record?.burned ? (
               <button
                 type="button"
-                className="btn-link"
+                className="btn btn-sm"
                 title="Resurrect this burned item back into active reviews"
                 onClick={onUnburn}
               >
-                Unburn
+                <IconRotateCcw size={14} />
+                <span>Unburn</span>
               </button>
             ) : (
               <button
                 type="button"
-                className="btn-link"
+                className="btn btn-sm"
                 title={
                   record?.retired
                     ? 'Resume reviewing this item'
@@ -148,48 +197,66 @@ export function ItemDetailModal({
                 }
                 onClick={() => onToggleRetire(!record?.retired)}
               >
-                {record?.retired ? 'Resume' : 'Retire'}
+                <IconArchive size={14} />
+                <span>{record?.retired ? 'Resume' : 'Retire'}</span>
               </button>
             )}
-            <button type="button" className="btn-link" onClick={onClose}>
-              Close
-            </button>
           </div>
         </div>
 
         {record && (
-          <div className="fsrs-meta-strip">
+          <div className="fsrs-strip">
             {record.burned ? (
               <>
-                <span className="status-burned">
-                  ★ Burned
-                  {record.burnedAt
-                    ? ` · ${new Date(record.burnedAt).toLocaleDateString(undefined, {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric',
-                      })}`
-                    : ''}
+                <span className="fsrs-pill-burned">
+                  <IconSpark size={14} />
+                  <span>
+                    Burned
+                    {record.burnedAt
+                      ? ` · ${new Date(record.burnedAt).toLocaleDateString(undefined, {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                        })}`
+                      : ''}
+                  </span>
                 </span>
-                <span>Stability: {formatIntervalDays(Math.round(record.stability))}</span>
-                <span>Reps: {record.reps}</span>
+                <span>
+                  Stability <strong>{formatIntervalDays(Math.round(record.stability))}</strong>
+                </span>
+                <span>
+                  Reps <strong>{record.reps}</strong>
+                </span>
               </>
             ) : record.retired ? (
-              <span>Retired (marked known)</span>
+              <span>Retired</span>
             ) : (
               <>
-                <span>Next review: {formatNextDueDay(record.dueDay)}</span>
-                <span>Stability: {formatIntervalDays(Math.round(record.stability))}</span>
-                <span>Reps: {record.reps}</span>
+                <span>
+                  Due <strong>{formatNextDueDay(record.dueDay)}</strong>
+                </span>
+                <span>
+                  Stability <strong>{formatIntervalDays(Math.round(record.stability))}</strong>
+                </span>
+                <span>
+                  <strong>{record.reps}</strong> reps
+                </span>
+                {record.lapses > 0 && (
+                  <span>
+                    <strong>{record.lapses}</strong> lapses
+                  </span>
+                )}
               </>
             )}
           </div>
         )}
 
-        <div className="modal-tabs">
+        <div className="tab-strip" role="tablist" aria-label="Dossier sections">
           {tabs.map((t) => (
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === t.id}
               key={t.id}
               className={`tab-btn ${activeTab === t.id ? 'active' : ''}`}
               onClick={() => setActiveTab(t.id)}
@@ -199,7 +266,7 @@ export function ItemDetailModal({
           ))}
         </div>
 
-        <div className="modal-body">
+        <div className="drawer-body">
           <ItemInfoPanel
             item={item}
             curriculum={curriculum}
@@ -207,16 +274,16 @@ export function ItemDetailModal({
             settings={settings}
             note={note}
             section={activeTab}
-            compact
             editableNote
             onSaveNote={onSaveNote}
             onAddUserDefinition={onAddUserDefinition}
             onRemoveUserDefinition={onRemoveUserDefinition}
             onToggleExamplePinyin={onToggleExamplePinyin}
             onInspectChar={onInspectChar}
+            onInspectVocabId={onInspectVocabId}
           />
         </div>
-      </div>
+      </aside>
     </div>
   )
 }

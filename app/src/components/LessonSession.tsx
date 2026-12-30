@@ -10,8 +10,10 @@ import {
 } from '@/lib/curriculum'
 import type { DictionaryMap, StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
 import { AudioButton } from './AudioButton'
+import { IconArrowLeft, IconCheck } from './Icons'
 import { ItemInfoPanel, type InfoSection } from './ItemInfoPanel'
 import { QuizEngine } from './QuizEngine'
+import { TianzigeSpecimen } from './TianzigeSpecimen'
 
 interface LessonSessionProps {
   batch: StudyItem[]
@@ -27,6 +29,8 @@ interface LessonSessionProps {
   onStartNextBatch: () => void
   onToggleExamplePinyin?: () => void
   onInspectChar?: (hanziChar: string) => void
+  onInspectVocabId?: (vocabId: string) => void
+  onInspectItem?: (item: StudyItem) => void
 }
 
 interface TabDef {
@@ -74,16 +78,20 @@ export function LessonSession({
   onStartNextBatch,
   onToggleExamplePinyin,
   onInspectChar,
+  onInspectVocabId,
+  onInspectItem,
 }: LessonSessionProps) {
   const [phase, setPhase] = useState<'study' | 'quiz'>('study')
   const [idx, setIdx] = useState(0)
   const [tabIdx, setTabIdx] = useState(0)
+  const [visitedIndices, setVisitedIndices] = useState<Set<number>>(() => new Set([0]))
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     setPhase('study')
     setIdx(0)
     setTabIdx(0)
+    setVisitedIndices(new Set([0]))
     stopSpeaking()
   }, [batch])
 
@@ -98,6 +106,12 @@ export function LessonSession({
       const targetItem = batch[nextIdx]
       setIdx(nextIdx)
       setTabIdx(nextTabIdx)
+      setVisitedIndices((prev) => {
+        if (prev.has(nextIdx)) return prev
+        const next = new Set(prev)
+        next.add(nextIdx)
+        return next
+      })
       if (!targetItem) {
         stopSpeaking()
         return
@@ -140,7 +154,7 @@ export function LessonSession({
   }, [tabIdx, idx, batch, navigateTo])
 
   useEffect(() => {
-    if (phase !== 'study' || batch.length === 0) return
+    if (phase !== 'study' || batch.length === 0 || !item) return
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (e.key === 'ArrowRight' || e.key === 'Enter') {
@@ -149,23 +163,31 @@ export function LessonSession({
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault()
         stepBack()
+      } else if (e.key.toLowerCase() === 'j' && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault()
+        speakChinese(getItemDisplayTerm(item))
       } else if (e.key === 'Escape') {
         handleExit()
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [phase, batch.length, stepForward, stepBack, handleExit])
+  }, [phase, batch.length, item, stepForward, stepBack, handleExit])
 
   if (batch.length === 0 || !item) {
     return (
       <div className="stage-page">
-        <div className="summary-wrap">
-          <h2 style={{ margin: 0 }}>No lessons remaining</h2>
-          <div>
-            <button type="button" className="btn" onClick={onExit}>
-              Dashboard
-            </button>
+        <div className="summary-shell">
+          <div className="summary-card">
+            <h1 className="page-title" style={{ fontSize: '1.35rem' }}>
+              No lessons remaining
+            </h1>
+            <p className="page-subtitle">You have studied every entry in the curriculum.</p>
+            <div className="summary-footer">
+              <button type="button" className="btn btn-primary" onClick={onExit}>
+                Back to Today
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -188,6 +210,8 @@ export function LessonSession({
         onStartNextLessons={onStartNextBatch}
         onToggleExamplePinyin={onToggleExamplePinyin}
         onInspectChar={onInspectChar}
+        onInspectVocabId={onInspectVocabId}
+        onInspectItem={onInspectItem}
       />
     )
   }
@@ -196,46 +220,58 @@ export function LessonSession({
   const trad = getItemTraditional(item)
   const isAtVeryEnd = idx === batch.length - 1 && tabIdx === tabs.length - 1
   const isAtVeryStart = idx === 0 && tabIdx === 0
+  const totalSteps = batch.reduce((sum, b) => sum + getTabsForItem(b).length, 0)
+  const completedSteps =
+    batch.slice(0, idx).reduce((sum, b) => sum + getTabsForItem(b).length, 0) + tabIdx + 1
+  const progressPct = totalSteps > 0 ? Math.round((completedSteps / totalSteps) * 100) : 0
 
   return (
     <div className="stage-page">
-      <div className={`stage-banner ${item.kind}`}>
-        <div className="stage-top">
-          <button type="button" className="stage-exit" onClick={handleExit}>
-            ← Home
+      <div className="stage-progress-track" aria-hidden="true">
+        <div className="stage-progress-fill" style={{ width: `${progressPct}%` }} />
+      </div>
+
+      <div className={`stage-banner stage-banner--${item.kind}`}>
+        <div className="stage-topbar">
+          <button type="button" className="stage-back-btn" onClick={handleExit}>
+            <IconArrowLeft size={15} />
+            <span>Today</span>
           </button>
-          <span style={{ fontSize: '0.8rem' }}>
-            {item.kind === 'hanzi' ? 'Hanzi' : 'Vocab'} · HSK {item.hskLevel} ·{' '}
-            <span className="mono">
-              {idx + 1}/{batch.length}
+
+          <div className="stage-topbar-right">
+            <span className="stage-pill">
+              <span>{item.kind === 'hanzi' ? 'Hanzi' : 'Vocab'}</span>
+              <span aria-hidden="true">·</span>
+              <span>HSK {item.hskLevel}</span>
+              <span aria-hidden="true">·</span>
+              <span className="mono">
+                {idx + 1}/{batch.length}
+              </span>
             </span>
-          </span>
+          </div>
         </div>
 
         <div className="stage-center">
-          <div
-            className={`stage-term ${item.kind} ${
-              item.kind === 'vocab' && term.length >= 4 ? 'long' : ''
-            }`}
-          >
-            {term}
-          </div>
-
+          <TianzigeSpecimen term={term} kind={item.kind} size="stage" />
           <div className="stage-subline-row">
-            <div className="stage-subline">
+            <span className="stage-subline">
               {getItemPrimaryMeaning(item).split(/[;,]/)[0].trim()}
-              {settings.showTraditional && trad !== term ? ` · ${trad}` : ''}
-            </div>
-            <AudioButton text={term} variant="banner" />
+            </span>
+            {settings.showTraditional && trad !== term && (
+              <span className="stage-trad-pill cjk">{trad}</span>
+            )}
+            <AudioButton text={term} variant="banner" title="Listen to pronunciation (J)" />
           </div>
         </div>
       </div>
 
       <div className="lesson-tabbar">
-        <div className="lesson-tabbar-inner">
+        <div className="lesson-tabbar-inner" role="tablist" aria-label="Lesson sections">
           {tabs.map((t, i) => (
             <button
               type="button"
+              role="tab"
+              aria-selected={i === tabIdx}
               key={t.id}
               className={`tab-btn ${i === tabIdx ? 'active' : ''}`}
               onClick={() => navigateTo(idx, i)}
@@ -247,7 +283,7 @@ export function LessonSession({
       </div>
 
       <div
-        className="lesson-content"
+        className="lesson-body"
         onTouchStart={(e) => {
           const t = e.touches[0]
           if (t) swipeStartRef.current = { x: t.clientX, y: t.clientY }
@@ -265,62 +301,70 @@ export function LessonSession({
           }
         }}
       >
-        <ItemInfoPanel
-          item={item}
-          curriculum={curriculum}
-          dictionary={dictionary}
-          settings={settings}
-          note={notesMap[item.key]}
-          section={activeTab?.id ?? 'meaning'}
-          compact
-          editableNote
-          onSaveNote={onSaveNote}
-          onAddUserDefinition={onAddUserDefinition}
-          onRemoveUserDefinition={onRemoveUserDefinition}
-          onToggleExamplePinyin={onToggleExamplePinyin}
-          onInspectChar={onInspectChar}
-        />
+        <div className="lesson-card">
+          <ItemInfoPanel
+            item={item}
+            curriculum={curriculum}
+            dictionary={dictionary}
+            settings={settings}
+            note={notesMap[item.key]}
+            section={activeTab?.id ?? 'meaning'}
+            editableNote
+            onSaveNote={onSaveNote}
+            onAddUserDefinition={onAddUserDefinition}
+            onRemoveUserDefinition={onRemoveUserDefinition}
+            onToggleExamplePinyin={onToggleExamplePinyin}
+            onInspectChar={onInspectChar}
+            onInspectVocabId={onInspectVocabId}
+          />
+        </div>
       </div>
 
-      <div className="lesson-footer">
-        <div className="lesson-footer-inner">
-          <div className="batch-dots">
-            {batch.map((b, i) => (
-              <button
-                type="button"
-                key={b.key}
-                className={`batch-dot ${b.kind} ${i === idx ? 'active' : ''}`}
-                onClick={() => navigateTo(i, 0)}
-              >
-                {getItemDisplayTerm(b)}
-              </button>
-            ))}
+      <div className="lesson-dock">
+        <div className="lesson-dock-inner">
+          <div className="batch-strip" aria-label="Items in this lesson batch">
+            {batch.map((b, i) => {
+              const isCurrent = i === idx
+              const isVisited = visitedIndices.has(i) && i < idx
+              return (
+                <button
+                  type="button"
+                  key={b.key}
+                  className={`batch-chip batch-chip--${b.kind} ${isCurrent ? 'is-active' : ''} ${
+                    isVisited ? 'is-visited' : ''
+                  }`}
+                  onClick={() => navigateTo(i, 0)}
+                >
+                  <span>{getItemDisplayTerm(b)}</span>
+                  {isVisited && <IconCheck size={12} strokeWidth={2.5} />}
+                </button>
+              )
+            })}
           </div>
 
-          <div className="lesson-footer-actions">
+          <div className="lesson-dock-actions">
             {!isAtVeryStart && (
               <button type="button" className="btn btn-sm" onClick={stepBack}>
-                ← Back
+                <IconArrowLeft size={14} />
+                <span>Back</span>
               </button>
             )}
             {isAtVeryEnd ? (
               <button
                 type="button"
-                className="btn btn-dark btn-sm lesson-next-btn"
+                className="btn btn-primary btn-sm"
                 onClick={() => {
                   stopSpeaking()
                   setPhase('quiz')
                 }}
               >
-                Start Quiz →
+                <span>Start Quiz</span>
+                <kbd className="kbd-cap">↵</kbd>
               </button>
             ) : (
-              <button
-                type="button"
-                className="btn btn-dark btn-sm lesson-next-btn"
-                onClick={stepForward}
-              >
-                Next →
+              <button type="button" className="btn btn-primary btn-sm" onClick={stepForward}>
+                <span>Next</span>
+                <kbd className="kbd-cap">→</kbd>
               </button>
             )}
           </div>
