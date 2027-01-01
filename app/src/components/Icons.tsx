@@ -19,7 +19,7 @@ const baseProps = (size: number, strokeWidth: number, className?: string) => ({
   'aria-hidden': true as const,
 })
 
-/** Cinnabar seal mark matching the app favicon (geometric 中) */
+/** Cinnabar seal mark matching the app favicon (字) */
 export function BrandSeal({ size = 28, className }: { size?: number; className?: string }) {
   return (
     <svg
@@ -31,13 +31,10 @@ export function BrandSeal({ size = 28, className }: { size?: number; className?:
       aria-hidden="true"
     >
       <rect width="64" height="64" rx="14" fill="var(--hanzi)" />
-      <g fill="#FCFBF7">
-        <rect x="29" y="9.5" width="6" height="45" rx="1" />
-        <rect x="12.5" y="19.5" width="39" height="5.4" rx="0.8" />
-        <rect x="12.5" y="36.1" width="39" height="5.4" rx="0.8" />
-        <rect x="12.5" y="19.5" width="5.7" height="24.5" rx="0.8" />
-        <rect x="45.8" y="19.5" width="5.7" height="24.5" rx="0.8" />
-      </g>
+      <path
+        fill="#FCFBF7"
+        d="M19.1 24H44.9V29.8L36.4 35.4V35.7H54.2V41.7H36.4V48L36 50.8L34.7 52.9L32.4 54.1L29.3 54.5H21.8L21.1 51.3L20.2 48.1L25.7 48.3L27.6 48.1L28.9 47.7L29.5 46.8L29.8 45.4V41.7H9.8V35.7H29.8V33.8L36 29.9H19.1V24ZM35 9.5L36.5 14.5H53.4V26.3H47V20.3H17.2V26.4H10.8V14.5H28.5L27.2 11L35 9.5Z"
+      />
     </svg>
   )
 }
