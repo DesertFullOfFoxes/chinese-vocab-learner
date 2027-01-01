@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { parseBackupJson } from '@/lib/backup'
 import { RETENTION_OPTIONS } from '@/lib/fsrs'
-import type { AnkiProgressData, CloudUserInfo, UserSettings } from '@/lib/types'
+import type { CloudUserInfo, UserSettings } from '@/lib/types'
 import {
   IconAlert,
   IconCheck,
@@ -14,6 +15,7 @@ import {
   IconSliders,
   IconSun,
   IconUpload,
+  IconX,
 } from './Icons'
 import { TianzigeSpecimen } from './TianzigeSpecimen'
 
@@ -31,15 +33,23 @@ interface SettingsViewProps {
   learnedCount: number
   user: CloudUserInfo
   syncStatus: 'idle' | 'syncing' | 'saved' | 'error'
-  ankiProgress: AnkiProgressData | null
   initialSection?: SettingsSection
   onUpdateSettings: (next: UserSettings) => void
-  onImportAnki: (includeHanzi: boolean) => void
   onExportProgress: () => void
   onImportProgress: (rawText: string) => string
   onResetProgress: () => void
   onSignOut: () => void
 }
+
+type DangerAction =
+  | { kind: 'reset' }
+  | {
+      kind: 'import'
+      fileName: string
+      rawText: string
+      itemCount: number
+      noteCount: number
+    }
 
 const SECTIONS: { id: SettingsSection; label: string }[] = [
   { id: 'study', label: 'Study' },
@@ -60,10 +70,8 @@ export function SettingsView({
   learnedCount,
   user,
   syncStatus,
-  ankiProgress,
   initialSection = 'study',
   onUpdateSettings,
-  onImportAnki,
   onExportProgress,
   onImportProgress,
   onResetProgress,
@@ -71,9 +79,10 @@ export function SettingsView({
 }: SettingsViewProps) {
   const [activeSection, setActiveSection] = useState<SettingsSection>(initialSection)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const dangerInputRef = useRef<HTMLInputElement>(null)
   const [transferMsg, setTransferMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
-  const [resetExpanded, setResetExpanded] = useState(false)
-  const [resetConfirmText, setResetConfirmText] = useState('')
+  const [dangerModal, setDangerModal] = useState<DangerAction | null>(null)
+  const [dangerConfirmText, setDangerConfirmText] = useState('')
 
   // Real cloud Feedback form state
   const [fbCategory, setFbCategory] = useState<'general' | 'definition' | 'bug' | 'feature'>(
@@ -90,7 +99,28 @@ export function SettingsView({
     setActiveSection(initialSection)
   }, [initialSection])
 
-  const resetConfirmed = resetConfirmText.trim() === 'RESET'
+  useEffect(() => {
+    if (!dangerModal) return
+    dangerInputRef.current?.focus()
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        e.stopPropagation()
+        setDangerModal(null)
+        setDangerConfirmText('')
+      }
+    }
+    window.addEventListener('keydown', onKeyDown, true)
+    return () => window.removeEventListener('keydown', onKeyDown, true)
+  }, [dangerModal])
+
+  const requiredKeyword = dangerModal?.kind === 'import' ? 'IMPORT' : 'RESET'
+  const dangerConfirmed = dangerConfirmText.trim() === requiredKeyword
+
+  const closeDangerModal = () => {
+    setDangerModal(null)
+    setDangerConfirmText('')
+  }
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -98,13 +128,42 @@ export function SettingsView({
     if (!file) return
     try {
       const text = await file.text()
-      const msg = onImportProgress(text)
+      const preview = parseBackupJson(text)
+      setTransferMsg(null)
+      setDangerConfirmText('')
+      setDangerModal({
+        kind: 'import',
+        fileName: file.name,
+        rawText: text,
+        itemCount: preview.itemCount,
+        noteCount: preview.noteCount,
+      })
+    } catch (err) {
+      setTransferMsg({
+        kind: 'err',
+        text: err instanceof Error ? err.message : 'Failed to parse backup file.',
+      })
+    }
+  }
+
+  const handleDangerConfirmSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!dangerModal || !dangerConfirmed) return
+    if (dangerModal.kind === 'reset') {
+      onResetProgress()
+      closeDangerModal()
+      return
+    }
+    try {
+      const msg = onImportProgress(dangerModal.rawText)
       setTransferMsg({ kind: 'ok', text: msg })
+      closeDangerModal()
     } catch (err) {
       setTransferMsg({
         kind: 'err',
         text: err instanceof Error ? err.message : 'Failed to import backup file.',
       })
+      closeDangerModal()
     }
   }
 
@@ -452,49 +511,12 @@ export function SettingsView({
                   </div>
                 </div>
 
-                {ankiProgress && (
-                  <div className="setting-row">
-                    <div className="setting-info">
-                      <span className="setting-title">Anki FSRS progress</span>
-                      <span className="setting-desc">
-                        {ankiProgress.stats.matchedVocabCount.toLocaleString()} vocab ·{' '}
-                        {ankiProgress.stats.derivedHanziCount.toLocaleString()} hanzi
-                      </span>
-                    </div>
-                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
-                        onClick={() => {
-                          onImportAnki(true)
-                          setTransferMsg({
-                            kind: 'ok',
-                            text: 'Loaded Vocab + Hanzi.',
-                          })
-                        }}
-                      >
-                        Vocab + Hanzi
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-sm"
-                        onClick={() => {
-                          onImportAnki(false)
-                          setTransferMsg({
-                            kind: 'ok',
-                            text: 'Loaded Vocab only.',
-                          })
-                        }}
-                      >
-                        Vocab Only
-                      </button>
-                    </div>
-                  </div>
-                )}
-
                 <div className="setting-row">
                   <div className="setting-info">
-                    <span className="setting-title">Backup &amp; restore</span>
+                    <span className="setting-title">Export backup</span>
+                    <span className="setting-desc">
+                      Download progress, custom definitions &amp; settings as JSON
+                    </span>
                     {transferMsg && (
                       <div
                         className={transferMsg.kind === 'ok' ? 'form-success' : 'form-error'}
@@ -516,26 +538,45 @@ export function SettingsView({
                       <IconDownload size={14} />
                       <span>Export</span>
                     </button>
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => fileInputRef.current?.click()}
-                    >
-                      <IconUpload size={14} />
-                      <span>Import</span>
-                    </button>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".json,application/json"
-                      style={{ display: 'none' }}
-                      onChange={handleFileChange}
-                    />
                   </div>
                 </div>
               </div>
 
               <div className="settings-card danger-card">
+                <div className="settings-card-head">
+                  <h2 className="settings-card-title">Danger zone</h2>
+                </div>
+
+                <div className="setting-row">
+                  <div className="setting-info">
+                    <span className="setting-title" style={{ color: 'var(--incorrect-ink)' }}>
+                      Import backup
+                    </span>
+                    <span className="setting-desc">
+                      Overwrites all cloud + local progress from a JSON backup file
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{
+                      color: 'var(--incorrect-ink)',
+                      borderColor: 'var(--incorrect-border)',
+                    }}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <IconUpload size={14} />
+                    <span>Import…</span>
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    style={{ display: 'none' }}
+                    onChange={handleFileChange}
+                  />
+                </div>
+
                 <div className="setting-row">
                   <div className="setting-info">
                     <span className="setting-title" style={{ color: 'var(--incorrect-ink)' }}>
@@ -553,52 +594,14 @@ export function SettingsView({
                       borderColor: 'var(--incorrect-border)',
                     }}
                     onClick={() => {
-                      setResetExpanded((v) => !v)
-                      setResetConfirmText('')
+                      setDangerConfirmText('')
+                      setDangerModal({ kind: 'reset' })
                     }}
                   >
                     <IconAlert size={14} />
-                    <span>{resetExpanded ? 'Cancel' : 'Reset'}</span>
+                    <span>Reset…</span>
                   </button>
                 </div>
-
-                {resetExpanded && (
-                  <form
-                    className="danger-inline-confirm"
-                    onSubmit={(e) => {
-                      e.preventDefault()
-                      if (!resetConfirmed) return
-                      onResetProgress()
-                      setResetExpanded(false)
-                      setResetConfirmText('')
-                    }}
-                  >
-                    <label htmlFor="reset-confirm-input" className="field-label">
-                      Type <code className="confirm-code">RESET</code> to confirm
-                    </label>
-                    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                      <input
-                        id="reset-confirm-input"
-                        type="text"
-                        className="input-field"
-                        style={{ maxWidth: 200 }}
-                        value={resetConfirmText}
-                        onChange={(e) => setResetConfirmText(e.target.value)}
-                        placeholder="RESET"
-                        autoComplete="off"
-                        autoCapitalize="characters"
-                        spellCheck={false}
-                      />
-                      <button
-                        type="submit"
-                        className="btn btn-danger btn-sm"
-                        disabled={!resetConfirmed}
-                      >
-                        Reset progress
-                      </button>
-                    </div>
-                  </form>
-                )}
               </div>
             </>
           )}
@@ -729,6 +732,101 @@ export function SettingsView({
           )}
         </div>
       </div>
+
+      {dangerModal && (
+        <div className="dialog-backdrop" onClick={closeDangerModal}>
+          <div
+            className="dialog-box"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="danger-dialog-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="dialog-header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                <span style={{ color: 'var(--incorrect-ink)', display: 'inline-flex' }}>
+                  <IconAlert size={18} />
+                </span>
+                <strong
+                  id="danger-dialog-title"
+                  style={{ fontSize: '0.98rem', color: 'var(--incorrect-ink)' }}
+                >
+                  {dangerModal.kind === 'reset'
+                    ? 'Reset all study progress?'
+                    : 'Overwrite progress from backup?'}
+                </strong>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Close"
+                onClick={closeDangerModal}
+              >
+                <IconX size={16} />
+              </button>
+            </div>
+
+            <form className="dialog-body" onSubmit={handleDangerConfirmSubmit}>
+              <div className="expected-box">
+                {dangerModal.kind === 'reset' ? (
+                  <div>
+                    This will permanently clear{' '}
+                    <strong>{learnedCount.toLocaleString()} learned items</strong> and reset your
+                    streak across Figma Cloud and this device. This cannot be undone.
+                  </div>
+                ) : (
+                  <>
+                    <div>
+                      File: <code className="mono">{dangerModal.fileName}</code> (
+                      <strong>{dangerModal.itemCount.toLocaleString()} items</strong>
+                      {dangerModal.noteCount > 0
+                        ? `, ${dangerModal.noteCount.toLocaleString()} notes/definitions`
+                        : ''}
+                      )
+                    </div>
+                    <div style={{ color: 'var(--text-muted)' }}>
+                      This will completely replace your current{' '}
+                      <strong>{learnedCount.toLocaleString()} learned items</strong> across Figma
+                      Cloud and this device. Consider exporting a backup first.
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div className="field-group">
+                <label className="field-label" htmlFor="danger-confirm-input">
+                  Type <code className="confirm-code">{requiredKeyword}</code> to confirm
+                </label>
+                <input
+                  ref={dangerInputRef}
+                  id="danger-confirm-input"
+                  type="text"
+                  className="input-field"
+                  value={dangerConfirmText}
+                  onChange={(e) => setDangerConfirmText(e.target.value)}
+                  placeholder={requiredKeyword}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                />
+              </div>
+
+              <div className="dialog-actions">
+                <button type="button" className="btn btn-sm" onClick={closeDangerModal}>
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-danger btn-sm"
+                  disabled={!dangerConfirmed}
+                >
+                  {dangerModal.kind === 'reset' ? 'Reset progress' : 'Overwrite & import'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

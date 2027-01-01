@@ -17,7 +17,6 @@ import {
   type CurriculumData,
 } from '@/lib/curriculum'
 import {
-  buildFsrsMapFromAnki,
   bumpDailyStreak,
   clearLastUser,
   clearPendingSync,
@@ -26,7 +25,6 @@ import {
   getStudyDayKey,
   graduateLessonItem,
   isItemDueToday,
-  loadAnkiProgress,
   loadLastUser,
   loadLocalNotes,
   loadLocalSettings,
@@ -48,7 +46,6 @@ import {
   type PendingSyncQueue,
 } from '@/lib/fsrs'
 import type {
-  AnkiProgressData,
   CloudUserInfo,
   DictionaryMap,
   FsrsRecord,
@@ -140,7 +137,6 @@ export function VocabApp() {
   const [notesMap, setNotesMap] = useState<Record<string, StudyNoteRecord>>({})
   const [settings, setSettings] = useState<UserSettings>(() => ({ ...DEFAULT_SETTINGS }))
   const [stats, setStats] = useState<LearnerStats>(() => ({ ...DEFAULT_STATS }))
-  const [ankiProgress, setAnkiProgress] = useState<AnkiProgressData | null>(null)
   const [dictionary, setDictionary] = useState<DictionaryMap | null>(null)
 
   const [view, setView] = useState<ViewMode>('dashboard')
@@ -818,20 +814,6 @@ export function VocabApp() {
     }
   }, [settings.showDictionary, dictionary, authStatus])
 
-  // Lazy-load the 588 KB Anki export only when Settings is opened
-  useEffect(() => {
-    if (view !== 'settings' || ankiProgress) return
-    let cancelled = false
-    loadAnkiProgress()
-      .then((anki) => {
-        if (!cancelled && anki) setAnkiProgress(anki)
-      })
-      .catch(() => undefined)
-    return () => {
-      cancelled = true
-    }
-  }, [view, ankiProgress])
-
   const handleSignOut = useCallback(() => {
     clearLastUser()
     setDrawerStack([])
@@ -1072,26 +1054,6 @@ export function VocabApp() {
       handleSaveNote(item, nextRaw, existing?.mnemonic ?? '')
     },
     [handleSaveNote],
-  )
-
-  const handleImportAnki = useCallback(
-    (includeHanzi: boolean) => {
-      if (!ankiProgress || !curriculum) return
-      const imported = remapSrsMapKeys(
-        buildFsrsMapFromAnki(ankiProgress, includeHanzi),
-        curriculum.vocabKeyAliases,
-      ).map
-      srsMapRef.current = imported
-      setSrsMap(imported)
-      if (userRef.current) saveLocalSrs(userRef.current.id, imported)
-      setDayTick(getStudyDayKey())
-      setView('dashboard')
-      void syncReplaceToCloud({
-        learnedCount: Object.keys(imported).length,
-        buckets: groupRecordsByBucket(imported, curriculum),
-      })
-    },
-    [ankiProgress, curriculum, syncReplaceToCloud],
   )
 
   const handleExportProgress = useCallback(() => {
@@ -1569,10 +1531,8 @@ export function VocabApp() {
                   learnedCount={learnedCount}
                   user={user}
                   syncStatus={syncStatus}
-                  ankiProgress={ankiProgress}
                   initialSection={settingsSection}
                   onUpdateSettings={handleUpdateSettings}
-                  onImportAnki={handleImportAnki}
                   onExportProgress={handleExportProgress}
                   onImportProgress={handleImportProgress}
                   onResetProgress={handleResetProgress}

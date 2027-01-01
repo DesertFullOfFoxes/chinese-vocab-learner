@@ -3329,7 +3329,7 @@ button.term-seal:hover {
   color: var(--text-muted);
 }
 
-/* Danger Zone inline confirmation (replaces nested modal!) */
+/* Danger Zone card + confirmation keyword styling */
 .danger-card {
   border-color: var(--incorrect-border);
 }
@@ -3341,15 +3341,6 @@ button.term-seal:hover {
 
 .danger-card .settings-card-title {
   color: var(--incorrect-ink);
-}
-
-.danger-inline-confirm {
-  padding: 18px 22px;
-  background: var(--incorrect-soft);
-  border-top: 1px solid var(--incorrect-border);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
 .confirm-code {
