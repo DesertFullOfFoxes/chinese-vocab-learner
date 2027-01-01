@@ -820,10 +820,6 @@ export function ItemInfoPanel({
               )}
               <div className="breakdown-chip">
                 <span className="breakdown-glyph cjk">{comp.symbol}</span>
-                <div className="breakdown-meta">
-                  <span className="breakdown-meaning">{comp.meaning}</span>
-                  {comp.pinyin && <span className="breakdown-pinyin">{comp.pinyin}</span>}
-                </div>
               </div>
             </Fragment>
           ))}

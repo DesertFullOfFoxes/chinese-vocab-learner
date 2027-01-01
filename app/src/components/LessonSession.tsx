@@ -10,7 +10,7 @@ import {
 } from '@/lib/curriculum'
 import type { DictionaryMap, StudyItem, StudyNoteRecord, UserSettings } from '@/lib/types'
 import { AudioButton } from './AudioButton'
-import { IconArrowLeft, IconCheck } from './Icons'
+import { IconArrowLeft } from './Icons'
 import { ItemInfoPanel, type InfoSection } from './ItemInfoPanel'
 import { QuizEngine } from './QuizEngine'
 import { TianzigeSpecimen } from './TianzigeSpecimen'
@@ -336,7 +336,6 @@ export function LessonSession({
                   onClick={() => navigateTo(i, 0)}
                 >
                   <span>{getItemDisplayTerm(b)}</span>
-                  {isVisited && <IconCheck size={12} strokeWidth={2.5} />}
                 </button>
               )
             })}
